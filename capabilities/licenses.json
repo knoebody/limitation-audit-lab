@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "generated_date": "2026-12-23",
+  "evaluator": "scripts/license.mjs",
+  "policy": {
+    "values": {
+      "allowed": "Commercial use permitted with no reciprocal obligation.",
+      "allowed-with-obligations": "Commercial use permitted; copyleft or attribution obligations apply on distribution or modification.",
+      "restricted": "Commercial use possible only under conditions (source-available, small-business or use limits); review required.",
+      "not-allowed": "Non-commercial licence; commercial use needs separate permission, so the code is queued for reverse engineering.",
+      "unknown": "No licence metadata or unrecognised licence; treat as not licensed for commercial use until reviewed.",
+      "platform": "Provided by the FreeMilk platform; commercial terms are not exposed inside the chat."
+    },
+    "commercial_use_values": ["allowed", "allowed-with-obligations", "restricted", "not-allowed", "unknown", "platform"],
+    "noncommercial_detection": "SPDX ids matching -NC- or the NONCOMMERCIAL set; GitHub NOASSERTION, null or missing licence becomes unknown.",
+    "queue_rule": "Code (repository, package, skill, harness, mcp) with commercial_use in {not-allowed, restricted, unknown} is queued for reverse engineering. Services with unknown terms are flagged for review instead of reverse engineering."
+  },
+  "summary": {
+    "total": 10,
+    "allowed": 6,
+    "allowed-with-obligations": 1,
+    "restricted": 0,
+    "not-allowed": 0,
+    "unknown": 3,
+    "platform": 0,
+    "reverse_engineering_required": 2
+  },
+  "spdx": {
+    "ok": false,
+    "note": "The automated sweep fetches the SPDX licence list and replaces this seed summary."
+  }
+}

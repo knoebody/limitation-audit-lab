@@ -244,6 +244,15 @@
       .facts { grid-template-columns: 1fr; gap: 2px; }
       .facts dt { margin-top: 8px; }
     }
+    .commercial-allowed { background: #34d399; color: #052e22; }
+    .commercial-allowed-with-obligations { background: #5eead4; color: #06382f; }
+    .commercial-restricted { background: #fbbf24; color: #2f2100; }
+    .commercial-not-allowed { background: #fb7185; color: #320a12; }
+    .commercial-unknown { background: #334155; color: #e2e8f0; border-color: rgba(148, 163, 184, 0.28); }
+    .commercial-platform { background: #38bdf8; color: #04121f; }
+    .stat.static { cursor: default; }
+    .stat.static:hover { border-color: var(--line); }
+
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
     }
@@ -339,6 +348,40 @@
       </div>
     </section>
 
+    <section id="atlas" class="atlas" aria-labelledby="atlas-heading">
+      <div class="section-head">
+        <h2 id="atlas-heading">Capability atlas</h2>
+        <p id="cap-count" aria-live="polite">Loading capabilities…</p>
+      </div>
+      <p class="section-note">Platform tools, connection channels, connectable software, services and AI enablers, read live from <code>capabilities/</code>. Device-identifying values are withheld; see <a href="PRIVACY.md">PRIVACY.md</a>.</p>
+      <div class="stats" id="cap-stats" role="group" aria-label="Capability counts"></div>
+      <div class="filters" role="search" aria-label="Filter capabilities">
+        <label class="field search-field">
+          <span class="sr-only">Search capabilities</span>
+          <input id="cap-search" type="search" placeholder="Search capability, licence, input, output…" autocomplete="off" enterkeyhint="search">
+        </label>
+        <label class="field">
+          <span class="sr-only">Kind</span>
+          <select id="cap-kind"><option value="">All kinds</option></select>
+        </label>
+        <label class="field">
+          <span class="sr-only">Commercial use</span>
+          <select id="cap-commercial"><option value="">All commercial use</option></select>
+        </label>
+        <button id="cap-reset" class="btn-ghost" type="button" hidden>Clear filters</button>
+      </div>
+      <div id="cap-list" class="entries"></div>
+      <div class="section-head" style="margin-top: 24px">
+        <h3>Reverse-engineering queue</h3>
+        <p id="cap-queue-count" class="muted">Non-commercial, restricted and unknown-licence code</p>
+      </div>
+      <div id="cap-queue" class="entries"></div>
+      <details class="legend" id="cap-legend">
+        <summary>Coverage, licence summary and sweep throughput</summary>
+        <div id="cap-legend-body" class="legend-body"></div>
+      </details>
+    </section>
+
     <section class="manual" aria-labelledby="manual-heading">
       <div class="section-head">
         <h2 id="manual-heading">Open checks</h2>
@@ -396,6 +439,13 @@
         <a href="ESCALATIONS.md">ESCALATIONS.md</a>
         <a href="PRIVACY.md">PRIVACY.md</a>
         <a href="README.md">README.md</a>
+        <a href="capabilities/atlas.json">capabilities/atlas.json</a>
+        <a href="capabilities/channels.json">capabilities/channels.json</a>
+        <a href="capabilities/enablers.json">capabilities/enablers.json</a>
+        <a href="capabilities/discovered.json">capabilities/discovered.json</a>
+        <a href="capabilities/reverse-engineering-queue.json">capabilities/reverse-engineering-queue.json</a>
+        <a href="capabilities/licenses.json">capabilities/licenses.json</a>
+        <a href="results/github-capabilities-2026-12-23.json">results/github-capabilities-2026-12-23.json</a>
         <a href="registry/limitations.json">registry/limitations.json</a>
         <a href="results/manual-status.json">results/manual-status.json</a>
         <a href="results/compaction-result.json">results/compaction-result.json</a>
@@ -771,6 +821,298 @@
 
       wireEvents();
       loadRegistry().then(loadManual);
+    })();
+  </script>
+
+  <script>
+    (function () {
+      'use strict';
+      var capListEl = document.getElementById('cap-list');
+      var capQueueEl = document.getElementById('cap-queue');
+      var capCountEl = document.getElementById('cap-count');
+      var capSearchEl = document.getElementById('cap-search');
+      var capKindEl = document.getElementById('cap-kind');
+      var capCommercialEl = document.getElementById('cap-commercial');
+      var capResetEl = document.getElementById('cap-reset');
+      var capStatsEl = document.getElementById('cap-stats');
+      var capLegendBody = document.getElementById('cap-legend-body');
+
+      var capItems = [];
+      var capQueue = [];
+      var capDiscovered = null;
+
+      function cel(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function capGet(rel) {
+        return fetch(rel).then(function (res) {
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          return res.json();
+        }).catch(function () { return null; });
+      }
+
+      function commercialBadge(value) {
+        return cel('span', 'badge commercial-' + String(value || 'unknown').toLowerCase(), String(value || 'unknown'));
+      }
+
+      function addStats() {
+        var counts = { total: capItems.length, channels: 0, discovered: 0, allowed: 0, obligations: 0, restricted: 0, unknown: 0 };
+        capItems.forEach(function (item) {
+          if (item.kind === 'channel') counts.channels += 1;
+          if (item.kind === 'repository' || item.kind === 'package' || item.kind === 'service') counts.discovered += 1;
+          if (item.commercial_use === 'allowed') counts.allowed += 1;
+          else if (item.commercial_use === 'allowed-with-obligations') counts.obligations += 1;
+          else if (item.commercial_use === 'restricted' || item.commercial_use === 'not-allowed') counts.restricted += 1;
+          else if (item.commercial_use === 'unknown') counts.unknown += 1;
+        });
+        capStatsEl.textContent = '';
+        var cards = [
+          [counts.total, 'Entries'],
+          [counts.channels, 'Channels'],
+          [counts.discovered, 'Discovered'],
+          [capQueue.length, 'RE queue'],
+          [counts.allowed, 'Allowed'],
+          [counts.obligations, 'Obligations'],
+          [counts.restricted, 'Restricted / NC'],
+          [counts.unknown, 'Unknown']
+        ];
+        cards.forEach(function (row) {
+          var card = cel('div', 'stat static');
+          card.append(cel('span', 'stat-num', String(row[0])));
+          card.append(cel('span', 'stat-label', row[1]));
+          capStatsEl.append(card);
+        });
+      }
+
+      function capCard(item) {
+        var card = cel('article', 'entry');
+        var head = cel('div', 'entry-head');
+        var idWrap = cel('div', 'entry-id');
+        idWrap.append(cel('span', 'entry-id-text', item.id));
+        idWrap.append(cel('span', 'entry-class', item.kind + (item.category ? ' · ' + item.category : '')));
+        head.append(idWrap);
+        var badges = cel('div', 'entry-badges');
+        badges.append(commercialBadge(item.commercial_use));
+        if (item.reverse_engineering_required) badges.append(cel('span', 'badge status-refuted', 'RE queued'));
+        head.append(badges);
+        card.append(head);
+        card.append(cel('p', 'claim', item.name));
+        if (item.description) card.append(cel('p', 'muted', item.description));
+
+        var details = document.createElement('details');
+        var summary = document.createElement('summary');
+        summary.textContent = 'Connection, inputs, outputs and throughput';
+        details.append(summary);
+        var dl = cel('dl', 'facts');
+        var lic = item.license && (item.license.spdx || item.license.name)
+          ? (item.license.spdx || '') + (item.license.spdx && item.license.name ? ' — ' : '') + (item.license.name || '')
+          : 'not recorded';
+        var rows = [
+          ['Channel', item.channel],
+          ['Connection', item.connection],
+          ['Auth', item.auth],
+          ['Needs user', item.needs_user ? 'yes' : 'no'],
+          ['License', lic],
+          ['Commercial use', item.commercial_use],
+          ['Reverse engineering', item.reverse_engineering_required ? 'queued' : 'not required'],
+          ['Inputs', item.inputs ? item.inputs.summary : null],
+          ['Input fields', item.inputs && Array.isArray(item.inputs.fields) ? item.inputs.fields.join(', ') : null],
+          ['Outputs', item.outputs ? item.outputs.summary : null],
+          ['Output fields', item.outputs && Array.isArray(item.outputs.fields) ? item.outputs.fields.join(', ') : null],
+          ['Throughput', item.throughput ? item.throughput.summary : null],
+          ['Observed', item.throughput && item.throughput.observed ? JSON.stringify(item.throughput.observed) : null],
+          ['Status', item.status],
+          ['Limits', item.limits],
+          ['Notes', item.notes]
+        ];
+        rows.forEach(function (row) {
+          if (!row[1]) return;
+          dl.append(cel('dt', null, row[0]));
+          dl.append(cel('dd', null, String(row[1])));
+        });
+        if (Array.isArray(item.evidence) && item.evidence.length) {
+          dl.append(cel('dt', null, 'Evidence'));
+          var dd = document.createElement('dd');
+          var links = cel('div', 'filelinks');
+          item.evidence.forEach(function (path) {
+            var link = cel('a', null, path);
+            link.href = path;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            links.append(link);
+          });
+          dd.append(links);
+          dl.append(dd);
+        }
+        details.append(dl);
+        card.append(details);
+        return card;
+      }
+
+      function renderCapList(list) {
+        capListEl.textContent = '';
+        if (!list.length) {
+          capListEl.append(cel('p', 'empty', 'No capabilities match these filters.'));
+          return;
+        }
+        var frag = document.createDocumentFragment();
+        list.forEach(function (item) { frag.append(capCard(item)); });
+        capListEl.append(frag);
+      }
+
+      function renderQueue() {
+        capQueueEl.textContent = '';
+        if (!capQueue.length) {
+          capQueueEl.append(cel('p', 'empty', 'No reverse-engineering queue items.'));
+          return;
+        }
+        var frag = document.createDocumentFragment();
+        capQueue.forEach(function (item) {
+          var card = cel('article', 'entry');
+          var head = cel('div', 'entry-head');
+          var idWrap = cel('div', 'entry-id');
+          idWrap.append(cel('span', 'entry-id-text', item.id));
+          idWrap.append(cel('span', 'entry-class', 'queue'));
+          head.append(idWrap);
+          var badges = cel('div', 'entry-badges');
+          badges.append(commercialBadge(item.commercial_use));
+          head.append(badges);
+          card.append(head);
+          card.append(cel('p', 'claim', item.name));
+          var dl = cel('dl', 'facts');
+          var rows = [
+            ['Software', item.software_id],
+            ['Reason', item.reason],
+            ['Targets', Array.isArray(item.targets) ? item.targets.join(', ') : null],
+            ['Method', item.method],
+            ['Status', item.status],
+            ['URL', item.url],
+            ['License', item.license ? (item.license.spdx || item.license.name || 'unknown') : 'unknown']
+          ];
+          rows.forEach(function (row) {
+            if (!row[1]) return;
+            dl.append(cel('dt', null, row[0]));
+            dl.append(cel('dd', null, String(row[1])));
+          });
+          card.append(dl);
+          frag.append(card);
+        });
+        capQueueEl.append(frag);
+      }
+
+      function capApply() {
+        var q = capSearchEl.value.trim().toLowerCase();
+        var kind = capKindEl.value;
+        var commercial = capCommercialEl.value;
+        var visible = capItems.filter(function (item) {
+          if (kind && item.kind !== kind) return false;
+          if (commercial && item.commercial_use !== commercial) return false;
+          if (!q) return true;
+          var hay = [
+            item.id, item.name, item.kind, item.category, item.channel, item.connection,
+            item.auth, item.commercial_use, item.description, item.limits, item.notes,
+            item.inputs ? item.inputs.summary : '', item.outputs ? item.outputs.summary : '',
+            item.throughput ? item.throughput.summary : ''
+          ].filter(Boolean).join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+        renderCapList(visible);
+        capCountEl.textContent = 'Showing ' + visible.length + ' of ' + capItems.length + ' capabilities';
+        capResetEl.hidden = !(q || kind || commercial);
+      }
+
+      function renderCapLegend(queueData) {
+        capLegendBody.textContent = '';
+        var ul = document.createElement('ul');
+        if (capDiscovered && capDiscovered.coverage && capDiscovered.coverage.bounds) {
+          ul.append(cel('li', null, 'Coverage: ' + capDiscovered.coverage.bounds));
+        }
+        if (capDiscovered && capDiscovered.generated_utc) {
+          ul.append(cel('li', null, 'Discovered data generated: ' + capDiscovered.generated_utc + (capDiscovered.seed ? ' (seed; the sweep refreshes it)' : '')));
+        }
+        if (queueData && queueData.rule) ul.append(cel('li', null, 'Queue rule: ' + queueData.rule));
+        if (capDiscovered && capDiscovered.license_summary) {
+          ul.append(cel('li', null, 'Licence summary: ' + JSON.stringify(capDiscovered.license_summary)));
+        }
+        if (capDiscovered && capDiscovered.metrics && capDiscovered.metrics.summary) {
+          var sources = Object.keys(capDiscovered.metrics.summary);
+          if (sources.length) {
+            ul.append(cel('li', null, 'Sweep throughput: ' + sources.map(function (s) {
+              var m = capDiscovered.metrics.summary[s];
+              return s + ' ' + m.ok + '/' + m.samples + ' ok, avg ' + m.avg_ms + ' ms';
+            }).join('; ')));
+          }
+        }
+        capLegendBody.append(ul);
+      }
+
+      function capWire() {
+        capSearchEl.addEventListener('input', capApply);
+        capKindEl.addEventListener('change', capApply);
+        capCommercialEl.addEventListener('change', capApply);
+        capResetEl.addEventListener('click', function () {
+          capSearchEl.value = '';
+          capKindEl.value = '';
+          capCommercialEl.value = '';
+          capApply();
+        });
+      }
+
+      capWire();
+      Promise.all([
+        capGet('capabilities/atlas.json'),
+        capGet('capabilities/enablers.json'),
+        capGet('capabilities/channels.json'),
+        capGet('capabilities/discovered.json'),
+        capGet('capabilities/reverse-engineering-queue.json')
+      ]).then(function (results) {
+        if (!results[0] && !results[1] && !results[2] && !results[3]) {
+          capListEl.textContent = '';
+          capListEl.append(cel('p', 'empty', 'Could not load the capability files. Open capabilities/atlas.json from the raw links below.'));
+          capCountEl.textContent = 'Capabilities unavailable';
+          return;
+        }
+        var atlas = results[0] || { entries: [] };
+        var enablers = results[1] || { entries: [] };
+        var channels = results[2] || { entries: [] };
+        capDiscovered = results[3] || { software: [], services: [] };
+        var queueData = results[4] || { items: [] };
+        capQueue = Array.isArray(queueData.items) ? queueData.items : [];
+        capItems = []
+          .concat(Array.isArray(atlas.entries) ? atlas.entries : [])
+          .concat(Array.isArray(enablers.entries) ? enablers.entries : [])
+          .concat(Array.isArray(channels.entries) ? channels.entries : [])
+          .concat(Array.isArray(capDiscovered.software) ? capDiscovered.software : [])
+          .concat(Array.isArray(capDiscovered.services) ? capDiscovered.services : []);
+
+        var kinds = {};
+        var commercials = {};
+        capItems.forEach(function (item) {
+          if (item.kind) kinds[item.kind] = true;
+          if (item.commercial_use) commercials[item.commercial_use] = true;
+        });
+        Object.keys(kinds).sort().forEach(function (k) {
+          var opt = document.createElement('option');
+          opt.value = k;
+          opt.textContent = k;
+          capKindEl.append(opt);
+        });
+        Object.keys(commercials).sort().forEach(function (c) {
+          var opt = document.createElement('option');
+          opt.value = c;
+          opt.textContent = c;
+          capCommercialEl.append(opt);
+        });
+
+        addStats();
+        renderQueue();
+        renderCapLegend(queueData);
+        capApply();
+      });
     })();
   </script>
 </body>

@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-23",
+  "scope": "GitHub session, repository creation and hosted runner observations made during the capability atlas work",
+  "observations": [
+    {
+      "probe": "github_repo owners",
+      "result": "Signed in to GitHub; one account; no organizations; a new repository goes under the signed-in account.",
+      "grade": "E1"
+    },
+    {
+      "probe": "github_repo create",
+      "result": "Created a public repository; added remote origin; pushed main; branch now tracks origin/main; repository visibility public.",
+      "grade": "E1"
+    },
+    {
+      "probe": "GitHub Actions validate workflow",
+      "result": "Queued on push, then passed on the hosted runner in 6 s.",
+      "grade": "E1"
+    },
+    {
+      "probe": "GitHub Actions environment",
+      "result": "Workflows use the injected GITHUB_TOKEN for repository API and CLI checks; no personal access token was stored in project files.",
+      "grade": "E1"
+    }
+  ],
+  "notes": "Account handle and owner email were kept out of project files for public release; see PRIVACY.md."
+}

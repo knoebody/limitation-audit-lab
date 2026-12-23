@@ -105,6 +105,10 @@ Captured 2026-12-23 on an iPhone WebKit runtime in FreeMilk. The registry is `re
 
 The main untested automated boundaries are the 1,000-entry listing cap, the exact 50 MB boundary (a 100 MB direct file was refused; small direct files and example.com HTML downloaded), final-URL/redirect observation, and background-only rendering/script execution. The six-tab per-call limit is settled (6 accepted, 7 refused 2/2); the 2 MB skip has a line-1 reader control and the NUL fixture is independently classified as binary, while the PNG binary skip remains confounded. These are labelled E0 or E1 in the registry rather than confirmed.
 
+## Capability atlas
+
+The capability atlas maps what this chat can do and what it can connect to: `capabilities/atlas.json` (platform tools and connectors), `capabilities/channels.json` (connection channels), `capabilities/enablers.json` (harnesses, models and AI enablers), plus sweep-generated `capabilities/discovered.json`, `capabilities/licenses.json` and `capabilities/reverse-engineering-queue.json`. `scripts/sweep.mjs` fills the discovered and licence files from GitHub, npm, SPDX, the FreeMilk services lookup and Actions CLI checks; `scripts/hour.mjs` runs the hour-long probe. The dashboard shows the atlas live. Findings and decisions are recorded in `reports/session-report.md` and `reports/hour-run-report.md`.
+
 ## Caveats
 
 - This cannot prove hidden token/context budgets, model weights, tool implementation, safety-policy internals, or another chat's state.

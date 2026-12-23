@@ -1,0 +1,40 @@
+name: Capability hour run
+
+on:
+  push:
+    paths:
+      - 'capabilities/hour-trigger.txt'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: atlas-hour
+  cancel-in-progress: false
+
+jobs:
+  hour:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Validate before the hour run
+        run: node scripts/validate.mjs
+      - name: Run the hour capability test
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          HOUR_SECONDS: '3600'
+          CYCLE_SECONDS: '300'
+        run: node scripts/hour.mjs

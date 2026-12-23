@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-23T00:00:00.000Z",
+  "rule": "Code (repository, package, skill, harness, mcp) with commercial_use in {not-allowed, restricted, unknown} is queued for reverse engineering. Services with unknown terms are flagged for review instead of reverse engineering.",
+  "total": 2,
+  "items": [
+    {
+      "id": "RE-001",
+      "software_id": "SW-GH-42555422",
+      "name": "onethawt/reverseengineering-reading-list",
+      "url": "https://github.com/onethawt/reverseengineering-reading-list",
+      "source": "github-search",
+      "license": { "spdx": null, "name": null },
+      "commercial_use": "unknown",
+      "reason": "No licence metadata or unknown commercial-use terms.",
+      "targets": ["public interfaces", "inputs", "outputs", "behaviour", "limits"],
+      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
+      "status": "queued",
+      "evidence": ["capabilities/discovered.json", "capabilities/reverse-engineering-queue.json"]
+    },
+    {
+      "id": "RE-002",
+      "software_id": "SW-GH-1416831262",
+      "name": "zhuyansen/awesome-ai-reverse-engineering",
+      "url": "https://github.com/zhuyansen/awesome-ai-reverse-engineering",
+      "source": "github-search",
+      "license": { "spdx": "NOASSERTION", "name": "Other" },
+      "commercial_use": "unknown",
+      "reason": "No licence metadata or unknown commercial-use terms.",
+      "targets": ["public interfaces", "inputs", "outputs", "behaviour", "limits"],
+      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
+      "status": "queued",
+      "evidence": ["capabilities/discovered.json", "capabilities/reverse-engineering-queue.json"]
+    }
+  ]
+}

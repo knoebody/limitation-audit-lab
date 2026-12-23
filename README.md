@@ -31,3 +31,11 @@ Evidence grades: E0 = contract only; E1 = single observation; E2 = repeated cont
 - GitHub Actions runs `node scripts/validate.mjs` on every push to check JSON validity, registry/report counts, evidence paths, index links and the public-release scrub.
   Run the same check locally with `node scripts/validate.mjs` after editing the audit.
 - Device-identifying values were withheld for public release; see `PRIVACY.md`.
+
+## Capability atlas
+
+- `capabilities/atlas.json` holds the platform capabilities and connectors; `capabilities/channels.json` lists every connection channel; `capabilities/enablers.json` catalogues harnesses, models and AI enablers.
+- `scripts/sweep.mjs` discovers connectable software, services and licences (GitHub, npm, SPDX, FreeMilk services lookup, Actions CLI checks) and writes `capabilities/discovered.json`, `capabilities/reverse-engineering-queue.json`, `capabilities/licenses.json` and `reports/atlas-sweep-report.md`. Run it locally with `node scripts/sweep.mjs`; GitHub Actions runs it on every push.
+- `scripts/license.mjs` classifies licences into allowed, allowed-with-obligations, restricted, not-allowed and unknown; code without commercial permission goes to the reverse-engineering queue.
+- `scripts/hour.mjs` runs the hour capability test (GitHub rate limits, service lookup, npm search, raw repository reads) and writes `capabilities/hour-metrics.json`, `capabilities/hour-findings.json` and the hour reports. Pushing a change to `capabilities/hour-trigger.txt` starts it in GitHub Actions.
+- The dashboard reads all of these files live; the report and raw files stay under `reports/` and `capabilities/`.

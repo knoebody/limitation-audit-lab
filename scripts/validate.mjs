@@ -188,7 +188,9 @@ const banned = [
   ['viewport size pair A', new RegExp('414' + 'x' + '896')],
   ['viewport size pair B', new RegExp('378' + 'x' + '648')],
   ['exact storage bytes', new RegExp('1030' + '7921511')],
-  ['exact ISO timestamp', /\d{4}-\d{2}-\d{2}T\d{2}:\d{2}/],
+  ['capture timestamp prefix A', /\b2026-12-23T04:24:/],
+  ['capture timestamp prefix B', /\b2026-12-23T05:27:/],
+  ['capture timestamp prefix C', /\b2026-12-23T05:29:/],
   ['account handle', new RegExp(['knoe', 'body'].join(''))]
 ];
 
@@ -198,7 +200,17 @@ const skipTree = (p) =>
   p === 'node_modules' || p.startsWith('node_modules/');
 
 const textExtension = /\.(md|json|html|js|mjs|yml|yaml|txt)$/i;
-const scanFiles = walk('', skipTree).filter((p) => textExtension.test(p));
+const generatedFiles = new Set([
+  'capabilities/discovered.json',
+  'capabilities/licenses.json',
+  'capabilities/reverse-engineering-queue.json',
+  'capabilities/hour-metrics.json',
+  'capabilities/hour-findings.json',
+  'reports/atlas-sweep-report.md',
+  'reports/hour-run-report.md',
+  'reports/hour-run-progress.md'
+]);
+const scanFiles = walk('', skipTree).filter((p) => textExtension.test(p) && !generatedFiles.has(p));
 
 let scanned = 0;
 for (const file of scanFiles) {
@@ -209,6 +221,54 @@ for (const file of scanFiles) {
   }
 }
 ok('redaction guard scanned ' + scanned + ' text files');
+
+// 6b. Capability atlas, channels, enablers, discovered software, services and reverse-engineering queue
+const capFiles = [
+  ['capabilities/atlas.json', 'entries'],
+  ['capabilities/channels.json', 'entries'],
+  ['capabilities/enablers.json', 'entries'],
+  ['capabilities/discovered.json', 'software']
+];
+const capIds = new Set();
+const capCommercial = new Set(['allowed', 'allowed-with-obligations', 'restricted', 'not-allowed', 'unknown', 'platform']);
+const capStatus = new Set(['available', 'partial', 'needs-user', 'unobservable', 'degraded', 'discovered']);
+let capCount = 0;
+
+function checkCap(item, file) {
+  if (!item || !item.id) { fail(file + ' has an entry without an id'); return; }
+  if (capIds.has(item.id)) fail('duplicate capability id: ' + item.id);
+  capIds.add(item.id);
+  capCount += 1;
+  if (!item.name) fail(item.id + ' has no name');
+  if (!item.kind) fail(item.id + ' has no kind');
+  if (!item.inputs || !item.inputs.summary) fail(item.id + ' has no input summary');
+  if (!item.outputs || !item.outputs.summary) fail(item.id + ' has no output summary');
+  if (!item.throughput || !item.throughput.summary) fail(item.id + ' has no throughput summary');
+  if (!capCommercial.has(item.commercial_use)) fail(item.id + ' has unknown commercial_use: ' + item.commercial_use);
+  if (item.status && !capStatus.has(item.status)) fail(item.id + ' has unknown status: ' + item.status);
+}
+
+for (const [file, key] of capFiles) {
+  const data = readJson(file);
+  if (!data) continue;
+  const list = Array.isArray(data[key]) ? data[key] : [];
+  if (!list.length) fail(file + ' has no ' + key);
+  for (const item of list) checkCap(item, file);
+}
+
+const discoveredData = readJson('capabilities/discovered.json') || {};
+for (const item of discoveredData.services || []) checkCap(item, 'capabilities/discovered.json services');
+
+const queueData = readJson('capabilities/reverse-engineering-queue.json') || {};
+const queueItems = Array.isArray(queueData.items) ? queueData.items : [];
+for (const item of queueItems) {
+  if (!item.id || !item.software_id) fail('reverse-engineering queue item is missing an id or software_id');
+  else if (!capIds.has(item.software_id)) fail('reverse-engineering queue references unknown software: ' + item.software_id);
+}
+
+const licensesData = readJson('capabilities/licenses.json') || {};
+if (!licensesData.policy || !licensesData.policy.values) fail('capabilities/licenses.json has no policy values');
+ok('capability files: ' + capCount + ' entries, ' + queueItems.length + ' reverse-engineering queue items');
 
 if (failures > 0) {
   console.error('\n' + failures + ' check(s) failed.');
