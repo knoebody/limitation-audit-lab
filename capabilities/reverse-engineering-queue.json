@@ -1,11 +1,37 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-23T16:09:14.959Z",
+  "generated_utc": "2026-12-23T16:13:22.813Z",
   "rule": "Code (repository, package, skill, harness, mcp) with commercial_use in {not-allowed, restricted, unknown} is queued for reverse engineering. Services with unknown terms are flagged for review instead of reverse engineering.",
-  "total": 27,
+  "total": 22,
   "items": [
     {
       "id": "RE-001",
+      "software_id": "SW-GH-193215554",
+      "name": "n8n-io/n8n",
+      "url": "https://github.com/n8n-io/n8n",
+      "source": "github-search",
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "commercial_use": "unknown",
+      "reason": "No licence metadata or unknown commercial-use terms.",
+      "targets": [
+        "public interfaces",
+        "inputs",
+        "outputs",
+        "behaviour",
+        "limits"
+      ],
+      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
+      "status": "queued",
+      "evidence": [
+        "capabilities/discovered.json",
+        "capabilities/reverse-engineering-queue.json"
+      ]
+    },
+    {
+      "id": "RE-002",
       "software_id": "SW-GH-1061953414",
       "name": "anthropics/skills",
       "url": "https://github.com/anthropics/skills",
@@ -31,7 +57,33 @@
       ]
     },
     {
-      "id": "RE-002",
+      "id": "RE-003",
+      "software_id": "SW-GH-614765452",
+      "name": "Significant-Gravitas/AutoGPT",
+      "url": "https://github.com/Significant-Gravitas/AutoGPT",
+      "source": "github-search",
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "commercial_use": "unknown",
+      "reason": "No licence metadata or unknown commercial-use terms.",
+      "targets": [
+        "public interfaces",
+        "inputs",
+        "outputs",
+        "behaviour",
+        "limits"
+      ],
+      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
+      "status": "queued",
+      "evidence": [
+        "capabilities/discovered.json",
+        "capabilities/reverse-engineering-queue.json"
+      ]
+    },
+    {
+      "id": "RE-004",
       "software_id": "SW-GH-626805178",
       "name": "langgenius/dify",
       "url": "https://github.com/langgenius/dify",
@@ -57,66 +109,14 @@
       ]
     },
     {
-      "id": "RE-003",
-      "software_id": "SW-GH-890668799",
-      "name": "modelcontextprotocol/servers",
-      "url": "https://github.com/modelcontextprotocol/servers",
-      "source": "github-search",
-      "license": {
-        "spdx": "NOASSERTION",
-        "name": "Other"
-      },
-      "commercial_use": "unknown",
-      "reason": "No licence metadata or unknown commercial-use terms.",
-      "targets": [
-        "public interfaces",
-        "inputs",
-        "outputs",
-        "behaviour",
-        "limits"
-      ],
-      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
-      "status": "queued",
-      "evidence": [
-        "capabilities/discovered.json",
-        "capabilities/reverse-engineering-queue.json"
-      ]
-    },
-    {
-      "id": "RE-004",
-      "software_id": "SW-GH-52631841",
-      "name": "realworld-apps/realworld",
-      "url": "https://github.com/realworld-apps/realworld",
-      "source": "github-search",
-      "license": {
-        "spdx": "NOASSERTION",
-        "name": "Other"
-      },
-      "commercial_use": "unknown",
-      "reason": "No licence metadata or unknown commercial-use terms.",
-      "targets": [
-        "public interfaces",
-        "inputs",
-        "outputs",
-        "behaviour",
-        "limits"
-      ],
-      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
-      "status": "queued",
-      "evidence": [
-        "capabilities/discovered.json",
-        "capabilities/reverse-engineering-queue.json"
-      ]
-    },
-    {
       "id": "RE-005",
-      "software_id": "SW-GH-22670857",
-      "name": "enaqx/awesome-react",
-      "url": "https://github.com/enaqx/awesome-react",
+      "software_id": "SW-GH-701547123",
+      "name": "open-webui/open-webui",
+      "url": "https://github.com/open-webui/open-webui",
       "source": "github-search",
       "license": {
-        "spdx": null,
-        "name": null
+        "spdx": "NOASSERTION",
+        "name": "Other"
       },
       "commercial_use": "unknown",
       "reason": "No licence metadata or unknown commercial-use terms.",
@@ -136,9 +136,9 @@
     },
     {
       "id": "RE-006",
-      "software_id": "SW-GH-188660663",
-      "name": "CorentinJ/Real-Time-Voice-Cloning",
-      "url": "https://github.com/CorentinJ/Real-Time-Voice-Cloning",
+      "software_id": "SW-GH-1108837393",
+      "name": "code-yeongyu/oh-my-openagent",
+      "url": "https://github.com/code-yeongyu/oh-my-openagent",
       "source": "github-search",
       "license": {
         "spdx": "NOASSERTION",
@@ -162,58 +162,6 @@
     },
     {
       "id": "RE-007",
-      "software_id": "SW-GH-838695230",
-      "name": "DavidHDev/react-bits",
-      "url": "https://github.com/DavidHDev/react-bits",
-      "source": "github-search",
-      "license": {
-        "spdx": "NOASSERTION",
-        "name": "Other"
-      },
-      "commercial_use": "unknown",
-      "reason": "No licence metadata or unknown commercial-use terms.",
-      "targets": [
-        "public interfaces",
-        "inputs",
-        "outputs",
-        "behaviour",
-        "limits"
-      ],
-      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
-      "status": "queued",
-      "evidence": [
-        "capabilities/discovered.json",
-        "capabilities/reverse-engineering-queue.json"
-      ]
-    },
-    {
-      "id": "RE-008",
-      "software_id": "SW-GH-573661753",
-      "name": "activepieces/activepieces",
-      "url": "https://github.com/activepieces/activepieces",
-      "source": "github-search",
-      "license": {
-        "spdx": "NOASSERTION",
-        "name": "Other"
-      },
-      "commercial_use": "unknown",
-      "reason": "No licence metadata or unknown commercial-use terms.",
-      "targets": [
-        "public interfaces",
-        "inputs",
-        "outputs",
-        "behaviour",
-        "limits"
-      ],
-      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
-      "status": "queued",
-      "evidence": [
-        "capabilities/discovered.json",
-        "capabilities/reverse-engineering-queue.json"
-      ]
-    },
-    {
-      "id": "RE-009",
       "software_id": "SW-GH-863835427",
       "name": "fosrl/pangolin",
       "url": "https://github.com/fosrl/pangolin",
@@ -239,7 +187,7 @@
       ]
     },
     {
-      "id": "RE-010",
+      "id": "RE-008",
       "software_id": "SW-GH-931950959",
       "name": "liyupi/ai-guide",
       "url": "https://github.com/liyupi/ai-guide",
@@ -265,33 +213,7 @@
       ]
     },
     {
-      "id": "RE-011",
-      "software_id": "SW-GH-862578138",
-      "name": "modelcontextprotocol/typescript-sdk",
-      "url": "https://github.com/modelcontextprotocol/typescript-sdk",
-      "source": "github-search",
-      "license": {
-        "spdx": "NOASSERTION",
-        "name": "Other"
-      },
-      "commercial_use": "unknown",
-      "reason": "No licence metadata or unknown commercial-use terms.",
-      "targets": [
-        "public interfaces",
-        "inputs",
-        "outputs",
-        "behaviour",
-        "limits"
-      ],
-      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
-      "status": "queued",
-      "evidence": [
-        "capabilities/discovered.json",
-        "capabilities/reverse-engineering-queue.json"
-      ]
-    },
-    {
-      "id": "RE-012",
+      "id": "RE-009",
       "software_id": "SW-GH-19537979",
       "name": "TykTechnologies/tyk",
       "url": "https://github.com/TykTechnologies/tyk",
@@ -317,59 +239,7 @@
       ]
     },
     {
-      "id": "RE-013",
-      "software_id": "SW-GH-862570523",
-      "name": "modelcontextprotocol/modelcontextprotocol",
-      "url": "https://github.com/modelcontextprotocol/modelcontextprotocol",
-      "source": "github-search",
-      "license": {
-        "spdx": "NOASSERTION",
-        "name": "Other"
-      },
-      "commercial_use": "unknown",
-      "reason": "No licence metadata or unknown commercial-use terms.",
-      "targets": [
-        "public interfaces",
-        "inputs",
-        "outputs",
-        "behaviour",
-        "limits"
-      ],
-      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
-      "status": "queued",
-      "evidence": [
-        "capabilities/discovered.json",
-        "capabilities/reverse-engineering-queue.json"
-      ]
-    },
-    {
-      "id": "RE-014",
-      "software_id": "SW-GH-927890076",
-      "name": "modelcontextprotocol/registry",
-      "url": "https://github.com/modelcontextprotocol/registry",
-      "source": "github-search",
-      "license": {
-        "spdx": "NOASSERTION",
-        "name": "Other"
-      },
-      "commercial_use": "unknown",
-      "reason": "No licence metadata or unknown commercial-use terms.",
-      "targets": [
-        "public interfaces",
-        "inputs",
-        "outputs",
-        "behaviour",
-        "limits"
-      ],
-      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
-      "status": "queued",
-      "evidence": [
-        "capabilities/discovered.json",
-        "capabilities/reverse-engineering-queue.json"
-      ]
-    },
-    {
-      "id": "RE-015",
+      "id": "RE-010",
       "software_id": "SW-GH-251041078",
       "name": "CreditTone/hooker",
       "url": "https://github.com/CreditTone/hooker",
@@ -395,7 +265,7 @@
       ]
     },
     {
-      "id": "RE-016",
+      "id": "RE-011",
       "software_id": "SW-GH-1225365569",
       "name": "AgnesAI-Labs/AgnesAI-Models",
       "url": "https://github.com/AgnesAI-Labs/AgnesAI-Models",
@@ -421,7 +291,7 @@
       ]
     },
     {
-      "id": "RE-017",
+      "id": "RE-012",
       "software_id": "SW-GH-42555422",
       "name": "onethawt/reverseengineering-reading-list",
       "url": "https://github.com/onethawt/reverseengineering-reading-list",
@@ -447,7 +317,7 @@
       ]
     },
     {
-      "id": "RE-018",
+      "id": "RE-013",
       "software_id": "SW-GH-1106615912",
       "name": "Draculabo/AntigravityManager",
       "url": "https://github.com/Draculabo/AntigravityManager",
@@ -473,7 +343,33 @@
       ]
     },
     {
-      "id": "RE-019",
+      "id": "RE-014",
+      "software_id": "SW-GH-1479389151",
+      "name": "Minglink/Antigravity-jailbreak",
+      "url": "https://github.com/Minglink/Antigravity-jailbreak",
+      "source": "github-search",
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "commercial_use": "unknown",
+      "reason": "No licence metadata or unknown commercial-use terms.",
+      "targets": [
+        "public interfaces",
+        "inputs",
+        "outputs",
+        "behaviour",
+        "limits"
+      ],
+      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
+      "status": "queued",
+      "evidence": [
+        "capabilities/discovered.json",
+        "capabilities/reverse-engineering-queue.json"
+      ]
+    },
+    {
+      "id": "RE-015",
       "software_id": "SW-GH-1195118351",
       "name": "hitmux/HitCC",
       "url": "https://github.com/hitmux/HitCC",
@@ -499,33 +395,7 @@
       ]
     },
     {
-      "id": "RE-020",
-      "software_id": "SW-GH-1233480477",
-      "name": "tizzy916/humanities-writing-companion",
-      "url": "https://github.com/tizzy916/humanities-writing-companion",
-      "source": "github-search",
-      "license": {
-        "spdx": "NOASSERTION",
-        "name": "Other"
-      },
-      "commercial_use": "unknown",
-      "reason": "No licence metadata or unknown commercial-use terms.",
-      "targets": [
-        "public interfaces",
-        "inputs",
-        "outputs",
-        "behaviour",
-        "limits"
-      ],
-      "method": "Clean-room black-box observation: run the CLI or tests in GitHub Actions only if the licence allows it; record inputs, outputs, timing and limits without copying source.",
-      "status": "queued",
-      "evidence": [
-        "capabilities/discovered.json",
-        "capabilities/reverse-engineering-queue.json"
-      ]
-    },
-    {
-      "id": "RE-021",
+      "id": "RE-016",
       "software_id": "SW-GH-1416422569",
       "name": "yibie/awesome-rea",
       "url": "https://github.com/yibie/awesome-rea",
@@ -551,7 +421,7 @@
       ]
     },
     {
-      "id": "RE-022",
+      "id": "RE-017",
       "software_id": "SW-GH-1165098044",
       "name": "0xMH/fichero-printer",
       "url": "https://github.com/0xMH/fichero-printer",
@@ -577,7 +447,7 @@
       ]
     },
     {
-      "id": "RE-023",
+      "id": "RE-018",
       "software_id": "SW-GH-1203529166",
       "name": "xuemian168/qqpet_automation",
       "url": "https://github.com/xuemian168/qqpet_automation",
@@ -603,7 +473,7 @@
       ]
     },
     {
-      "id": "RE-024",
+      "id": "RE-019",
       "software_id": "SW-GH-1416831262",
       "name": "zhuyansen/awesome-ai-reverse-engineering",
       "url": "https://github.com/zhuyansen/awesome-ai-reverse-engineering",
@@ -629,7 +499,7 @@
       ]
     },
     {
-      "id": "RE-025",
+      "id": "RE-020",
       "software_id": "SW-NPM--modelcontextprotocol-server-filesystem",
       "name": "@modelcontextprotocol/server-filesystem",
       "url": "https://www.npmjs.com/package/@modelcontextprotocol/server-filesystem",
@@ -655,7 +525,7 @@
       ]
     },
     {
-      "id": "RE-026",
+      "id": "RE-021",
       "software_id": "SW-NPM--processon-mcp-server-processon-node",
       "name": "@processon/mcp-server-processon-node",
       "url": "https://www.npmjs.com/package/@processon/mcp-server-processon-node",
@@ -681,7 +551,7 @@
       ]
     },
     {
-      "id": "RE-027",
+      "id": "RE-022",
       "software_id": "SW-NPM--sentry-mcp-server",
       "name": "@sentry/mcp-server",
       "url": "https://www.npmjs.com/package/@sentry/mcp-server",
