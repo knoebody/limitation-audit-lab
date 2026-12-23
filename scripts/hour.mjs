@@ -1,7 +1,7 @@
 // Hour-long capability test run: probes availability, latency, rate limits, service lookup and raw repo access for >= 60 minutes.
 // Runs in GitHub Actions: node scripts/hour.mjs. Env: HOUR_SECONDS (default 3600), CYCLE_SECONDS (default 300), GITHUB_TOKEN, GITHUB_REPOSITORY.
 import { execFileSync } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -197,7 +197,14 @@ function git(args) {
 
 function commitProgress(message) {
   if (!git(['status', '--porcelain'])) return;
-  git(['add', 'capabilities/hour-metrics.json', 'capabilities/hour-findings.json', 'reports/hour-run-progress.md', 'reports/hour-run-report.md']);
+  const files = [
+    'capabilities/hour-metrics.json',
+    'capabilities/hour-findings.json',
+    'reports/hour-run-progress.md',
+    'reports/hour-run-report.md'
+  ].filter((p) => existsSync(join(root, p)));
+  if (!files.length) return;
+  git(['add', ...files]);
   git(['commit', '-m', message + ' [skip ci]']);
   const push = git(['push']);
   if (/error|rejected|failed|fatal/i.test(push)) {
