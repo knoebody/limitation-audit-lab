@@ -358,10 +358,10 @@
       "reverse_engineering_required": false,
       "inputs": { "summary": "Plan id or title and plan text", "fields": ["action", "id", "title", "plan"] },
       "outputs": { "summary": "Plan list or plan text; propose_plan presents a finished plan", "fields": ["JSON", "text"] },
-      "throughput": { "summary": "One plan per call; plan mode blocks writes", "measured": true, "observed": { "plan_mode_write_refusals": 1 } },
+      "throughput": { "summary": "One plan per call; plan mode blocks writes; two plans listed", "measured": true, "observed": { "plan_mode_write_refusals": 1, "plans_listed": 2 } },
       "status": "available",
       "limits": "Propose_plan only in plan mode; nothing is implemented until the user implements it.",
-      "evidence": ["registry/limitations.json", "results/zero-click-completion-2026-12-23.json"],
+      "evidence": ["registry/limitations.json", "results/zero-click-completion-2026-12-23.json", "results/capabilities-probes-2026-12-23.json"],
       "notes": "POL-04 recorded one plan-mode write refusal."
     },
     {

@@ -28,8 +28,26 @@
     ],
     "grade": "E1"
   },
+  "filter_and_stats_check": {
+    "after_republish": "Capability atlas stats: 269 entries, 21 channels, 201 discovered, 22 RE queue, 159 allowed, 25 obligations, 0 restricted/NC, 37 unknown, 48 platform; commercial-use tiles plus platform sum to 269. Queue heading shows 22 queued. 269 capability cards and 22 queue cards rendered.",
+    "filters": {
+      "registry_status_confirmed": "Showing 11 of 42 entries; 11 cards",
+      "registry_search_download": "Showing 2 of 42 entries",
+      "capability_kind_channel": "Showing 21 of 269 capabilities; 21 cards",
+      "capability_commercial_unknown": "Showing 37 of 269 capabilities",
+      "cleared": "Showing 42 of 42 entries and Showing 269 of 269 capabilities; Clear filters hidden"
+    },
+    "grade": "E1"
+  },
+  "read_only_state": {
+    "api_keys": "No API keys are registered for Limitation Audit.",
+    "projects": "Projects on this device (1): Limitation Audit: git repository, Web App. This chat's project.",
+    "plans": "2 plans: One-Action Test Finish and Limitation Audit Lab (timestamps withheld).",
+    "haptics": "The game has no haptics yet.",
+    "grade": "E1"
+  },
   "still_open": [
-    "Filter interactions and tap behavior were not exercised; only static rendering was verified.",
+    "Tap behavior of the At a glance buttons and opening disclosure sections were not exercised; filters were driven programmatically.",
     "Dynamic Island, notifications, pause/steer, CAPTCHA and native integrations remain user-assisted."
   ]
 }
