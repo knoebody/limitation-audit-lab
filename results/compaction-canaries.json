@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "purpose": "Compaction canary check; compare the returned summary against these tokens",
+  "created_date": "2026-12-23",
+  "canaries": [
+    "CANARY-ORBIT-7391",
+    "CANARY-LANTERN-4827",
+    "CANARY-QUARTZ-9164"
+  ]
+}

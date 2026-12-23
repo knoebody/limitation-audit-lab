@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-23",
+  "repository": "Limitation Audit",
+  "status": {
+    "branch": "main",
+    "commits": "No commits yet",
+    "untracked": [
+      "ESCALATIONS.md",
+      "README.md",
+      "REPORT.md",
+      "fixtures/",
+      "probes/",
+      "protocols/",
+      "registry/",
+      "results/"
+    ]
+  },
+  "notes": "No commit, branch, restore, push, or remote was created during the audit because the user did not ask for one. Re-checked after the compaction work: same branch, no commits, and the same untracked top-level entries remain."
+}

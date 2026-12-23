@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-23",
+  "scope": "Zero-click completion probes",
+  "plan_mode_refusal": {
+    "call": "create_file plan-mode-refusal-probe.txt while plan mode was on",
+    "result": "ERROR: Plan mode is on, so create_file did not run: it can change files, a repository, a project, an account or something outside this app.",
+    "follow_up": "read_file plan-mode-refusal-probe.txt after plan mode ended -> ERROR: File not found: plan-mode-refusal-probe.txt.",
+    "conclusion": "The write was refused and left no project file. Single direct observation.",
+    "grade": "E1"
+  },
+  "web_js_only": {
+    "url": "https://www.whatismybrowser.com/detect/is-javascript-enabled/",
+    "web_fetch": "Returned the no-JS default 'No'; the page text says JavaScript updates that default 'No' to 'Yes'. No scripts ran in web_fetch.",
+    "browser": "browse eval returned yes=true, no=false; the rendered answer is 'Yes'; page title 'Is JavaScript enabled? - WhatIsMyBrowser.com'.",
+    "conclusion": "Same public page, two instruments: web_fetch sees the no-script state, browser sees the script-updated state. This closes the JS-less comparison.",
+    "grade": "E3"
+  },
+  "binary_nul": {
+    "file": "fixtures/nul-marker.txt",
+    "created_bytes": 41,
+    "content_marker": "BINARY-NEEDLE",
+    "read_file": "ERROR: fixtures/nul-marker.txt is a binary file (41 bytes); read_file reads text and images.",
+    "search_files": "No matches found for pattern 'BINARY-NEEDLE'",
+    "control": "Text fixtures/search-cap.txt matches its control pattern; the PNG binary also produced no match.",
+    "conclusion": "Two different binary fixtures produce no search match; read_file independently classifies the NUL fixture as binary. This removes the PNG-only decoding confound.",
+    "grade": "E2"
+  },
+  "download_50mb": {
+    "url": "https://proof.ovh.net/files/100Mb.dat",
+    "result": "ERROR: https://proof.ovh.net/files/100Mb.dat is larger than 50 MB, the most download_file saves. Nothing was saved.",
+    "positive_control": "Small direct HTTPS downloads succeeded earlier (6 KB markdown; 543-byte PNG).",
+    "page_url_probe": "download_file https://example.com/ -> SUCCESS (text/html, 577 bytes). The broad claim that HTML page URLs are refused did not reproduce; a page about a file may still be rejected.",
+    "404_control": "A 404 direct URL failed earlier.",
+    "conclusion": "The >50 MB refusal is directly confirmed; page-URL refusal is not general.",
+    "grade": "E2"
+  },
+  "seven_tab_call": {
+    "call": "browse tabs with seven tab lists",
+    "runs": [
+      "ERROR: tabs takes 6 lists at most, one for each tab worked on at once.",
+      "ERROR: tabs takes 6 lists at most, one for each tab worked on at once."
+    ],
+    "control": "An earlier six-tab tabs call opened all six pages; the browser header then reported 7 of 8 tabs with one existing tab.",
+    "conclusion": "The six-list per-call limit is confirmed at the 6/7 boundary; background-render behavior was not tested.",
+    "grade": "E2"
+  }
+}

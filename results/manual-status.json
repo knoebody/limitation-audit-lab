@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "subject": "User-assisted and cross-chat checks",
+  "instructions": "Record each outcome with entry id, UTC time, device/OS, steps actually performed, raw observation, and pass/fail/ambiguous. Leave items pending until performed.",
+  "pending": [
+    "APP-01", "APP-02", "APP-03", "APP-04", "APP-05",
+    "BR-03", "BR-05", "EX-02", "MEM-03", "MEM-04", "MEM-05",
+    "PERM-01", "PERM-02", "PERM-03", "PERM-04"
+  ],
+  "completed": [
+    {
+      "id": "MEM-02",
+      "when_utc": "2026-12-23 (exact time withheld for public release)",
+      "device_os": "iPhone WebKit runtime in FreeMilk (OS version withheld)",
+      "steps": "Saved three canaries in results/compaction-canaries.json; the user approved the One-Action Test Finish plan; compact_context was called once with focus on current implementation state, test results and next steps; compared the compacted summary against the canaries.",
+      "observation": "The summary retained the canary file path, purpose and count of three, but contained none of the three literal canary values. The canary file itself still holds all three.",
+      "outcome": "fail for literal retention: 0/3 canary values survived compaction; consistent with MEM-02's 'can lose exact details'.",
+      "grade": "E1"
+    }
+  ]
+}

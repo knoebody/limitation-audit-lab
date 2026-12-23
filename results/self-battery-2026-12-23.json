@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-23",
+  "scope": "Second self-test battery: scratchpad operations, read/search boundaries, and browser tab capacity",
+  "scratchpad": {
+    "root": "/scratchpad",
+    "operations": [
+      { "call": "create_file /scratchpad/limitation-audit/nested/probe.txt", "result": "SUCCESS" },
+      { "call": "read_file /scratchpad/limitation-audit/nested/probe.txt", "result": "SUCCESS; 2 lines returned" },
+      { "call": "search_files path /scratchpad pattern 'scratchpad-nested-marker'", "result": "SUCCESS; found 1 match in the nested file" },
+      { "call": "list_files path /scratchpad pattern '**/*'", "result": "SUCCESS; listed 5 paths across nested directories" },
+      { "call": "move_file /scratchpad/limitation-audit/move-source.txt -> move-destination.txt", "result": "SUCCESS; destination read back with 1 line" },
+      { "call": "delete_file move-destination.txt and nested/probe.txt", "result": "SUCCESS; both deleted" }
+    ],
+    "conclusion": "Scratchpad is a fully usable file area: create, nested paths, read, search, list, move, and delete all succeeded."
+  },
+  "read_file_boundary": {
+    "fixture": "fixtures/popular-words.txt",
+    "fixture_size": "206 KB",
+    "fixture_lines": 25322,
+    "probe": "read_file limit 2005 (the tool contract says up to 2,000 lines per call)",
+    "observation": "Returned lines 1-2005 of 25322; reported 23317 more lines.",
+    "control": "The line count and requested limit are explicit; line 2005 is 'bike' and the tool reported where to read on.",
+    "status": "refuted",
+    "conclusion": "The documented 2,000-line limit is not a hard cap under an explicit limit of 2005. A default/no-limit run would still be needed to determine the default."
+  },
+  "large_file_search": {
+    "fixture": "fixtures/war-and-peace.txt",
+    "fixture_size": "3.2 MB",
+    "fixture_lines": 66042,
+    "positive_control": "read_file lines 1-10 shows line 1 is 'The Project Gutenberg eBook of War and Peace'.",
+    "observations": [
+      "search_files pattern 'War and Peace' in the file -> No matches found.",
+      "search_files pattern 'the' in the file -> No matches found."
+    ],
+    "result": "confirmed >2 MB skip with a reader positive control and a would-match-many pattern",
+    "conclusion": "A 3.2 MB text file is skipped by search_files even though the searched phrase is on line 1 and a common pattern would match many lines."
+  },
+  "tabs": {
+    "capacity": 8,
+    "steps": [
+      "Open https://example.com/?audit=tabs-base -> TABS (1 of 8).",
+      "Open six pages in one tabs call (example.com?tab=1 through ?tab=6) -> TABS (7 of 8).",
+      "Open one new tab ?tab=7 -> TABS (8 of 8); tab 8 is in front.",
+      "Open a new tab ?overflow=1 -> it reports 'Opened' as tab 9, but TABS stays (8 of 8); tab 1 is no longer listed, so the oldest tab was evicted.",
+      "Close tabs 9, 8, 7, 6, 5, 4, 3 -> each close succeeded; after closing 3, tab 2 remained.",
+      "Try close_tab on tab 2 -> ERROR: 'Tab 2 is the browser's only tab, so it stays open: open another page in it instead.'"
+    ],
+    "conclusions": [
+      "The browser holds at most eight tabs; a ninth tab evicts the oldest rather than reporting a failure.",
+      "The browser will not close its last tab; one tab remains open."
+    ]
+  },
+  "viewport_reobservations": [
+    { "when": "earlier baseline", "size": "withheld for public release", "dpr": 3 },
+    { "when": "first environment capture", "size": "withheld for public release", "dpr": 3 },
+    { "when": "tab-capacity baseline", "size": "withheld for public release", "dpr": 3 }
+  ],
+  "redaction": "Exact viewport sizes were withheld for public release; the variability finding and dpr 3 are unchanged."
+}

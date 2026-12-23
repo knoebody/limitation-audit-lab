@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-23",
+  "plan": "One-Action Test Finish",
+  "action_requested": "At GO, leave the app or lock the phone for two minutes; no reply requested.",
+  "go_posted": "Immediately before the timed browse wait.",
+  "page": "https://example.com/?audit=background",
+  "browser_started_utc": "withheld for public release (same session on 2026-12-23)",
+  "read_utc": "withheld for public release (same session on 2026-12-23)",
+  "elapsed_ms": 134545,
+  "samples": 26,
+  "sample_states": { "visible": 26, "hidden": 0 },
+  "visibility_events": 0,
+  "sample_interval_ms": { "observed": "5,000 ms schedule; 26 samples over 130 s", "first_sample_offset_ms": 5002, "last_sample_offset_ms": 130084 },
+  "browser_visibility_at_read": "visible",
+  "conclusion": "Ambiguous for app backgrounding. The chat and the page's 5-second timer ran continuously for 134.5 s, but no visibilitychange or hidden state was recorded. This cannot distinguish 'the user stayed in the app' from 'the app was backgrounded and WKWebView kept the page visible and timers running'. APP-01 therefore remains conditional; no background-continuation claim is confirmed."
+}

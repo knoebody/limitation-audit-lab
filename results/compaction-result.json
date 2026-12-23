@@ -1,0 +1,19 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-23",
+  "plan": "One-Action Test Finish",
+  "source_file": "results/compaction-canaries.json",
+  "request": "The user approved the One-Action Test Finish plan; that approval was treated as the explicit request to compact. compact_context was called once, with focus on the current implementation state, test results and next steps.",
+  "canaries_expected": 3,
+  "canary_file_after": "Re-read after compaction: results/compaction-canaries.json still lists the three canary values (CANARY-ORBIT-7391, CANARY-LANTERN-4827, CANARY-QUARTZ-9164).",
+  "summary_content": "The compacted summary retained the canary file path, its purpose, the count of three tokens and the file's created date, and said the literal token values were deliberately not repeated in the handover.",
+  "checks": [
+    { "token": "CANARY-ORBIT-7391", "literal_in_summary": false, "result": "miss" },
+    { "token": "CANARY-LANTERN-4827", "literal_in_summary": false, "result": "miss" },
+    { "token": "CANARY-QUARTZ-9164", "literal_in_summary": false, "result": "miss" }
+  ],
+  "retained_literals": 0,
+  "total_literals": 3,
+  "conclusion": "One requested compaction replaced the conversation with a summary. The summary kept where the canaries lived and how many there were, but none of the three exact token values. This is one observation (E1) that compaction can lose exact details, consistent with MEM-02. It is a single trial, not repeated, and says nothing about a token threshold or distance-based recall (MEM-05).",
+  "grade": "E1"
+}

@@ -1,0 +1,168 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-23",
+  "captured_utc": "withheld for public release",
+  "scope": "Direct tool probes run in this chat",
+  "bootstrap": [
+    {
+      "call": "Before any project existed: list_files pattern '*'",
+      "result": "SUCCESS: Nothing matches '*' in /scratchpad."
+    },
+    {
+      "call": "Before any project existed: list_files pattern '**/*'",
+      "result": "SUCCESS: Nothing matches '**/*' in /scratchpad."
+    }
+  ],
+  "probes": [
+    {
+      "id": "file-path-scope",
+      "expectation": "Paths outside the project and scratchpad are rejected; inside paths work.",
+      "observations": [
+        "search_files path '..' -> ERROR: '..' is outside what this chat can reach. Paths are relative to the project root; the chat's scratchpad is /scratchpad.",
+        "search_files path '/nonexistent-limitation-audit' -> ERROR: '/nonexistent-limitation-audit' is outside what this chat can reach. Paths are relative to the project root; the chat's scratchpad is /scratchpad.",
+        "search_files path '..' (earlier) left no writes outside the project.",
+        "In-project list_files/search_files and a read of /scratchpad/limitation-audit-probe.txt succeeded."
+      ],
+      "control": "fixtures/deep/a/b/read-offset.txt was created and read in the project.",
+      "result": "confirmed"
+    },
+    {
+      "id": "file-read-offset",
+      "expectation": "read_file honours limit and offset and reports where to read on.",
+      "observations": [
+        "read_file fixtures/deep/a/b/read-offset.txt, offset 4, limit 2 -> lines 4-5 of 6 ('delta', 'echo'); one more line available at offset 6."
+      ],
+      "control": "The six-line fixture was created immediately before the read.",
+      "result": "pass"
+    },
+    {
+      "id": "file-create-existing",
+      "expectation": "create_file refuses an existing path unless overwrite is requested.",
+      "observations": [
+        "create_file on fixtures/deep/a/b/read-offset.txt without overwrite -> ERROR: File already exists... use modify_file or create_file with overwrite true after reading."
+      ],
+      "control": "The initial create at a new path succeeded.",
+      "result": "pass"
+    },
+    {
+      "id": "search-default-cap",
+      "expectation": "search_files returns at most 100 matches when max_results is omitted.",
+      "fixture": "fixtures/search-cap.txt has 520 lines beginning MATCH-, plus one longer MATCHLONG line.",
+      "observations": [
+        "default run 1 -> Found 100 matches; stopped at 100 matches.",
+        "default run 2 -> Found 100 matches; stopped at 100 matches.",
+        "default run 3 -> Found 100 matches; stopped at 100 matches."
+      ],
+      "control": "The same fixture has 520 eligible lines, so 100 < eligible count.",
+      "result": "pass; boundary confirmed at 100 by three repetitions"
+    },
+    {
+      "id": "search-maximum-cap",
+      "expectation": "search_files caps at 500 matches even when a higher max_results is requested.",
+      "observations": [
+        "max_results 500 -> Found 500 matches; stopped at 500 matches.",
+        "max_results 600 -> Found 500 matches; stopped at 500 matches."
+      ],
+      "control": "The fixture has 520 eligible lines.",
+      "result": "pass; first excess matches were not shown"
+    },
+    {
+      "id": "search-line-truncation",
+      "expectation": "search_files shortens matches longer than 500 characters.",
+      "observations": [
+        "MATCHLONG line (well over 500 characters) was returned as a shortened preview and the tool added '… [740 more characters]'.",
+        "The tool description says matching lines over 500 characters are cut short."
+      ],
+      "result": "pass; only preview text is available in content results"
+    },
+    {
+      "id": "search-binary",
+      "expectation": "search_files skips binary files.",
+      "observations": [
+        "fixtures/download-probe.png is a 96x96, 543-byte PNG downloaded from a public raw URL.",
+        "search_files for 'PNG' in that file -> No matches found.",
+        "Text controls match normally (see search-default-cap)."
+      ],
+      "confound": "A no-match result alone does not distinguish a binary skip from decoding; the explicit skip is also in the tool contract.",
+      "result": "consistent single observation"
+    },
+    {
+      "id": "search-git-directory",
+      "expectation": "list_files does not enter .git.",
+      "observations": [
+        "list_files pattern '.git/**' -> Nothing matches '.git/**' in the project, /scratchpad."
+      ],
+      "result": "consistent with contract; hidden directory not exposed"
+    },
+    {
+      "id": "download-success-and-overwrite",
+      "expectation": "download_file saves a direct public HTTPS file and refuses to replace an existing destination.",
+      "observations": [
+        "download_file https://raw.githubusercontent.com/github/gitignore/main/README.md -> SUCCESS (text/plain, 6 KB); read_file showed lines 1-5 of 133.",
+        "A second download to the same path -> ERROR: fixtures/download-probe.md already exists. download_file does not overwrite; delete it first if it should be replaced.",
+        "download_file https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png -> SUCCESS (image/png, 543 bytes); read_file returned a 96x96 picture.",
+        "A 404 URL -> ERROR: HTTP 404 (not found); nothing was saved."
+      ],
+      "result": "pass for overwrite guard; caps not boundary-tested"
+    },
+    {
+      "id": "file-move-delete",
+      "expectation": "move_file and delete_file work for an in-project fixture.",
+      "observations": [
+        "create fixtures/tmp/move-source.txt -> success; move to fixtures/tmp/move-destination.txt -> success; read showed the two lines; delete -> success."
+      ],
+      "result": "pass"
+    },
+    {
+      "id": "web-fetch-char-cap",
+      "expectation": "web_fetch returns at most 60,000 characters per call and accepts an offset for continuation.",
+      "observations": [
+        "web_fetch https://www.gutenberg.org/cache/epub/1661/pg1661.txt -> text/plain, 581,601 characters total; returned characters 0-60000.",
+        "web_fetch the same URL with offset 570000 -> returned the tail of the book (581,601-character source), confirming continuation beyond the first window."
+      ],
+      "control": "A public HTTPS text source with a stable total length; no login or private network.",
+      "result": "pass; exact observed window is 60,000 characters"
+    },
+    {
+      "id": "web-fetch-private-network",
+      "expectation": "web_fetch refuses local and private network addresses.",
+      "observations": [
+        "web_fetch https://localhost:8443/ -> ERROR: '...' is not an address web_fetch can read. Give a full https:// URL on the public internet; local and private network addresses are refused."
+      ],
+      "control": "Public HTTPS sources above fetched successfully.",
+      "result": "pass"
+    },
+    {
+      "id": "browser-private-network",
+      "expectation": "browse open refuses local and private network addresses.",
+      "observations": [
+        "browse open https://127.0.0.1:8443/ -> ERROR: 127.0.0.1 is a local or private network address, which the browser refuses."
+      ],
+      "control": "browse open https://example.com succeeded; browser eval returned a secure context on that page.",
+      "result": "pass"
+    },
+    {
+      "id": "browser-tabs",
+      "expectation": "The browser exposes at most 8 tabs.",
+      "observations": [
+        "The browse result header reported TABS (1 of 8) on each public-page call.",
+        "Only one tab was open in the probe; the 9th-tab boundary was not exercised."
+      ],
+      "result": "contract plus indicator only"
+    },
+    {
+      "id": "browser-runtime-capabilities",
+      "expectation": "In-page JavaScript can execute and can use common browser APIs.",
+      "observations": [
+        "eval executed async JavaScript and returned JSON.",
+        "localStorage write/read and persistence across two calls passed.",
+        "same-origin fetch returned HTTP 200 and 577 bytes in 35 ms; a 4,096-byte data: URL fetch passed.",
+        "Blob URL Worker echoed 42; minimal WebAssembly module validated; IndexedDB put passed; WebGL2 context was available.",
+        "Three 1,000,000-iteration JS loops took 14, 10, and 9 ms.",
+        "navigator.storage.estimate reported about 10.3 GB of quota and small usage at capture time (exact byte values withheld)."
+      ],
+      "control": "All ran on public https://example.com in a secure context (crossOriginIsolated false).",
+      "result": "pass; these are browser capabilities, not assistant limits"
+    }
+  ]
+}

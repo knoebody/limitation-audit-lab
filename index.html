@@ -1,0 +1,777 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="Limitation Audit Lab: a black-box register of what this FreeMilk assistant chat can prove, what depends on the contract, and what stays out of reach.">
+  <title>Limitation Audit Lab</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M14 42a18 18 0 1 1 36 0' fill='none' stroke='%2338bdf8' stroke-width='6' stroke-linecap='round'/%3E%3Cpath d='M32 42l10-14' stroke='%23e5e7eb' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='32' cy='42' r='4' fill='%23e5e7eb'/%3E%3C/svg%3E">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070c16;
+      --panel: rgba(17, 25, 40, 0.86);
+      --line: rgba(148, 163, 184, 0.18);
+      --text: #e6edf7;
+      --muted: #93a4bb;
+      --accent: #38bdf8;
+      --confirmed: #34d399;
+      --conditional: #fbbf24;
+      --unobservable: #9fb0c7;
+      --refuted: #fb7185;
+      --radius: 16px;
+    }
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font: 16px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(1200px 600px at 85% -10%, rgba(56, 189, 248, 0.16), transparent 60%),
+        radial-gradient(900px 500px at -10% 20%, rgba(52, 211, 153, 0.08), transparent 55%),
+        var(--bg);
+      -webkit-text-size-adjust: 100%;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 0.88em;
+      background: rgba(148, 163, 184, 0.14);
+      padding: 1px 5px;
+      border-radius: 5px;
+    }
+    h1, h2, h3 { line-height: 1.2; letter-spacing: -0.02em; margin: 0; }
+    p { margin: 0; }
+    .page { max-width: 980px; margin: 0 auto; padding: 28px 18px 64px; }
+
+    .hero { padding: 26px 0 6px; }
+    .kicker {
+      font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--accent); font-weight: 650;
+    }
+    h1 { font-size: clamp(34px, 9vw, 54px); margin-top: 10px; }
+    .lede { margin-top: 14px; color: #c3d0e2; font-size: 17px; max-width: 46em; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
+    .btn-primary, .btn-ghost {
+      display: inline-flex; align-items: center; justify-content: center;
+      min-height: 44px; padding: 0 18px; border-radius: 999px;
+      font: inherit; font-weight: 600; border: 1px solid var(--line);
+      background: transparent; color: var(--text); cursor: pointer;
+    }
+    .btn-primary { background: var(--accent); color: #04121f; border-color: transparent; }
+    .btn-primary:hover { text-decoration: none; filter: brightness(1.06); }
+    .btn-ghost:hover { border-color: rgba(148, 163, 184, 0.4); text-decoration: none; }
+    .snapshot { margin-top: 14px; font-size: 13px; color: var(--muted); }
+
+    section { margin-top: 42px; }
+    .section-head {
+      display: flex; flex-wrap: wrap; align-items: baseline;
+      justify-content: space-between; gap: 6px 16px; margin-bottom: 12px;
+    }
+    .section-head h2 { font-size: 22px; }
+    .section-head p { color: var(--muted); font-size: 13px; }
+    .section-note { color: var(--muted); font-size: 14px; margin-bottom: 12px; max-width: 46em; }
+
+    .stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 10px; }
+    .stat {
+      text-align: left; background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 14px 16px; color: var(--text);
+      font: inherit; cursor: pointer; display: flex; flex-direction: column; gap: 2px;
+    }
+    .stat:hover { border-color: rgba(148, 163, 184, 0.4); }
+    .stat[aria-pressed="true"] { border-color: var(--accent); box-shadow: inset 0 0 0 1px rgba(56, 189, 248, 0.35); }
+    .stat-num { font-size: 30px; font-weight: 700; letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+    .stat-label {
+      font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--muted); font-weight: 600;
+    }
+    .stat-confirmed .stat-num { color: var(--confirmed); }
+    .stat-conditional .stat-num { color: var(--conditional); }
+    .stat-unobservable .stat-num { color: var(--unobservable); }
+    .stat-refuted .stat-num { color: var(--refuted); }
+
+    .panel {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 16px; margin-top: 12px;
+    }
+    .panel-head {
+      display: flex; flex-wrap: wrap; align-items: baseline;
+      justify-content: space-between; gap: 4px 14px; margin-bottom: 10px;
+    }
+    .panel-head h3 { font-size: 15px; }
+    .muted { color: var(--muted); font-size: 13px; }
+
+    .grade-bars { display: grid; gap: 8px; }
+    .grade-row {
+      display: grid; grid-template-columns: 2.2em 1fr 2.2em;
+      align-items: center; gap: 10px;
+    }
+    .grade-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; color: var(--muted);
+    }
+    .grade-track {
+      height: 8px; border-radius: 999px;
+      background: rgba(148, 163, 184, 0.12); overflow: hidden;
+    }
+    .grade-fill { height: 100%; border-radius: 999px; background: var(--accent); }
+    .fill-e3 { background: #5eead4; }
+    .fill-e2 { background: #34d399; }
+    .fill-e1 { background: #fbbf24; }
+    .fill-e0 { background: #64748b; }
+    .grade-count { font-size: 13px; text-align: right; font-variant-numeric: tabular-nums; color: #cbd5e1; }
+
+    .legend {
+      margin-top: 12px; border: 1px solid var(--line); border-radius: var(--radius);
+      background: rgba(17, 25, 40, 0.55);
+    }
+    .legend summary { padding: 12px 16px; cursor: pointer; font-weight: 600; font-size: 14px; }
+    .legend-body { padding: 0 16px 14px; color: var(--muted); font-size: 13px; }
+    .legend-body h4 {
+      color: var(--text); margin: 10px 0 6px; font-size: 12px;
+      letter-spacing: 0.08em; text-transform: uppercase;
+    }
+    .legend-body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+    .legend-body li { margin: 0; overflow-wrap: anywhere; }
+
+    .badge {
+      display: inline-flex; align-items: center; padding: 3px 9px;
+      border-radius: 999px; font-size: 11px; font-weight: 700;
+      letter-spacing: 0.04em; border: 1px solid transparent; white-space: nowrap;
+    }
+    .status-confirmed { color: #052e22; background: var(--confirmed); }
+    .status-conditional { color: #2f2100; background: var(--conditional); }
+    .status-unobservable { color: #101826; background: var(--unobservable); }
+    .status-refuted { color: #320a12; background: var(--refuted); }
+    .grade-e3 { color: #06382f; background: #5eead4; }
+    .grade-e2 { color: #052e22; background: #34d399; }
+    .grade-e1 { color: #2f2100; background: #fbbf24; }
+    .grade-e0 { color: #e2e8f0; background: #334155; border-color: rgba(148, 163, 184, 0.28); }
+
+    .filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .field { flex: 1 1 140px; min-width: 0; }
+    .search-field { flex: 1 1 100%; }
+    input[type="search"], select {
+      width: 100%; min-height: 44px; padding: 0 12px;
+      border-radius: 12px; border: 1px solid var(--line);
+      background: var(--panel); color: var(--text); font: inherit; font-size: 15px;
+      -webkit-appearance: none; appearance: none;
+    }
+    input[type="search"]::placeholder { color: #7e8fa6; }
+    select {
+      padding-right: 30px;
+      background-image:
+        linear-gradient(45deg, transparent 50%, var(--muted) 50%),
+        linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+      background-position: calc(100% - 16px) 50%, calc(100% - 11px) 50%;
+      background-size: 5px 5px, 5px 5px;
+      background-repeat: no-repeat;
+    }
+    input[type="search"]:focus, select:focus, button:focus-visible,
+    summary:focus-visible, a:focus-visible {
+      outline: 2px solid var(--accent); outline-offset: 2px;
+    }
+    #reset { flex: 1 1 100%; }
+
+    .entries { display: grid; gap: 10px; }
+    .entry {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 14px 16px;
+    }
+    .entry-head {
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 8px;
+    }
+    .entry-id { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
+    .entry-id-text { font-weight: 700; font-size: 15px; letter-spacing: 0.02em; }
+    .entry-class {
+      font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase;
+      color: var(--muted); font-weight: 700;
+    }
+    .entry-badges { display: flex; flex-wrap: wrap; gap: 6px; }
+    .claim { margin-top: 8px; color: #d5deea; font-size: 15px; }
+    .entry details {
+      margin-top: 10px; border-top: 1px solid rgba(148, 163, 184, 0.12); padding-top: 8px;
+    }
+    .entry summary { cursor: pointer; color: var(--accent); font-size: 13px; font-weight: 600; }
+    .facts {
+      margin: 10px 0 0; display: grid;
+      grid-template-columns: minmax(84px, 110px) 1fr; gap: 6px 14px;
+    }
+    .facts dt {
+      color: var(--muted); font-size: 12px; letter-spacing: 0.05em;
+      text-transform: uppercase; font-weight: 600; padding-top: 1px;
+    }
+    .facts dd { margin: 0; font-size: 14px; color: #c8d4e4; overflow-wrap: anywhere; }
+    .filelinks { display: flex; flex-wrap: wrap; gap: 6px 12px; }
+    .filelinks a { font-size: 13px; overflow-wrap: anywhere; }
+    .empty {
+      border: 1px dashed var(--line); border-radius: var(--radius);
+      padding: 18px; color: var(--muted); text-align: center; font-size: 14px;
+    }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip {
+      display: inline-flex; padding: 6px 11px; border-radius: 999px;
+      background: rgba(56, 189, 248, 0.1); border: 1px solid rgba(56, 189, 248, 0.25);
+      color: #bae6fd; font-size: 12px; font-weight: 600;
+    }
+
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 10px; }
+    .note-card {
+      background: var(--panel); border: 1px solid var(--line);
+      border-radius: var(--radius); padding: 14px 16px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .note-card h3 { font-size: 15px; }
+    .note-card p { color: #c8d4e4; font-size: 14px; }
+    .note-card a { font-size: 12px; overflow-wrap: anywhere; }
+
+    .more { border-top: 1px solid var(--line); padding-top: 22px; }
+    .more h2 { font-size: 18px; margin-bottom: 6px; }
+    .more p { color: var(--muted); font-size: 13px; margin-bottom: 10px; }
+
+    .sr-only {
+      position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+      overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0;
+    }
+
+    @media (max-width: 430px) {
+      .facts { grid-template-columns: 1fr; gap: 2px; }
+      .facts dt { margin-top: 8px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+    }
+  </style>
+</head>
+<body>
+  <div class="page">
+    <header class="hero">
+      <p class="kicker">FreeMilk audit · captured 2026-12-23</p>
+      <h1>Limitation Audit Lab</h1>
+      <p class="lede">What this assistant chat can prove about its own limits, what rests on the contract, and what stays out of reach — file reach, browser tooling, execution workarounds, memory, app backgrounding, permissions and policy gates.</p>
+      <div class="hero-actions">
+        <a class="btn-primary" href="#registry">Browse the registry</a>
+        <a class="btn-ghost" href="REPORT.md">Full report (Markdown)</a>
+      </div>
+      <p class="snapshot">Snapshot on an iPhone WebKit runtime in FreeMilk. Device-identifying values are withheld for public release (see <a href="PRIVACY.md">PRIVACY.md</a>). The counts and cards below are read live from <code>registry/limitations.json</code>; it is the source of truth.</p>
+    </header>
+
+    <section class="summary" aria-labelledby="summary-heading">
+      <div class="section-head">
+        <h2 id="summary-heading">At a glance</h2>
+        <p>Tap a status card to filter the registry.</p>
+      </div>
+      <div class="stats" role="group" aria-label="Registry status counts">
+        <button class="stat" id="stat-total" type="button" data-status="" aria-pressed="true">
+          <span class="stat-num">–</span>
+          <span class="stat-label">Entries</span>
+        </button>
+        <button class="stat stat-confirmed" id="stat-confirmed" type="button" data-status="confirmed" aria-pressed="false">
+          <span class="stat-num">–</span>
+          <span class="stat-label">Confirmed</span>
+        </button>
+        <button class="stat stat-conditional" id="stat-conditional" type="button" data-status="conditional" aria-pressed="false">
+          <span class="stat-num">–</span>
+          <span class="stat-label">Conditional</span>
+        </button>
+        <button class="stat stat-unobservable" id="stat-unobservable" type="button" data-status="unobservable" aria-pressed="false">
+          <span class="stat-num">–</span>
+          <span class="stat-label">Unobservable</span>
+        </button>
+        <button class="stat stat-refuted" id="stat-refuted" type="button" data-status="refuted" aria-pressed="false">
+          <span class="stat-num">–</span>
+          <span class="stat-label">Refuted</span>
+        </button>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <h3>Evidence grades</h3>
+          <p id="runtime-note" class="muted"></p>
+        </div>
+        <div id="grade-bars" class="grade-bars"></div>
+      </div>
+
+      <details class="legend" id="legend">
+        <summary>How to read status and grades</summary>
+        <div id="legend-body" class="legend-body"></div>
+      </details>
+    </section>
+
+    <section id="registry" class="registry" aria-labelledby="registry-heading">
+      <div class="section-head">
+        <h2 id="registry-heading">Registry</h2>
+        <p id="count" aria-live="polite">Loading registry…</p>
+      </div>
+      <div class="filters" role="search" aria-label="Filter limitation entries">
+        <label class="field search-field">
+          <span class="sr-only">Search registry</span>
+          <input id="search" type="search" placeholder="Search id, claim, probe, notes…" autocomplete="off" enterkeyhint="search">
+        </label>
+        <label class="field">
+          <span class="sr-only">Status</span>
+          <select id="status-filter">
+            <option value="">All statuses</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="sr-only">Evidence grade</span>
+          <select id="grade-filter">
+            <option value="">All grades</option>
+          </select>
+        </label>
+        <label class="field">
+          <span class="sr-only">Class</span>
+          <select id="class-filter">
+            <option value="">All classes</option>
+          </select>
+        </label>
+        <button id="reset" class="btn-ghost" type="button" hidden>Clear filters</button>
+      </div>
+      <div id="entries" class="entries">
+        <noscript><p class="empty">This dashboard reads the registry with JavaScript. The full findings are in REPORT.md.</p></noscript>
+      </div>
+    </section>
+
+    <section class="manual" aria-labelledby="manual-heading">
+      <div class="section-head">
+        <h2 id="manual-heading">Open checks</h2>
+        <p id="pending-count">Loading…</p>
+      </div>
+      <p class="section-note">User-assisted checks still waiting for a person. The exact steps are in <a href="ESCALATIONS.md">ESCALATIONS.md</a>; raw outcomes go in <code>results/manual-status.json</code>.</p>
+      <div id="pending-list" class="chips"></div>
+      <div id="completed-list" class="entries"></div>
+    </section>
+
+    <section class="recent" aria-labelledby="recent-heading">
+      <div class="section-head">
+        <h2 id="recent-heading">Latest observations</h2>
+        <p>Standing results from the 2026-12-23 battery.</p>
+      </div>
+      <div class="cards">
+        <article class="note-card">
+          <h3>Background probe: ambiguous</h3>
+          <p>26 five-second samples over 134.5 s stayed <code>visible</code> with no <code>visibilitychange</code>. The timer ran throughout, but that cannot separate “the user stayed” from “WKWebView kept the page alive while backgrounded” — APP-01 stays conditional.</p>
+          <a href="results/background-probe-2026-12-23.json">background-probe-2026-12-23.json</a>
+        </article>
+        <article class="note-card">
+          <h3>Compaction canaries: 0 of 3 retained</h3>
+          <p>After the plan approval served as the request, the summary kept the canary file path and the count of three but lost every literal canary value. One E1 observation for MEM-02.</p>
+          <a href="results/compaction-result.json">compaction-result.json</a>
+        </article>
+        <article class="note-card">
+          <h3>Download cap: 50 MB confirmed</h3>
+          <p>A 100 MB direct file was refused as over 50 MB. Small files downloaded, and <code>example.com/</code> saved as a 577-byte HTML page, so the broad “page URLs refused” claim did not reproduce.</p>
+          <a href="results/zero-click-completion-2026-12-23.json">zero-click-completion-2026-12-23.json</a>
+        </article>
+        <article class="note-card">
+          <h3>Search skips: binary and over 2 MB confirmed</h3>
+          <p>The 41-byte NUL fixture produced 0 matches and is classified binary by <code>read_file</code>; a 3.2 MB text with the phrase on line 1 also produced 0 matches. E2.</p>
+          <a href="registry/limitations.json">WS-07 in limitations.json</a>
+        </article>
+        <article class="note-card">
+          <h3>One claim refuted</h3>
+          <p>The documented 2,000-line <code>read_file</code> cap did not hold: <code>limit: 2005</code> returned 2,005 lines of a 25,322-line file. WS-03.</p>
+          <a href="REPORT.md">REPORT.md</a>
+        </article>
+        <article class="note-card">
+          <h3>Six-tab per-call cap settled</h3>
+          <p>A six-tab <code>tabs</code> call opened all six pages; two seven-tab calls were refused with “tabs takes 6 lists at most.” Background rendering is still untested.</p>
+          <a href="results/zero-click-completion-2026-12-23.json">zero-click-completion-2026-12-23.json</a>
+        </article>
+      </div>
+    </section>
+
+    <footer class="more" aria-labelledby="more-heading">
+      <h2 id="more-heading">Raw files</h2>
+      <p>Everything on this page comes from files in the project. These links open the files as they are.</p>
+      <div class="filelinks">
+        <a href="REPORT.md">REPORT.md</a>
+        <a href="ESCALATIONS.md">ESCALATIONS.md</a>
+        <a href="PRIVACY.md">PRIVACY.md</a>
+        <a href="README.md">README.md</a>
+        <a href="registry/limitations.json">registry/limitations.json</a>
+        <a href="results/manual-status.json">results/manual-status.json</a>
+        <a href="results/compaction-result.json">results/compaction-result.json</a>
+        <a href="protocols/manual.md">protocols/manual.md</a>
+        <a href="probes/tool-protocol.md">probes/tool-protocol.md</a>
+        <a href="probes/browser.js">probes/browser.js</a>
+      </div>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var STATUS_ORDER = ['confirmed', 'conditional', 'unobservable', 'refuted'];
+      var GRADE_ORDER = ['E3', 'E2', 'E1', 'E0'];
+
+      var entriesEl = document.getElementById('entries');
+      var countEl = document.getElementById('count');
+      var searchEl = document.getElementById('search');
+      var statusEl = document.getElementById('status-filter');
+      var gradeEl = document.getElementById('grade-filter');
+      var classEl = document.getElementById('class-filter');
+      var resetEl = document.getElementById('reset');
+      var runtimeNoteEl = document.getElementById('runtime-note');
+      var gradeBarsEl = document.getElementById('grade-bars');
+      var legendBodyEl = document.getElementById('legend-body');
+
+      var entries = [];
+      var statusDefs = {};
+      var gradeDefs = {};
+
+      function el(tag, className, text) {
+        var node = document.createElement(tag);
+        if (className) node.className = className;
+        if (text !== undefined) node.textContent = text;
+        return node;
+      }
+
+      function cap(text) {
+        text = String(text);
+        return text.charAt(0).toUpperCase() + text.slice(1);
+      }
+
+      function has(obj, key) {
+        return Object.prototype.hasOwnProperty.call(obj, key);
+      }
+
+      function makeBadge(kind, value, defs) {
+        var badge = el('span', 'badge ' + kind + '-' + String(value).toLowerCase(), value);
+        if (defs && defs[value]) badge.title = defs[value];
+        return badge;
+      }
+
+      function setStat(id, value) {
+        var node = document.querySelector('#' + id + ' .stat-num');
+        if (node) node.textContent = String(value);
+      }
+
+      function renderSummary(all) {
+        var counts = { confirmed: 0, conditional: 0, unobservable: 0, refuted: 0 };
+        var grades = { E3: 0, E2: 0, E1: 0, E0: 0 };
+        all.forEach(function (e) {
+          if (has(counts, e.status)) counts[e.status] += 1;
+          if (has(grades, e.grade)) grades[e.grade] += 1;
+        });
+
+        setStat('stat-total', all.length);
+        setStat('stat-confirmed', counts.confirmed);
+        setStat('stat-conditional', counts.conditional);
+        setStat('stat-unobservable', counts.unobservable);
+        setStat('stat-refuted', counts.refuted);
+
+        gradeBarsEl.textContent = '';
+        var total = all.length || 1;
+        GRADE_ORDER.forEach(function (g) {
+          var n = grades[g] || 0;
+          var row = el('div', 'grade-row');
+          row.append(el('span', 'grade-name', g));
+          var track = el('div', 'grade-track');
+          var fill = el('div', 'grade-fill fill-' + g.toLowerCase());
+          fill.style.width = ((n / total) * 100) + '%';
+          track.append(fill);
+          row.append(track);
+          row.append(el('span', 'grade-count', String(n)));
+          gradeBarsEl.append(row);
+        });
+
+        var observed = all.length - (grades.E0 || 0);
+        var rest = all.length - observed;
+        runtimeNoteEl.textContent = all.length
+          ? observed + ' of ' + all.length + ' entries have some runtime observation; ' + rest + ' are contract-only or deliberately unobservable.'
+          : 'No entries loaded.';
+      }
+
+      function renderLegend() {
+        legendBodyEl.textContent = '';
+
+        var statuses = STATUS_ORDER.filter(function (s) { return statusDefs[s]; });
+        if (statuses.length) {
+          legendBodyEl.append(el('h4', null, 'Status'));
+          var statusList = document.createElement('ul');
+          statuses.forEach(function (s) {
+            var li = document.createElement('li');
+            li.append(makeBadge('status', s, statusDefs));
+            li.append(document.createTextNode(' — ' + statusDefs[s]));
+            statusList.append(li);
+          });
+          legendBodyEl.append(statusList);
+        }
+
+        var grades = GRADE_ORDER.filter(function (g) { return gradeDefs[g]; });
+        if (grades.length) {
+          legendBodyEl.append(el('h4', null, 'Evidence grade'));
+          var gradeList = document.createElement('ul');
+          grades.forEach(function (g) {
+            var li = document.createElement('li');
+            li.append(makeBadge('grade', g, gradeDefs));
+            li.append(document.createTextNode(' — ' + gradeDefs[g]));
+            gradeList.append(li);
+          });
+          legendBodyEl.append(gradeList);
+        }
+      }
+
+      function populateFilters(all) {
+        STATUS_ORDER.forEach(function (s) {
+          if (all.some(function (e) { return e.status === s; })) {
+            statusEl.append(new Option(cap(s), s));
+          }
+        });
+        GRADE_ORDER.forEach(function (g) {
+          gradeEl.append(new Option(g, g));
+        });
+        var classSet = {};
+        all.forEach(function (e) {
+          if (e.class) classSet[e.class] = true;
+        });
+        Object.keys(classSet).sort().forEach(function (c) {
+          classEl.append(new Option(cap(c), c));
+        });
+      }
+
+      function entryCard(e) {
+        var card = el('article', 'entry');
+        var head = el('div', 'entry-head');
+
+        var idWrap = el('div', 'entry-id');
+        idWrap.append(el('span', 'entry-id-text', e.id));
+        idWrap.append(el('span', 'entry-class', e.class));
+        head.append(idWrap);
+
+        var badges = el('div', 'entry-badges');
+        badges.append(makeBadge('status', e.status, statusDefs));
+        badges.append(makeBadge('grade', e.grade, gradeDefs));
+        head.append(badges);
+        card.append(head);
+
+        card.append(el('p', 'claim', e.claim));
+
+        var details = document.createElement('details');
+        var summary = document.createElement('summary');
+        summary.textContent = 'Protocol and evidence';
+        details.append(summary);
+
+        var dl = el('dl', 'facts');
+        var rows = [
+          ['Source', e.source],
+          ['Prediction', e.prediction],
+          ['Probe', e.probe],
+          ['Control', e.control],
+          ['Metric', e.metric],
+          ['Repeats', e.repeats !== undefined ? String(e.repeats) : null],
+          ['Confidence', e.confidence],
+          ['Impact', e.impact],
+          ['Conditions', e.conditions],
+          ['Notes', e.notes]
+        ];
+        rows.forEach(function (row) {
+          if (!row[1]) return;
+          dl.append(el('dt', null, row[0]));
+          dl.append(el('dd', null, row[1]));
+        });
+
+        if (Array.isArray(e.evidence) && e.evidence.length) {
+          dl.append(el('dt', null, 'Evidence'));
+          var evidenceCell = document.createElement('dd');
+          var links = el('div', 'filelinks');
+          e.evidence.forEach(function (path) {
+            var link = el('a', null, path);
+            link.href = path;
+            link.target = '_blank';
+            link.rel = 'noopener';
+            links.append(link);
+          });
+          evidenceCell.append(links);
+          dl.append(evidenceCell);
+        }
+
+        details.append(dl);
+        card.append(details);
+        return card;
+      }
+
+      function renderEntries(list) {
+        entriesEl.textContent = '';
+        if (!list.length) {
+          entriesEl.append(el('p', 'empty', 'No entries match these filters.'));
+          return;
+        }
+        var frag = document.createDocumentFragment();
+        list.forEach(function (e) { frag.append(entryCard(e)); });
+        entriesEl.append(frag);
+      }
+
+      function applyFilters() {
+        var q = searchEl.value.trim().toLowerCase();
+        var st = statusEl.value;
+        var gr = gradeEl.value;
+        var cl = classEl.value;
+
+        var visible = entries.filter(function (e) {
+          if (st && e.status !== st) return false;
+          if (gr && e.grade !== gr) return false;
+          if (cl && e.class !== cl) return false;
+          if (!q) return true;
+          var hay = [
+            e.id, e.class, e.claim, e.source, e.prediction, e.probe, e.control,
+            e.metric, e.conditions, e.notes, e.status, e.grade, e.impact,
+            (Array.isArray(e.evidence) ? e.evidence.join(' ') : '')
+          ].filter(Boolean).join(' ').toLowerCase();
+          return hay.indexOf(q) !== -1;
+        });
+
+        renderEntries(visible);
+        countEl.textContent = 'Showing ' + visible.length + ' of ' + entries.length + ' entries';
+        resetEl.hidden = !(q || st || gr || cl);
+
+        var statButtons = document.querySelectorAll('.stat');
+        Array.prototype.forEach.call(statButtons, function (btn) {
+          var active = (btn.getAttribute('data-status') || '') === statusEl.value;
+          btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+      }
+
+      function renderManual(ms) {
+        var pendingEl = document.getElementById('pending-list');
+        var completedEl = document.getElementById('completed-list');
+        var pendingCountEl = document.getElementById('pending-count');
+
+        var pending = Array.isArray(ms.pending) ? ms.pending : [];
+        var completed = Array.isArray(ms.completed) ? ms.completed : [];
+
+        pendingCountEl.textContent = pending.length + ' pending · ' + completed.length + ' recorded';
+
+        pendingEl.textContent = '';
+        if (!pending.length) {
+          pendingEl.append(el('p', 'muted', 'No pending user-assisted checks.'));
+        } else {
+          pending.forEach(function (id) {
+            pendingEl.append(el('span', 'chip', id));
+          });
+        }
+
+        completedEl.textContent = '';
+        completed.forEach(function (item) {
+          var card = el('article', 'entry');
+          var head = el('div', 'entry-head');
+
+          var idWrap = el('div', 'entry-id');
+          idWrap.append(el('span', 'entry-id-text', item.id));
+          idWrap.append(el('span', 'entry-class', 'user-assisted'));
+          head.append(idWrap);
+
+          var badges = el('div', 'entry-badges');
+          var reg = null;
+          for (var i = 0; i < entries.length; i += 1) {
+            if (entries[i].id === item.id) { reg = entries[i]; break; }
+          }
+          if (reg) {
+            badges.append(makeBadge('status', reg.status, statusDefs));
+            badges.append(makeBadge('grade', reg.grade, gradeDefs));
+          } else if (item.grade) {
+            badges.append(makeBadge('grade', item.grade, gradeDefs));
+          }
+          head.append(badges);
+          card.append(head);
+
+          var dl = el('dl', 'facts');
+          var rows = [
+            ['When', item.when_utc],
+            ['Device', item.device_os],
+            ['Steps', item.steps],
+            ['Observation', item.observation],
+            ['Outcome', item.outcome]
+          ];
+          rows.forEach(function (row) {
+            if (!row[1]) return;
+            dl.append(el('dt', null, row[0]));
+            dl.append(el('dd', null, row[1]));
+          });
+          card.append(dl);
+          completedEl.append(card);
+        });
+      }
+
+      function wireEvents() {
+        searchEl.addEventListener('input', applyFilters);
+        statusEl.addEventListener('change', applyFilters);
+        gradeEl.addEventListener('change', applyFilters);
+        classEl.addEventListener('change', applyFilters);
+
+        resetEl.addEventListener('click', function () {
+          searchEl.value = '';
+          statusEl.value = '';
+          gradeEl.value = '';
+          classEl.value = '';
+          applyFilters();
+        });
+
+        var statButtons = document.querySelectorAll('.stat');
+        Array.prototype.forEach.call(statButtons, function (btn) {
+          btn.addEventListener('click', function () {
+            statusEl.value = btn.getAttribute('data-status') || '';
+            applyFilters();
+            document.getElementById('registry').scrollIntoView({ behavior: 'smooth', block: 'start' });
+          });
+        });
+      }
+
+      function loadRegistry() {
+        return fetch('registry/limitations.json')
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(function (data) {
+            entries = Array.isArray(data.entries) ? data.entries : [];
+            statusDefs = data.status_definitions || {};
+            gradeDefs = data.grade_definitions || {};
+            populateFilters(entries);
+            renderSummary(entries);
+            renderLegend();
+            applyFilters();
+          })
+          .catch(function () {
+            entriesEl.textContent = '';
+            entriesEl.append(el('p', 'empty', 'Could not load registry/limitations.json. Open the raw file from the links at the bottom of this page.'));
+            countEl.textContent = 'Registry unavailable';
+            runtimeNoteEl.textContent = '';
+            resetEl.hidden = true;
+            document.getElementById('legend').hidden = true;
+          });
+      }
+
+      function loadManual() {
+        var pendingEl = document.getElementById('pending-list');
+        var completedEl = document.getElementById('completed-list');
+        var pendingCountEl = document.getElementById('pending-count');
+        return fetch('results/manual-status.json')
+          .then(function (res) {
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            return res.json();
+          })
+          .then(renderManual)
+          .catch(function () {
+            pendingCountEl.textContent = 'Unavailable';
+            pendingEl.textContent = '';
+            completedEl.textContent = '';
+            pendingEl.append(el('p', 'empty', 'Could not load results/manual-status.json. Open the raw file from the links below.'));
+          });
+      }
+
+      wireEvents();
+      loadRegistry().then(loadManual);
+    })();
+  </script>
+</body>
+</html>

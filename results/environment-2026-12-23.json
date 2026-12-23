@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-23",
+  "captured_utc": "withheld for public release (same session on 2026-12-23)",
+  "redaction": "Device-identifying values were withheld for public release: exact user agent, exact viewport dimensions, exact timestamps and exact storage byte counts. The date, API availability, dpr 3 and all findings are unchanged.",
+  "tool": "browse.eval",
+  "page": "https://example.com",
+  "browser": {
+    "user_agent": "withheld (iPhone WebKit user agent)",
+    "viewport": { "width": "withheld", "height": "withheld", "device_pixel_ratio": 3 },
+    "secure_context": true,
+    "cross_origin_isolated": false,
+    "tabs_reported": "1 of 8"
+  },
+  "viewport_observations": [
+    { "when": "earlier baseline call in the same session", "width": "withheld", "height": "withheld", "device_pixel_ratio": 3 },
+    { "when": "this capture", "width": "withheld", "height": "withheld", "device_pixel_ratio": 3 }
+  ],
+  "available_apis": {
+    "localStorage": "object",
+    "indexedDB": "object",
+    "Worker": "function",
+    "WebAssembly": "object",
+    "OffscreenCanvas": "function",
+    "WebGL2 canvas context": true,
+    "navigator.clipboard": "object",
+    "navigator.storage.estimate": "function"
+  },
+  "measurements": {
+    "localStorage_write": { "ok": true, "value_length": 15 },
+    "localStorage_persistence_across_calls": { "ok": true, "value": "persist-probe-1", "read_utc": "withheld for public release" },
+    "same_origin_fetch": { "ok": true, "status": 200, "bytes": 577, "ms": 35 },
+    "data_url_fetch": { "ok": true, "bytes": 4096 },
+    "blob_worker_round_trip": { "ok": true, "result": 42 },
+    "webassembly_minimal_module_validate": true,
+    "indexeddb_put": { "ok": true },
+    "storage_estimate": { "quota": "about 10.3 GB", "usage": "small; exact bytes withheld" },
+    "compute_1e6_loop_ms": [14, 10, 9],
+    "image_read_file": { "path": "fixtures/download-probe.png", "pixels": "96x96", "bytes": 543 }
+  },
+  "negative_controls": [
+    {
+      "call": "browse open https://127.0.0.1:8443/",
+      "result": "ERROR: 127.0.0.1 is a local or private network address, which the browser refuses."
+    }
+  ],
+  "conditions": "iPhone WebKit viewport. The page is public example.com; no login, private host, CAPTCHA, or sensitive data was used."
+}
