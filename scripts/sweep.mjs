@@ -13,19 +13,20 @@ const startedAt = new Date();
 const metrics = [];
 const software = new Map();
 const services = [];
+const serviceCoverage = [];
 const cliChecks = [];
 const MAX_ITEMS = 12;
 
 const GITHUB_QUERIES = [
   { q: 'rea reverse engineering', category: 'rea', kind: 'repository' },
-  { q: 'rea in:name', category: 'rea', kind: 'repository' },
+  { q: 'topic:rea', category: 'rea', kind: 'repository' },
   { q: 'reverse engineering cli', category: 'cli', kind: 'repository' },
+  { q: 'topic:reverse-engineering cli', category: 'cli', kind: 'repository' },
   { q: 'cli in:name stars:>3000', category: 'cli', kind: 'repository' },
-  { q: 'agent cli', category: 'cli', kind: 'repository' },
-  { q: 'agent skills', category: 'skills', kind: 'skill' },
-  { q: 'SKILL.md agent skills', category: 'skills', kind: 'skill' },
-  { q: 'mcp server', category: 'mcp', kind: 'mcp' },
-  { q: 'model context protocol', category: 'mcp', kind: 'mcp' },
+  { q: 'topic:agent-skills', category: 'skills', kind: 'skill' },
+  { q: 'topic:claude-skills', category: 'skills', kind: 'skill' },
+  { q: 'topic:mcp', category: 'mcp', kind: 'mcp' },
+  { q: 'topic:model-context-protocol', category: 'mcp', kind: 'mcp' },
   { q: 'llm harness', category: 'harness', kind: 'harness' },
   { q: 'agent harness', category: 'harness', kind: 'harness' },
   { q: 'ai model gateway', category: 'models', kind: 'model' }
@@ -282,9 +283,25 @@ function addServiceBlock(block, q, res) {
 async function queryService(q) {
   const url = 'https://api.milq.ai/freemilk/services?q=' + encodeURIComponent(q);
   const res = await timedFetch('services-lookup', url);
-  if (!res.ok) return;
-  const blocks = res.text.split(/(?=Recommended service:)/).map((s) => s.trim()).filter(Boolean);
-  for (const block of blocks) addServiceBlock(block, q, res);
+  const recommended = [];
+  if (res.ok) {
+    const blocks = res.text.split(/(?=Recommended service:)/).map((s) => s.trim()).filter(Boolean);
+    for (const block of blocks) {
+      const before = services.length;
+      addServiceBlock(block, q, res);
+      if (services.length > before) recommended.push(services[services.length - 1].name);
+    }
+  }
+  serviceCoverage.push({
+    query: q,
+    ok: res.ok,
+    status: res.status,
+    ms: res.ms,
+    bytes: res.bytes,
+    recommended,
+    outcome: recommended.length ? 'recommended' : (res.ok ? 'no recommendation' : 'request failed'),
+    reply: res.ok ? res.text.trim().slice(0, 160) : null
+  });
   await sleep(1400);
 }
 
@@ -434,7 +451,8 @@ async function main() {
     license_summary: licenseSummary,
     metrics: { summary: metricSummary, samples: metrics },
     software: softwareList,
-    services: serviceList
+    services: serviceList,
+    service_coverage: serviceCoverage
   };
 
   mkdirSync(join(root, 'capabilities'), { recursive: true });
@@ -504,6 +522,12 @@ async function main() {
     for (const s of serviceList) {
       report.push('- **' + s.name + '** (' + s.query + '): ' + (s.description || 'no description') + ' Link: ' + (s.link || 'none') + ' Sponsored: ' + s.sponsored + '.');
     }
+  }
+  report.push('');
+  report.push('## Service lookup coverage');
+  report.push('');
+  for (const c of serviceCoverage) {
+    report.push('- `' + c.query + '`: ' + c.outcome + (c.recommended.length ? ' — ' + c.recommended.join(', ') : '') + (c.reply && c.outcome !== 'recommended' ? ' — "' + c.reply.replace(/\s+/g, ' ') + '"' : '') + ' (' + c.ms + ' ms, ' + c.bytes + ' bytes).');
   }
   report.push('');
   report.push('## Next actions');

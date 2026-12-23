@@ -136,7 +136,16 @@ async function runCycle() {
   const svc = await probe('services-lookup', 'https://api.milq.ai/freemilk/services?q=' + encodeURIComponent(q));
   if (svc.ok) {
     const lines = svc.text.split(/\r?\n/).filter((l) => /^(Recommended service|Link for the user|Sponsored):/i.test(l.trim()));
-    serviceSamples.push({ cycle, at: new Date().toISOString(), query: q, ms: svc.ms, bytes: svc.bytes, lines: lines.slice(0, 4) });
+    serviceSamples.push({
+      cycle,
+      at: new Date().toISOString(),
+      query: q,
+      ms: svc.ms,
+      bytes: svc.bytes,
+      outcome: svc.text.indexOf('Recommended service:') === 0 ? 'recommended' : 'no recommendation',
+      reply: svc.text.trim().slice(0, 160),
+      lines: lines.slice(0, 4)
+    });
   }
 
   const nq = NPM_QUERIES[(cycle - 1) % NPM_QUERIES.length];
@@ -233,6 +242,8 @@ function writeOutputs(final) {
     rate_limit_min_core: null,
     rate_limit_min_search: null,
     services_seen: usedServices.length,
+    services_recommended: usedServices.filter((s) => s.outcome === 'recommended').length,
+    services_no_recommendation: usedServices.filter((s) => s.outcome !== 'recommended').length,
     raw_repo_reachable: (summary['github-raw'] && summary['github-raw'].failed === 0 && summary['github-raw'].samples > 0) || false,
     decisions: []
   };
@@ -259,6 +270,9 @@ function writeOutputs(final) {
   }
   if (findings.services_seen > 0) {
     findings.decisions.push('Service lookup returned recommendations during the hour; keep them in the atlas as services with unknown commercial terms until reviewed.');
+  }
+  if (findings.services_no_recommendation > 0) {
+    findings.decisions.push('Some service categories returned no recommendation; record them as coverage gaps rather than failures.');
   }
   findings.decisions.push('Hourly metrics remain inside the repository as evidence and are refreshed by later hour runs.');
   writeFileSync(join(root, 'capabilities/hour-findings.json'), JSON.stringify(findings, null, 2) + '\n');
@@ -311,7 +325,7 @@ function writeOutputs(final) {
     report.push('');
     report.push('- Rate limits observed: minimum core remaining ' + findings.rate_limit_min_core + ', minimum search remaining ' + findings.rate_limit_min_search + '.');
     report.push('- Raw repository file reachable: ' + (findings.raw_repo_reachable ? 'yes' : 'no') + '.');
-    report.push('- Services recommended during the hour: ' + findings.services_seen + '.');
+    report.push('- Services recommended during the hour: ' + findings.services_seen + ' (' + findings.services_recommended + ' recommended, ' + findings.services_no_recommendation + ' no recommendation).');
     if (findings.endpoint_failures.length) {
       report.push('- Endpoint failures: ' + JSON.stringify(findings.endpoint_failures) + '.');
     } else {
