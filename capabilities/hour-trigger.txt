@@ -1,0 +1,7 @@
+Capability hour run trigger
+Date: 2026-12-23
+Target: 3600 seconds
+Cycle: 300 seconds
+Workflow: .github/workflows/hour.yml
+Script: scripts/hour.mjs
+Note: This file exists only to start the hour run on push. The hour run writes its progress to reports/hour-run-progress.md, its final report to reports/hour-run-report.md, and its metrics to capabilities/hour-metrics.json.
