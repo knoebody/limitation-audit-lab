@@ -43,9 +43,9 @@
 - [start] `node --version`: ok — `v22.24.0`
 - [start] `gh --version`: ok — `gh version 2.107.0 (2026-12-10) https://github.com/cli/cli/releases/tag/v2.107.0`
 - [start] `gh api rate_limit`: ok — `{"resources":{"core":{"limit":5000,"used":0,"remaining":5000,"reset":1798046111},"search":{"limit":30,"used":0,"remaining":30,"reset":1798042571},"graphql":{"limit":5000,"used":0,"remaining":5000,"reset":1798046111},"integration_manifest":{`
-- [start] `gh repo view knoebody/limitation-audit-lab --json name,visibility,licenseInfo,stargazerCount`: ok — `{"licenseInfo":null,"name":"limitation-audit-lab","stargazerCount":0,"visibility":"PUBLIC"}`
+- [start] `gh repo view <repository> --json name,visibility,licenseInfo,stargazerCount`: ok — `{"licenseInfo":null,"name":"limitation-audit-lab","stargazerCount":0,"visibility":"PUBLIC"}`
 - [end] `git --version`: ok — `git version 2.56.1`
 - [end] `node --version`: ok — `v22.24.0`
 - [end] `gh --version`: ok — `gh version 2.107.0 (2026-12-10) https://github.com/cli/cli/releases/tag/v2.107.0`
 - [end] `gh api rate_limit`: ok — `{"resources":{"core":{"limit":5000,"used":0,"remaining":5000,"reset":1798049711},"search":{"limit":30,"used":0,"remaining":30,"reset":1798046171},"graphql":{"limit":5000,"used":0,"remaining":5000,"reset":1798049711},"integration_manifest":{`
-- [end] `gh repo view knoebody/limitation-audit-lab --json name,visibility,licenseInfo,stargazerCount`: ok — `{"licenseInfo":null,"name":"limitation-audit-lab","stargazerCount":0,"visibility":"PUBLIC"}`
+- [end] `gh repo view <repository> --json name,visibility,licenseInfo,stargazerCount`: ok — `{"licenseInfo":null,"name":"limitation-audit-lab","stargazerCount":0,"visibility":"PUBLIC"}`

@@ -56,7 +56,7 @@ async function probe(source, url, headers) {
       source,
       cycle,
       at: new Date().toISOString(),
-      url,
+      url: repoSlug ? url.split(repoSlug).join('<repository>') : url,
       ok: res.ok,
       status: res.status,
       ms,
@@ -75,7 +75,7 @@ async function probe(source, url, headers) {
       source,
       cycle,
       at: new Date().toISOString(),
-      url,
+      url: repoSlug ? url.split(repoSlug).join('<repository>') : url,
       ok: false,
       status: 0,
       ms,
@@ -94,11 +94,13 @@ function tryCli(name, args) {
       timeout: 20000,
       env: { ...process.env, GH_TOKEN: token }
     }).trim();
-    return { name, args: args.join(' '), ok: true, out: out.slice(0, 600), at: new Date().toISOString() };
+    const shown = args.join(' ');
+    return { name, args: repoSlug ? shown.split(repoSlug).join('<repository>') : shown, ok: true, out: out.slice(0, 600), at: new Date().toISOString() };
   } catch (error) {
+    const shown = args.join(' ');
     return {
       name,
-      args: args.join(' '),
+      args: repoSlug ? shown.split(repoSlug).join('<repository>') : shown,
       ok: false,
       out: String((error && (error.stderr || error.message)) || error).slice(0, 600),
       at: new Date().toISOString()
