@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "captured_date": "2026-12-23",
+  "scope": "New capability probes: web inspector sub-agent and preview publishing",
+  "inspect_website": {
+    "url": "https://example.com/",
+    "viewport": "phone",
+    "result": "Sub-agent report returned: title Example Domain, no headings, 22 DOM elements, 1 link (Learn more), 1 script (s.js, 1577 chars) that builds five paragraphs, an SVG and the link; navigation timing 95 ms; readyState complete; page 896 pt tall in a 414x896 viewport; screenshot saved to /scratchpad/screenshots/example-com-in-phone-viewport.jpg.",
+    "caveat": "A text-only fetch returned only the title and one English sentence, missing the script-built content; no CAPTCHA or bot check was encountered.",
+    "grade": "E1"
+  },
+  "publish_preview": {
+    "page": "Limitation Audit web app",
+    "result": "SUCCESS: built from plain files and uploaded to the private preview; nothing was opened. The build worked; page rendering was not checked by this call.",
+    "grade": "E1"
+  },
+  "still_open": [
+    "The published page rendering was not verified by the publish call itself.",
+    "Dynamic Island, notifications, pause/steer, CAPTCHA and native integrations remain user-assisted."
+  ]
+}

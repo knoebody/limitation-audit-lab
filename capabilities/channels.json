@@ -382,6 +382,25 @@
       "limits": "Tickets are features only; the app keeps the roadmap, not the project files.",
       "evidence": ["registry/limitations.json"],
       "notes": "Used for the capability atlas roadmap."
+    },
+    {
+      "id": "CH-21",
+      "name": "Website inspector sub-agent",
+      "kind": "channel",
+      "category": "browser",
+      "connection": "inspect_website(task, url, viewport) starts a sub-agent in the shared browser tab; it scrolls, clicks, types, waits, reads, runs eval, takes pictures and reports back in writing.",
+      "auth": "Public HTTPS pages; private previews open as their owner; the user shares the browser",
+      "needs_user": false,
+      "license": { "spdx": null, "name": "FreeMilk platform (terms not exposed)" },
+      "commercial_use": "platform",
+      "reverse_engineering_required": false,
+      "inputs": { "summary": "Task text, optional start URL and phone or desktop viewport", "fields": ["task", "url", "viewport"] },
+      "outputs": { "summary": "Written report with page text, DOM/network observations and saved screenshots under /scratchpad/screenshots/", "fields": ["report text", "screenshots", "eval data"] },
+      "throughput": { "summary": "One inspection task per call; a multi-minute pass on example.com; navigation 95 ms", "measured": true, "observed": { "tasks": 1, "navigation_ms": 95, "elements": 22, "links": 1 } },
+      "status": "available",
+      "limits": "Same shared browser and CAPTCHA limits; opens the page for the user; pictures stay in the chat scratchpad.",
+      "evidence": ["results/capabilities-probes-2026-12-23.json"],
+      "notes": "Verified on example.com; a text-only fetch under-reports the script-built page."
     }
   ]
 }
