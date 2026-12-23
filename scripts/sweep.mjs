@@ -8,7 +8,6 @@ import { classifyLicense, POLICY, summarizeLicenses } from './license.mjs';
 
 const root = fileURLToPath(new URL('..', import.meta.url));
 const token = process.env.GITHUB_TOKEN || process.env.GH_TOKEN || '';
-const repoSlug = process.env.GITHUB_REPOSITORY || '';
 const startedAt = new Date();
 const metrics = [];
 const software = new Map();
@@ -445,7 +444,6 @@ async function main() {
       services_queries: SERVICE_QUERIES,
       spdx: spdxInfo,
       cli_checks: cliChecks,
-      repository: repoSlug || null,
       bounds: 'Bounded discovery sweep: ' + GITHUB_QUERIES.length + ' GitHub repository searches x ' + MAX_ITEMS + ', ' + NPM_QUERIES.length + ' npm searches x ' + MAX_ITEMS + ', ' + SERVICE_QUERIES.length + ' service-lookup categories, the SPDX licence list and Actions CLI checks. Private or licensed software, PyPI/crates.io and unindexed repositories are not enumerated; re-run the sweep to refresh.'
     },
     license_summary: licenseSummary,

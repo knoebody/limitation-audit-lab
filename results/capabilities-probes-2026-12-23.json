@@ -5,7 +5,7 @@
   "inspect_website": {
     "url": "https://example.com/",
     "viewport": "phone",
-    "result": "Sub-agent report returned: title Example Domain, no headings, 22 DOM elements, 1 link (Learn more), 1 script (s.js, 1577 chars) that builds five paragraphs, an SVG and the link; navigation timing 95 ms; readyState complete; page 896 pt tall in a 414x896 viewport; screenshot saved to /scratchpad/screenshots/example-com-in-phone-viewport.jpg.",
+    "result": "Sub-agent report returned: title Example Domain, no headings, 22 DOM elements, 1 link (Learn more), 1 script (s.js, 1577 chars) that builds five paragraphs, an SVG and the link; navigation timing 95 ms; readyState complete; the page fit one phone viewport without scrolling (viewport sizes withheld); screenshot saved to /scratchpad/screenshots/example-com-in-phone-viewport.jpg.",
     "caveat": "A text-only fetch returned only the title and one English sentence, missing the script-built content; no CAPTCHA or bot check was encountered.",
     "grade": "E1"
   },
@@ -14,8 +14,22 @@
     "result": "SUCCESS: built from plain files and uploaded to the private preview; nothing was opened. The build worked; page rendering was not checked by this call.",
     "grade": "E1"
   },
+  "preview_page_check": {
+    "url": "https://limitation-audit-on8f--preview.freemilk.app",
+    "viewport": "phone",
+    "result": "Loaded fully: title Limitation Audit Lab; all sections rendered; registry Showing 42 of 42 entries; capability atlas Showing 269 of 269 capabilities with 21 channels, 22 reverse-engineering queue cards and filters; open checks 15 pending and 1 recorded; no error banners or uncaught script errors. The page is 79,629 pt tall on the phone viewport.",
+    "finding": "The commercial-use tiles did not sum to the capability total because platform entries had no tile (221 of 269 explained), and the Discovered tile counted only repository/package/service kinds rather than every sweep-sourced item.",
+    "decision": "Add a Platform tile and count discovered items by sweep source so the tiles reconcile with the total; show the queue count next to its heading.",
+    "screenshots": [
+      "/scratchpad/screenshots/top-of-the-limitation-audit-preview-page-in-phone-viewport.jpg",
+      "/scratchpad/screenshots/registry-section-with-filters-and-entry-cards.jpg",
+      "/scratchpad/screenshots/capability-atlas-stats-strip-and-filter-controls.jpg",
+      "/scratchpad/screenshots/reverse-engineering-queue-cards.jpg"
+    ],
+    "grade": "E1"
+  },
   "still_open": [
-    "The published page rendering was not verified by the publish call itself.",
+    "Filter interactions and tap behavior were not exercised; only static rendering was verified.",
     "Dynamic Island, notifications, pause/steer, CAPTCHA and native integrations remain user-assisted."
   ]
 }

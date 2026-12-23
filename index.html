@@ -860,14 +860,15 @@
       }
 
       function addStats() {
-        var counts = { total: capItems.length, channels: 0, discovered: 0, allowed: 0, obligations: 0, restricted: 0, unknown: 0 };
+        var counts = { total: capItems.length, channels: 0, discovered: 0, allowed: 0, obligations: 0, restricted: 0, unknown: 0, platform: 0 };
         capItems.forEach(function (item) {
           if (item.kind === 'channel') counts.channels += 1;
-          if (item.kind === 'repository' || item.kind === 'package' || item.kind === 'service') counts.discovered += 1;
+          if (item.source) counts.discovered += 1;
           if (item.commercial_use === 'allowed') counts.allowed += 1;
           else if (item.commercial_use === 'allowed-with-obligations') counts.obligations += 1;
           else if (item.commercial_use === 'restricted' || item.commercial_use === 'not-allowed') counts.restricted += 1;
           else if (item.commercial_use === 'unknown') counts.unknown += 1;
+          else if (item.commercial_use === 'platform') counts.platform += 1;
         });
         capStatsEl.textContent = '';
         var cards = [
@@ -878,7 +879,8 @@
           [counts.allowed, 'Allowed'],
           [counts.obligations, 'Obligations'],
           [counts.restricted, 'Restricted / NC'],
-          [counts.unknown, 'Unknown']
+          [counts.unknown, 'Unknown'],
+          [counts.platform, 'Platform']
         ];
         cards.forEach(function (row) {
           var card = cel('div', 'stat static');
@@ -966,6 +968,8 @@
 
       function renderQueue() {
         capQueueEl.textContent = '';
+        var queueCountEl = document.getElementById('cap-queue-count');
+        if (queueCountEl) queueCountEl.textContent = capQueue.length + ' queued · non-commercial, restricted and unknown-licence code';
         if (!capQueue.length) {
           capQueueEl.append(cel('p', 'empty', 'No reverse-engineering queue items.'));
           return;

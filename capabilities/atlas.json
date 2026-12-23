@@ -698,11 +698,11 @@
       "reverse_engineering_required": false,
       "inputs": { "summary": "Current project files; plain files need a top-level index.html", "fields": ["index.html", "project files"] },
       "outputs": { "summary": "Private preview link (slug--preview.freemilk.app) or build errors", "fields": ["preview link", "build errors"] },
-      "throughput": { "summary": "Plain files published in seconds; build sites about a minute; server apps 1-3 minutes", "measured": true, "observed": { "plain_files": "succeeded", "preview_link_created": true } },
+      "throughput": { "summary": "Plain files published in seconds; build sites about a minute; server apps 1-3 minutes", "measured": true, "observed": { "plain_files": "succeeded", "preview_link_created": true, "preview_rendered": true, "preview_registry_entries": 42, "preview_capabilities": 269 } },
       "status": "available",
       "limits": "Reports the build result, not that the page renders; it never opens the page.",
       "evidence": ["results/capabilities-probes-2026-12-23.json"],
-      "notes": "Published the Limitation Audit dashboard to its private preview."
+      "notes": "Published the Limitation Audit dashboard to its private preview; a later inspector check confirmed the page and both live lists rendered."
     },
     {
       "id": "CAP-36",
