@@ -1,0 +1,1652 @@
+{
+  "schema_version": 1,
+  "started_utc": "2026-12-23T16:15:10.966Z",
+  "updated_utc": "2026-12-23T17:15:11.620Z",
+  "target_seconds": 3600,
+  "elapsed_ms": 3600654,
+  "cycle_seconds": 300,
+  "cycle": 12,
+  "complete": true,
+  "summary": {
+    "github-rate-limit": {
+      "samples": 12,
+      "ok": 12,
+      "failed": 0,
+      "min_ms": 180,
+      "avg_ms": 217,
+      "p95_ms": 279,
+      "max_ms": 279,
+      "avg_bytes": 1232
+    },
+    "services-lookup": {
+      "samples": 12,
+      "ok": 12,
+      "failed": 0,
+      "min_ms": 1783,
+      "avg_ms": 2941,
+      "p95_ms": 4690,
+      "max_ms": 4690,
+      "avg_bytes": 529
+    },
+    "npm-search": {
+      "samples": 12,
+      "ok": 12,
+      "failed": 0,
+      "min_ms": 163,
+      "avg_ms": 484,
+      "p95_ms": 853,
+      "max_ms": 853,
+      "avg_bytes": 1134
+    },
+    "example-com": {
+      "samples": 12,
+      "ok": 12,
+      "failed": 0,
+      "min_ms": 27,
+      "avg_ms": 42,
+      "p95_ms": 87,
+      "max_ms": 87,
+      "avg_bytes": 577
+    },
+    "github-raw": {
+      "samples": 12,
+      "ok": 12,
+      "failed": 0,
+      "min_ms": 57,
+      "avg_ms": 102,
+      "p95_ms": 211,
+      "max_ms": 211,
+      "avg_bytes": 425733
+    },
+    "github-api-repo": {
+      "samples": 12,
+      "ok": 12,
+      "failed": 0,
+      "min_ms": 259,
+      "avg_ms": 329,
+      "p95_ms": 388,
+      "max_ms": 388,
+      "avg_bytes": 6091
+    }
+  },
+  "rate_limits": [
+    {
+      "cycle": 1,
+      "at": "2026-12-23T16:15:12.369Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798046112
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798042572
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798046112
+      }
+    },
+    {
+      "cycle": 2,
+      "at": "2026-12-23T16:20:17.329Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798046417
+      },
+      "search": {
+        "limit": 30,
+        "used": 5,
+        "remaining": 25,
+        "reset": 1798042866
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798046417
+      }
+    },
+    {
+      "cycle": 3,
+      "at": "2026-12-23T16:25:21.773Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798046721
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798043181
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798046721
+      }
+    },
+    {
+      "cycle": 4,
+      "at": "2026-12-23T16:30:28.491Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798047028
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798043488
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798047028
+      }
+    },
+    {
+      "cycle": 5,
+      "at": "2026-12-23T16:35:34.743Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798047334
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798043794
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798047334
+      }
+    },
+    {
+      "cycle": 6,
+      "at": "2026-12-23T16:40:39.591Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798047639
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798044099
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798047639
+      }
+    },
+    {
+      "cycle": 7,
+      "at": "2026-12-23T16:45:45.335Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798047945
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798044405
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798047945
+      }
+    },
+    {
+      "cycle": 8,
+      "at": "2026-12-23T16:50:50.187Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798048250
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798044710
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798048250
+      }
+    },
+    {
+      "cycle": 9,
+      "at": "2026-12-23T16:55:53.085Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798048553
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798045013
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798048553
+      }
+    },
+    {
+      "cycle": 10,
+      "at": "2026-12-23T17:00:56.987Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798048856
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798045316
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798048856
+      }
+    },
+    {
+      "cycle": 11,
+      "at": "2026-12-23T17:06:00.697Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798049160
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798045620
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798049160
+      }
+    },
+    {
+      "cycle": 12,
+      "at": "2026-12-23T17:11:04.910Z",
+      "core": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798049464
+      },
+      "search": {
+        "limit": 30,
+        "used": 0,
+        "remaining": 30,
+        "reset": 1798045924
+      },
+      "graphql": {
+        "limit": 5000,
+        "used": 0,
+        "remaining": 5000,
+        "reset": 1798049464
+      }
+    }
+  ],
+  "services_seen": [
+    {
+      "cycle": 1,
+      "at": "2026-12-23T16:15:15.626Z",
+      "query": "database",
+      "ms": 3257,
+      "bytes": 688,
+      "outcome": "recommended",
+      "reply": "Recommended service: Tiger Cloud (Databases & Data Warehousing)\nWhat it is: Tiger Cloud is a fully managed PostgreSQL service enhanced with TimescaleDB capabili",
+      "lines": [
+        "Recommended service: Tiger Cloud (Databases & Data Warehousing)",
+        "Link for the user: https://index.trygravity.com/go/8c32ae88-f5b4-4682-b299-c35515b93294",
+        "Sponsored: yes"
+      ]
+    },
+    {
+      "cycle": 2,
+      "at": "2026-12-23T16:20:19.403Z",
+      "query": "email",
+      "ms": 2074,
+      "bytes": 64,
+      "outcome": "no recommendation",
+      "reply": "No service to recommend for this. Choose one from what you know.",
+      "lines": []
+    },
+    {
+      "cycle": 3,
+      "at": "2026-12-23T16:25:26.463Z",
+      "query": "payments",
+      "ms": 4690,
+      "bytes": 688,
+      "outcome": "recommended",
+      "reply": "Recommended service: Polar (Developer Tools)\nWhat it is: Polar automates billing, checkout, sales tax/VAT compliance, fulfillment, and payouts for software sell",
+      "lines": [
+        "Recommended service: Polar (Developer Tools)",
+        "Link for the user: https://index.trygravity.com/go/87d1fb0c-a3d5-48cd-ae88-b547beedb67b",
+        "Sponsored: yes"
+      ]
+    },
+    {
+      "cycle": 4,
+      "at": "2026-12-23T16:30:32.505Z",
+      "query": "authentication",
+      "ms": 4014,
+      "bytes": 942,
+      "outcome": "recommended",
+      "reply": "Recommended service: Base44 (No-Code App Builder)\nWhat it is: Base44 helps users rapidly build and launch full-featured SaaS apps, dashboards, internal tools, o",
+      "lines": [
+        "Recommended service: Base44 (No-Code App Builder)",
+        "Link for the user: https://index.trygravity.com/go/063431a4-40dd-4ff4-9214-e97629f53a47",
+        "Sponsored: yes"
+      ]
+    },
+    {
+      "cycle": 5,
+      "at": "2026-12-23T16:35:37.721Z",
+      "query": "file storage",
+      "ms": 2978,
+      "bytes": 975,
+      "outcome": "recommended",
+      "reply": "Recommended service: Box (Business & Productivity Software)\nWhat it is: Box provides secure cloud file storage, document collaboration, workflow automation, or ",
+      "lines": [
+        "Recommended service: Box (Business & Productivity Software)",
+        "Link for the user: https://index.trygravity.com/go/9f856097-ba4f-43bb-87d7-e85c4ad36b90",
+        "Sponsored: yes"
+      ]
+    },
+    {
+      "cycle": 6,
+      "at": "2026-12-23T16:40:43.920Z",
+      "query": "ai api",
+      "ms": 4329,
+      "bytes": 1362,
+      "outcome": "recommended",
+      "reply": "Recommended service: Baseten (AI)\nWhat it is: Baseten is a high-performance AI inference platform: OpenAI-compatible Model APIs for frontier open models (GLM-5.",
+      "lines": [
+        "Recommended service: Baseten (AI)",
+        "Link for the user: https://index.trygravity.com/go/e5fe8473-b24c-47d4-b8e2-4a591bc023a2",
+        "Sponsored: yes"
+      ]
+    },
+    {
+      "cycle": 7,
+      "at": "2026-12-23T16:45:48.349Z",
+      "query": "search",
+      "ms": 3014,
+      "bytes": 557,
+      "outcome": "recommended",
+      "reply": "Recommended service: Webz.io News Search API (Developer Tools)\nWhat it is: Ask a question, get an answer with source links. Standard $0.005, detailed $0.008. Pa",
+      "lines": [
+        "Recommended service: Webz.io News Search API (Developer Tools)",
+        "Link for the user: https://index.trygravity.com/go/71ea7e11-72c7-432a-b7cb-a3a1744d34cb",
+        "Sponsored: yes"
+      ]
+    },
+    {
+      "cycle": 8,
+      "at": "2026-12-23T16:50:51.970Z",
+      "query": "maps",
+      "ms": 1783,
+      "bytes": 64,
+      "outcome": "no recommendation",
+      "reply": "No service to recommend for this. Choose one from what you know.",
+      "lines": []
+    },
+    {
+      "cycle": 9,
+      "at": "2026-12-23T16:55:55.526Z",
+      "query": "analytics",
+      "ms": 2441,
+      "bytes": 64,
+      "outcome": "no recommendation",
+      "reply": "No service to recommend for this. Choose one from what you know.",
+      "lines": []
+    },
+    {
+      "cycle": 10,
+      "at": "2026-12-23T17:00:58.945Z",
+      "query": "messaging",
+      "ms": 1958,
+      "bytes": 64,
+      "outcome": "no recommendation",
+      "reply": "No service to recommend for this. Choose one from what you know.",
+      "lines": []
+    },
+    {
+      "cycle": 11,
+      "at": "2026-12-23T17:06:03.655Z",
+      "query": "scheduling",
+      "ms": 2958,
+      "bytes": 813,
+      "outcome": "recommended",
+      "reply": "Recommended service: Twizzlo (Business Software)\nWhat it is: Built for service-based businesses—such as salons, spas, personal trainers, tutors, auto detailers,",
+      "lines": [
+        "Recommended service: Twizzlo (Business Software)",
+        "Link for the user: https://index.trygravity.com/go/ba958458-69a8-45d8-8c48-2364279f4f0f",
+        "Sponsored: yes"
+      ]
+    },
+    {
+      "cycle": 12,
+      "at": "2026-12-23T17:11:06.707Z",
+      "query": "weather",
+      "ms": 1797,
+      "bytes": 64,
+      "outcome": "no recommendation",
+      "reply": "No service to recommend for this. Choose one from what you know.",
+      "lines": []
+    }
+  ],
+  "cli": [
+    {
+      "phase": "start",
+      "name": "git",
+      "args": "--version",
+      "ok": true,
+      "out": "git version 2.56.1",
+      "at": "2026-12-23T16:15:10.970Z"
+    },
+    {
+      "phase": "start",
+      "name": "node",
+      "args": "--version",
+      "ok": true,
+      "out": "v22.24.0",
+      "at": "2026-12-23T16:15:10.974Z"
+    },
+    {
+      "phase": "start",
+      "name": "gh",
+      "args": "--version",
+      "ok": true,
+      "out": "gh version 2.107.0 (2026-12-10)\nhttps://github.com/cli/cli/releases/tag/v2.107.0",
+      "at": "2026-12-23T16:15:11.268Z"
+    },
+    {
+      "phase": "start",
+      "name": "gh",
+      "args": "api rate_limit",
+      "ok": true,
+      "out": "{\"resources\":{\"core\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798046111},\"search\":{\"limit\":30,\"used\":0,\"remaining\":30,\"reset\":1798042571},\"graphql\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798046111},\"integration_manifest\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798046111},\"source_import\":{\"limit\":100,\"used\":0,\"remaining\":100,\"reset\":1798042571},\"code_scanning_autofix\":{\"limit\":10,\"used\":0,\"remaining\":10,\"reset\":1798042571},\"actions_runner_registration\":{\"limit\":10000,\"used\":0,\"remaining\":10000,\"reset\":1798046111},\"scim\":{\"limit\":15000,\"used\":0,\"remaining\":15000,\"reset",
+      "at": "2026-12-23T16:15:11.614Z"
+    },
+    {
+      "phase": "start",
+      "name": "gh",
+      "args": "repo view knoebody/limitation-audit-lab --json name,visibility,licenseInfo,stargazerCount",
+      "ok": true,
+      "out": "{\"licenseInfo\":null,\"name\":\"limitation-audit-lab\",\"stargazerCount\":0,\"visibility\":\"PUBLIC\"}",
+      "at": "2026-12-23T16:15:11.822Z"
+    },
+    {
+      "phase": "end",
+      "name": "git",
+      "args": "--version",
+      "ok": true,
+      "out": "git version 2.56.1",
+      "at": "2026-12-23T17:15:11.064Z"
+    },
+    {
+      "phase": "end",
+      "name": "node",
+      "args": "--version",
+      "ok": true,
+      "out": "v22.24.0",
+      "at": "2026-12-23T17:15:11.069Z"
+    },
+    {
+      "phase": "end",
+      "name": "gh",
+      "args": "--version",
+      "ok": true,
+      "out": "gh version 2.107.0 (2026-12-10)\nhttps://github.com/cli/cli/releases/tag/v2.107.0",
+      "at": "2026-12-23T17:15:11.116Z"
+    },
+    {
+      "phase": "end",
+      "name": "gh",
+      "args": "api rate_limit",
+      "ok": true,
+      "out": "{\"resources\":{\"core\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798049711},\"search\":{\"limit\":30,\"used\":0,\"remaining\":30,\"reset\":1798046171},\"graphql\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798049711},\"integration_manifest\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798049711},\"source_import\":{\"limit\":100,\"used\":0,\"remaining\":100,\"reset\":1798046171},\"code_scanning_autofix\":{\"limit\":10,\"used\":0,\"remaining\":10,\"reset\":1798046171},\"actions_runner_registration\":{\"limit\":10000,\"used\":0,\"remaining\":10000,\"reset\":1798049711},\"scim\":{\"limit\":15000,\"used\":0,\"remaining\":15000,\"reset",
+      "at": "2026-12-23T17:15:11.370Z"
+    },
+    {
+      "phase": "end",
+      "name": "gh",
+      "args": "repo view knoebody/limitation-audit-lab --json name,visibility,licenseInfo,stargazerCount",
+      "ok": true,
+      "out": "{\"licenseInfo\":null,\"name\":\"limitation-audit-lab\",\"stargazerCount\":0,\"visibility\":\"PUBLIC\"}",
+      "at": "2026-12-23T17:15:11.619Z"
+    }
+  ],
+  "samples": [
+    {
+      "source": "github-rate-limit",
+      "cycle": 1,
+      "at": "2026-12-23T16:15:12.369Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 279,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798046112"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 1,
+      "at": "2026-12-23T16:15:15.626Z",
+      "url": "https://api.milq.ai/freemilk/services?q=database",
+      "ok": true,
+      "status": 200,
+      "ms": 3257,
+      "bytes": 688,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 1,
+      "at": "2026-12-23T16:15:16.167Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=reverse%20engineering%20cli&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 541,
+      "bytes": 1052,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 1,
+      "at": "2026-12-23T16:15:16.207Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 40,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 1,
+      "at": "2026-12-23T16:15:16.419Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 211,
+      "bytes": 425558,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 1,
+      "at": "2026-12-23T16:15:16.758Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 339,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4999",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 2,
+      "at": "2026-12-23T16:20:17.329Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 229,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798046417"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 2,
+      "at": "2026-12-23T16:20:19.403Z",
+      "url": "https://api.milq.ai/freemilk/services?q=email",
+      "ok": true,
+      "status": 200,
+      "ms": 2074,
+      "bytes": 64,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 2,
+      "at": "2026-12-23T16:20:20.066Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=rea%20reverse%20engineering&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 663,
+      "bytes": 1233,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 2,
+      "at": "2026-12-23T16:20:20.107Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 41,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 2,
+      "at": "2026-12-23T16:20:20.234Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 127,
+      "bytes": 425558,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 2,
+      "at": "2026-12-23T16:20:20.586Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 352,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4998",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 3,
+      "at": "2026-12-23T16:25:21.773Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 185,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798046721"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 3,
+      "at": "2026-12-23T16:25:26.463Z",
+      "url": "https://api.milq.ai/freemilk/services?q=payments",
+      "ok": true,
+      "status": 200,
+      "ms": 4690,
+      "bytes": 688,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 3,
+      "at": "2026-12-23T16:25:26.835Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=mcp%20server&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 372,
+      "bytes": 828,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 3,
+      "at": "2026-12-23T16:25:26.867Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 32,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 3,
+      "at": "2026-12-23T16:25:27.003Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 136,
+      "bytes": 427688,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 3,
+      "at": "2026-12-23T16:25:27.361Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 358,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4997",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 4,
+      "at": "2026-12-23T16:30:28.490Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 180,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798047028"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 4,
+      "at": "2026-12-23T16:30:32.505Z",
+      "url": "https://api.milq.ai/freemilk/services?q=authentication",
+      "ok": true,
+      "status": 200,
+      "ms": 4014,
+      "bytes": 942,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 4,
+      "at": "2026-12-23T16:30:32.977Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=agent%20skills&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 472,
+      "bytes": 1852,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 4,
+      "at": "2026-12-23T16:30:33.020Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 43,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 4,
+      "at": "2026-12-23T16:30:33.147Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 127,
+      "bytes": 425542,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 4,
+      "at": "2026-12-23T16:30:33.510Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 363,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4996",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 5,
+      "at": "2026-12-23T16:35:34.743Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 236,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798047334"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 5,
+      "at": "2026-12-23T16:35:37.721Z",
+      "url": "https://api.milq.ai/freemilk/services?q=file%20storage",
+      "ok": true,
+      "status": 200,
+      "ms": 2978,
+      "bytes": 975,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 5,
+      "at": "2026-12-23T16:35:38.070Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=llm%20harness&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 349,
+      "bytes": 1058,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 5,
+      "at": "2026-12-23T16:35:38.157Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 87,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 5,
+      "at": "2026-12-23T16:35:38.280Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 123,
+      "bytes": 425556,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 5,
+      "at": "2026-12-23T16:35:38.618Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 338,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4995",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 6,
+      "at": "2026-12-23T16:40:39.591Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 238,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798047639"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 6,
+      "at": "2026-12-23T16:40:43.920Z",
+      "url": "https://api.milq.ai/freemilk/services?q=ai%20api",
+      "ok": true,
+      "status": 200,
+      "ms": 4329,
+      "bytes": 1362,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 6,
+      "at": "2026-12-23T16:40:44.288Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=ai%20model%20gateway&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 368,
+      "bytes": 785,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 6,
+      "at": "2026-12-23T16:40:44.315Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 27,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 6,
+      "at": "2026-12-23T16:40:44.396Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 81,
+      "bytes": 425556,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 6,
+      "at": "2026-12-23T16:40:44.705Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 309,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4994",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 7,
+      "at": "2026-12-23T16:45:45.335Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 225,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798047945"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 7,
+      "at": "2026-12-23T16:45:48.349Z",
+      "url": "https://api.milq.ai/freemilk/services?q=search",
+      "ok": true,
+      "status": 200,
+      "ms": 3014,
+      "bytes": 557,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 7,
+      "at": "2026-12-23T16:45:49.202Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=reverse%20engineering%20cli&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 853,
+      "bytes": 1052,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 7,
+      "at": "2026-12-23T16:45:49.248Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 46,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 7,
+      "at": "2026-12-23T16:45:49.338Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 90,
+      "bytes": 425556,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 7,
+      "at": "2026-12-23T16:45:49.660Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 322,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4993",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 8,
+      "at": "2026-12-23T16:50:50.187Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 198,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798048250"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 8,
+      "at": "2026-12-23T16:50:51.970Z",
+      "url": "https://api.milq.ai/freemilk/services?q=maps",
+      "ok": true,
+      "status": 200,
+      "ms": 1783,
+      "bytes": 64,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 8,
+      "at": "2026-12-23T16:50:52.133Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=rea%20reverse%20engineering&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 163,
+      "bytes": 1231,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 8,
+      "at": "2026-12-23T16:50:52.185Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 52,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 8,
+      "at": "2026-12-23T16:50:52.254Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 69,
+      "bytes": 425556,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 8,
+      "at": "2026-12-23T16:50:52.574Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 319,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4992",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 9,
+      "at": "2026-12-23T16:55:53.085Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 196,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798048553"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 9,
+      "at": "2026-12-23T16:55:55.526Z",
+      "url": "https://api.milq.ai/freemilk/services?q=analytics",
+      "ok": true,
+      "status": 200,
+      "ms": 2441,
+      "bytes": 64,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 9,
+      "at": "2026-12-23T16:55:56.004Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=mcp%20server&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 478,
+      "bytes": 828,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 9,
+      "at": "2026-12-23T16:55:56.043Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 39,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 9,
+      "at": "2026-12-23T16:55:56.100Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 57,
+      "bytes": 425556,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 9,
+      "at": "2026-12-23T16:55:56.435Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 335,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4991",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 10,
+      "at": "2026-12-23T17:00:56.987Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 221,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798048856"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 10,
+      "at": "2026-12-23T17:00:58.945Z",
+      "url": "https://api.milq.ai/freemilk/services?q=messaging",
+      "ok": true,
+      "status": 200,
+      "ms": 1958,
+      "bytes": 64,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 10,
+      "at": "2026-12-23T17:00:59.741Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=agent%20skills&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 796,
+      "bytes": 1848,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 10,
+      "at": "2026-12-23T17:00:59.775Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 34,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 10,
+      "at": "2026-12-23T17:00:59.849Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 74,
+      "bytes": 425556,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 10,
+      "at": "2026-12-23T17:01:00.238Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 388,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4990",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 11,
+      "at": "2026-12-23T17:06:00.697Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 214,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798049160"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 11,
+      "at": "2026-12-23T17:06:03.655Z",
+      "url": "https://api.milq.ai/freemilk/services?q=scheduling",
+      "ok": true,
+      "status": 200,
+      "ms": 2958,
+      "bytes": 813,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 11,
+      "at": "2026-12-23T17:06:04.023Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=llm%20harness&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 368,
+      "bytes": 1058,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 11,
+      "at": "2026-12-23T17:06:04.062Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 38,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 11,
+      "at": "2026-12-23T17:06:04.124Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 62,
+      "bytes": 425556,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 11,
+      "at": "2026-12-23T17:06:04.392Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 268,
+      "bytes": 6090,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4989",
+        "reset": "1798046116"
+      }
+    },
+    {
+      "source": "github-rate-limit",
+      "cycle": 12,
+      "at": "2026-12-23T17:11:04.910Z",
+      "url": "https://api.github.com/rate_limit",
+      "ok": true,
+      "status": 200,
+      "ms": 200,
+      "bytes": 1232,
+      "rate": {
+        "limit": "5000",
+        "remaining": "5000",
+        "reset": "1798049464"
+      }
+    },
+    {
+      "source": "services-lookup",
+      "cycle": 12,
+      "at": "2026-12-23T17:11:06.707Z",
+      "url": "https://api.milq.ai/freemilk/services?q=weather",
+      "ok": true,
+      "status": 200,
+      "ms": 1797,
+      "bytes": 64,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "npm-search",
+      "cycle": 12,
+      "at": "2026-12-23T17:11:07.091Z",
+      "url": "https://registry.npmjs.org/-/v1/search?text=ai%20model%20gateway&size=1",
+      "ok": true,
+      "status": 200,
+      "ms": 384,
+      "bytes": 783,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "example-com",
+      "cycle": 12,
+      "at": "2026-12-23T17:11:07.119Z",
+      "url": "https://example.com/",
+      "ok": true,
+      "status": 200,
+      "ms": 28,
+      "bytes": 577,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-raw",
+      "cycle": 12,
+      "at": "2026-12-23T17:11:07.180Z",
+      "url": "https://raw.githubusercontent.com/knoebody/limitation-audit-lab/main/capabilities/discovered.json",
+      "ok": true,
+      "status": 200,
+      "ms": 61,
+      "bytes": 425556,
+      "rate": {
+        "limit": null,
+        "remaining": null,
+        "reset": null
+      }
+    },
+    {
+      "source": "github-api-repo",
+      "cycle": 12,
+      "at": "2026-12-23T17:11:07.439Z",
+      "url": "https://api.github.com/repos/knoebody/limitation-audit-lab",
+      "ok": true,
+      "status": 200,
+      "ms": 259,
+      "bytes": 6096,
+      "rate": {
+        "limit": "5000",
+        "remaining": "4988",
+        "reset": "1798046116"
+      }
+    }
+  ]
+}

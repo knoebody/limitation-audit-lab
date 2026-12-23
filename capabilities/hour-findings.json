@@ -1,0 +1,20 @@
+{
+  "schema_version": 1,
+  "generated_utc": "2026-12-23T17:15:11.620Z",
+  "complete": true,
+  "elapsed_ms": 3600654,
+  "cycles": 12,
+  "endpoint_failures": [],
+  "rate_limit_min_core": 5000,
+  "rate_limit_min_search": 25,
+  "services_seen": 12,
+  "services_recommended": 7,
+  "services_no_recommendation": 5,
+  "raw_repo_reachable": true,
+  "decisions": [
+    "All probed endpoints stayed reachable; keep the 5-minute cycle and 12-category rotation as the standard hour run.",
+    "Service lookup returned recommendations during the hour; keep them in the atlas as services with unknown commercial terms until reviewed.",
+    "Some service categories returned no recommendation; record them as coverage gaps rather than failures.",
+    "Hourly metrics remain inside the repository as evidence and are refreshed by later hour runs."
+  ]
+}
