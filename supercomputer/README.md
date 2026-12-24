@@ -72,6 +72,10 @@ The stack is tuned so interactive requests take the shortest path to the GPU and
 - **One model per luxury:** only one GPU-heavy lane runs at a time. Vision, speech and image generation are loaded on demand; the general MoE keeps experts in RAM (`--cpu-moe`) rather than fighting for VRAM.
 - **Measure before and after changes:** `python3 supercomputer/bench_latency.py --model coder --runs 10 --max-tokens 128` reports time-to-first-token, inter-token latency and tokens/second through LiteLLM (point `--url` at a llama.cpp port to bypass the gateway). Design targets in `stack.json` are TTFT p95 ≤ 1500 ms and median inter-token latency ≤ 50 ms; they have not been measured on hardware yet.
 
+## Harness, capture and mesh design
+
+[HARNESS-DESIGN.md](HARNESS-DESIGN.md) is the design for turning this 11-club stack into a local-first agent hub: the synthesis of the studied agent harnesses, a capability-coverage matrix with optional add-ons and honest club counting, phone access over Tailscale (with Headscale/LAN fallback for no-internet operation), event-sourced capture of every data stream with event-type policies for PII scrubbing, retention fidelity, licensing and per-user opt-in, and the peer-to-peer mesh design that keeps each node working offline. It is a design and build plan; only the latency-first inference kit and stack validation are implemented so far.
+
 ## Operating notes
 
 - **Ports:** Docker publishes its services on 127.0.0.1. Native GPU services (llama.cpp on 8081-8083, ComfyUI on 8188, an optional LangGraph/FastAPI wrapper) must listen on 0.0.0.0 so containers can reach them through `host.docker.internal`; WSL2's NAT keeps those ports off the LAN in the default network mode. Windows reaches the published Docker ports through WSL2 localhost forwarding. If Windows localhost cannot reach a port, check the WSL2 firewall/forwarding rule or use `wsl hostname -I` to test from Windows.
