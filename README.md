@@ -39,3 +39,7 @@ Evidence grades: E0 = contract only; E1 = single observation; E2 = repeated cont
 - `scripts/license.mjs` classifies licences into allowed, allowed-with-obligations, restricted, not-allowed and unknown; code without commercial permission goes to the reverse-engineering queue.
 - `scripts/hour.mjs` runs the hour capability test (GitHub rate limits, service lookup, npm search, raw repository reads) and writes `capabilities/hour-metrics.json`, `capabilities/hour-findings.json` and the hour reports. Pushing a change to `capabilities/hour-trigger.txt` starts it in GitHub Actions.
 - The dashboard reads all of these files live; the report and raw files stay under `reports/` and `capabilities/`. The hour-run findings and decisions are in `reports/session-report.md` and `reports/hour-run-report.md`.
+
+## Supercomputer stack kit
+
+`supercomputer/` holds a minimal single-PC Windows 11 + NVIDIA local AI stack: a machine-readable graph of clubs, prerequisites, dependencies, parents, children and licences (`supercomputer/stack.json`), a Docker Compose stack for the CPU services, a Windows installer (`supercomputer/install.ps1`), a WSL2 provisioning script and a README. The graph and deployment kit cover chat/RAG, coding agents, automation, multi-agent orchestration, social media and media generation using commercially usable open-source software. Run `node scripts/validate-stack.mjs` locally; the stack workflow checks the graph, Compose file, shell scripts and the Windows installer dry run on every push.
