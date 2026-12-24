@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-24T05:50:35.779Z",
-  "started_utc": "2026-12-24T05:50:02.757Z",
-  "elapsed_ms": 33022,
+  "generated_utc": "2026-12-24T05:56:09.146Z",
+  "started_utc": "2026-12-24T05:55:41.872Z",
+  "elapsed_ms": 27274,
   "scope": "Curated open-source candidates for a single-PC local AI stack: inference, gateways, agents, automation, data, infrastructure, media and development.",
   "bounds": "Curated candidates only; repository metadata from the GitHub API at scan time. Licence classification from scripts/license.mjs; non-standard licence text snippets are attached for review.",
   "summary": {
     "total": 63,
-    "allowed": 41,
-    "allowed-with-obligations": 3,
-    "restricted": 0,
+    "allowed": 49,
+    "allowed-with-obligations": 10,
+    "restricted": 3,
     "not-allowed": 0,
-    "unknown": 19,
+    "unknown": 1,
     "platform": 0,
-    "reverse_engineering_required": 19
+    "reverse_engineering_required": 4
   },
   "entries": [
     {
@@ -22,6 +22,10 @@
       "category": "inference",
       "url": "https://github.com/ggml-org/llama.cpp",
       "description": "LLM inference in C/C++",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -32,6 +36,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 140451,
       "forks": 27736,
       "archived": false,
@@ -40,7 +46,7 @@
       "topics": [
         "ggml"
       ],
-      "fetched_at": "2026-12-24T05:50:03.211Z"
+      "fetched_at": "2026-12-24T05:55:42.197Z"
     },
     {
       "repo": "ollama/ollama",
@@ -48,6 +54,10 @@
       "category": "inference",
       "url": "https://github.com/ollama/ollama",
       "description": "Get up and running with Inkling, Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen, Gemma and other models.",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -58,6 +68,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 191229,
       "forks": 19847,
       "archived": false,
@@ -73,7 +85,7 @@
         "llama",
         "llm"
       ],
-      "fetched_at": "2026-12-24T05:50:03.638Z"
+      "fetched_at": "2026-12-24T05:55:42.579Z"
     },
     {
       "repo": "vllm-project/vllm",
@@ -81,6 +93,10 @@
       "category": "inference",
       "url": "https://github.com/vllm-project/vllm",
       "description": "A high-throughput and memory-efficient inference and serving engine for LLMs",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -91,7 +107,9 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
-      "stars": 99456,
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 99458,
       "forks": 26731,
       "archived": false,
       "pushed_at": "2026-12-24T05:08:38Z",
@@ -106,7 +124,7 @@
         "gpt-oss",
         "inference"
       ],
-      "fetched_at": "2026-12-24T05:50:04.054Z"
+      "fetched_at": "2026-12-24T05:55:42.991Z"
     },
     {
       "repo": "sgl-project/sglang",
@@ -114,6 +132,10 @@
       "category": "inference",
       "url": "https://github.com/sgl-project/sglang",
       "description": "SGLang is a high-performance serving framework for large language models and multimodal models.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -124,10 +146,12 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 40152,
       "forks": 11908,
       "archived": false,
-      "pushed_at": "2026-12-24T05:42:25Z",
+      "pushed_at": "2026-12-24T05:52:22Z",
       "default_branch": "main",
       "topics": [
         "attention",
@@ -139,7 +163,7 @@
         "gpt-oss",
         "inference"
       ],
-      "fetched_at": "2026-12-24T05:50:04.481Z"
+      "fetched_at": "2026-12-24T05:55:43.430Z"
     },
     {
       "repo": "NVIDIA/TensorRT-LLM",
@@ -147,16 +171,22 @@
       "category": "inference",
       "url": "https://github.com/NVIDIA/TensorRT-LLM",
       "description": "TensorRT LLM provides users with an easy-to-use Python API to define Large Language Models (LLMs) and supports state-of-the-art optimizations to perform inference efficiently on NVIDIA GPUs. TensorRT LLM also contains components to create Python and C++ runtimes that orchestrate the inference execution in a performant way.",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
+      "license": {
+        "spdx": "NVIDIA-SLA",
+        "name": "NVIDIA Software License Agreement with product-specific terms"
+      },
+      "commercial_use": "restricted",
       "reverse_engineering_required": true,
       "review_required": true,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "NVIDIA licence terms apply to listed kernel directories and product terms; review before redistribution."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: NVIDIA SLA plus product-specific terms.",
       "stars": 15356,
       "forks": 3076,
       "archived": false,
@@ -170,11 +200,7 @@
         "pytorch",
         "rubin"
       ],
-      "fetched_at": "2026-12-24T05:50:04.961Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "Copyright (c) 2011-2026 NVIDIA CORPORATION & AFFILIATES. All rights reserved.\n\nThe following directories in this project are licensed under the\nNVIDIA Software License Agreement, with product specific terms for NVIDIA AI\nproducts:\n- cpp/tensorrt_llm/kernels/trtllmGenKernels/fmha/lib\n- cpp/tensorrt_llm/kernels/internal_cutlass_kernels\n- cpp/tensorrt_llm/kernels/contextFusedMultiHeadAttention/cubin\n- cpp/tensorrt_llm/kernels/trtllmGenKernels/fmha/cubin\n- cpp/tensorrt_llm/kernels/trtllmGenKernels/batchedGemm/trtllmGen_bmm_export/cubins\n- cpp/tensorrt_llm/kernels/trtllmGenKernels/gemm/trtllmGen_ge"
-      }
+      "fetched_at": "2026-12-24T05:55:43.883Z"
     },
     {
       "repo": "BerriAI/litellm",
@@ -182,20 +208,26 @@
       "category": "gateway",
       "url": "https://github.com/BerriAI/litellm",
       "description": "The fastest, litest AI Gateway. Rust core with Python SDK. Call 100+ LLM APIs in OpenAI (or native) format with cost tracking, guardrails, load balancing, and logging [Bedrock, Azure, OpenAI, Anthropic, OpenAI, VertexAI, vLLM, Nvidia NIM]",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
-      "review_required": true,
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT (core); litellm/enterprise has its own licence"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "MIT terms for the core gateway; enterprise directory has a separate licence and is optional."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: content outside litellm/enterprise/ is MIT.",
       "stars": 65631,
       "forks": 14345,
       "archived": false,
-      "pushed_at": "2026-12-24T05:49:44Z",
+      "pushed_at": "2026-12-24T05:55:24Z",
       "default_branch": "main",
       "topics": [
         "ai-gateway",
@@ -207,11 +239,7 @@
         "litellm",
         "llm"
       ],
-      "fetched_at": "2026-12-24T05:50:05.729Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "Portions of this software are licensed as follows:\n\n* All content that resides under the \"litellm/enterprise/\" directory of this repository, if that directory exists, is licensed under the license defined in \"litellm/enterprise/LICENSE\".\n* Content outside of the above mentioned directories or restrictions above is available under the MIT license as defined below.\n---\nMIT License\n\nCopyright (c) 2023 Berri AI\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restricti"
-      }
+      "fetched_at": "2026-12-24T05:55:44.303Z"
     },
     {
       "repo": "huggingface/transformers",
@@ -219,6 +247,10 @@
       "category": "models",
       "url": "https://github.com/huggingface/transformers",
       "description": "🤗 Transformers: the model-definition framework for state-of-the-art machine learning models in text, vision, audio, and multimodal models, for both inference and training. ",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -229,6 +261,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 170182,
       "forks": 35594,
       "archived": false,
@@ -244,7 +278,7 @@
         "llm",
         "machine-learning"
       ],
-      "fetched_at": "2026-12-24T05:50:06.238Z"
+      "fetched_at": "2026-12-24T05:55:44.735Z"
     },
     {
       "repo": "huggingface/text-embeddings-inference",
@@ -252,6 +286,10 @@
       "category": "inference",
       "url": "https://github.com/huggingface/text-embeddings-inference",
       "description": "A blazing fast inference solution for text embeddings models",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -262,6 +300,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 5182,
       "forks": 492,
       "archived": false,
@@ -274,7 +314,7 @@
         "llm",
         "ml"
       ],
-      "fetched_at": "2026-12-24T05:50:06.702Z"
+      "fetched_at": "2026-12-24T05:55:45.165Z"
     },
     {
       "repo": "All-Hands-AI/OpenHands",
@@ -282,6 +322,10 @@
       "category": "coding-agent",
       "url": "https://github.com/OpenHands/OpenHands",
       "description": "🙌 OpenHands: AI-Driven Development",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -292,6 +336,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 96234,
       "forks": 12958,
       "archived": false,
@@ -307,7 +353,7 @@
         "gpt",
         "llm"
       ],
-      "fetched_at": "2026-12-24T05:50:07.437Z"
+      "fetched_at": "2026-12-24T05:55:45.854Z"
     },
     {
       "repo": "Aider-AI/aider",
@@ -315,6 +361,10 @@
       "category": "coding-agent",
       "url": "https://github.com/Aider-AI/aider",
       "description": "aider is AI pair programming in your terminal",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -325,6 +375,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 50585,
       "forks": 5204,
       "archived": false,
@@ -340,7 +392,7 @@
         "gpt-3",
         "gpt-35-turbo"
       ],
-      "fetched_at": "2026-12-24T05:50:07.886Z"
+      "fetched_at": "2026-12-24T05:55:46.316Z"
     },
     {
       "repo": "cline/cline",
@@ -348,6 +400,10 @@
       "category": "coding-agent",
       "url": "https://github.com/cline/cline",
       "description": "Autonomous coding agent as an SDK, IDE extension, or CLI assistant.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -358,13 +414,15 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 72327,
       "forks": 8226,
       "archived": false,
       "pushed_at": "2026-12-23T21:24:18Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T05:50:08.305Z"
+      "fetched_at": "2026-12-24T05:55:46.704Z"
     },
     {
       "repo": "continuedev/continue",
@@ -372,6 +430,10 @@
       "category": "coding-agent",
       "url": "https://github.com/continuedev/continue",
       "description": "open-source coding agent",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -382,6 +444,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 36727,
       "forks": 5650,
       "archived": false,
@@ -394,7 +458,7 @@
         "developer-tools",
         "open-source"
       ],
-      "fetched_at": "2026-12-24T05:50:08.725Z"
+      "fetched_at": "2026-12-24T05:55:47.156Z"
     },
     {
       "repo": "block/goose",
@@ -402,6 +466,10 @@
       "category": "coding-agent",
       "url": "https://github.com/aaif-goose/goose",
       "description": "an open source, extensible AI agent that goes beyond code suggestions - install, execute, edit, and test with any LLM",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -412,7 +480,9 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
-      "stars": 58150,
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 58151,
       "forks": 6836,
       "archived": false,
       "pushed_at": "2026-12-24T00:35:02Z",
@@ -423,7 +493,7 @@
         "ai-agents",
         "mcp"
       ],
-      "fetched_at": "2026-12-24T05:50:09.391Z"
+      "fetched_at": "2026-12-24T05:55:47.736Z"
     },
     {
       "repo": "browser-use/browser-use",
@@ -431,6 +501,10 @@
       "category": "agent",
       "url": "https://github.com/browser-use/browser-use",
       "description": "Stealth browser infrastructure for AI agents. 90.5% through bot walls on Stealth Bench V2, #1 of 7.",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -441,6 +515,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 124230,
       "forks": 13951,
       "archived": false,
@@ -456,7 +532,7 @@
         "cdp",
         "cloud-browser"
       ],
-      "fetched_at": "2026-12-24T05:50:09.900Z"
+      "fetched_at": "2026-12-24T05:55:48.165Z"
     },
     {
       "repo": "microsoft/playwright",
@@ -464,6 +540,10 @@
       "category": "agent",
       "url": "https://github.com/microsoft/playwright",
       "description": "Playwright is a framework for Web Testing and Automation. It allows testing Chromium, Firefox and WebKit with a single API. ",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -474,7 +554,9 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
-      "stars": 103297,
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 103298,
       "forks": 7297,
       "archived": false,
       "pushed_at": "2026-12-24T04:29:19Z",
@@ -489,7 +571,7 @@
         "firefox",
         "javascript"
       ],
-      "fetched_at": "2026-12-24T05:50:10.410Z"
+      "fetched_at": "2026-12-24T05:55:48.531Z"
     },
     {
       "repo": "openai/openai-agents-python",
@@ -497,6 +579,10 @@
       "category": "multi-agent",
       "url": "https://github.com/openai/openai-agents-python",
       "description": "A lightweight, powerful framework for multi-agent workflows",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -507,10 +593,12 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 31512,
       "forks": 5304,
       "archived": false,
-      "pushed_at": "2026-12-24T05:48:35Z",
+      "pushed_at": "2026-12-24T05:54:05Z",
       "default_branch": "main",
       "topics": [
         "agents",
@@ -521,7 +609,7 @@
         "openai",
         "python"
       ],
-      "fetched_at": "2026-12-24T05:50:10.846Z"
+      "fetched_at": "2026-12-24T05:55:48.965Z"
     },
     {
       "repo": "crewAIInc/crewAI",
@@ -529,6 +617,10 @@
       "category": "multi-agent",
       "url": "https://github.com/crewAIInc/crewAI",
       "description": "Framework for orchestrating role-playing, autonomous AI agents. By fostering collaborative intelligence, CrewAI empowers agents to work together seamlessly, tackling complex tasks.",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -539,6 +631,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 62199,
       "forks": 9635,
       "archived": false,
@@ -551,7 +645,7 @@
         "aiagentframework",
         "llms"
       ],
-      "fetched_at": "2026-12-24T05:50:11.333Z"
+      "fetched_at": "2026-12-24T05:55:49.339Z"
     },
     {
       "repo": "langchain-ai/langgraph",
@@ -559,6 +653,10 @@
       "category": "multi-agent",
       "url": "https://github.com/langchain-ai/langgraph",
       "description": "Build resilient agents.",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -569,6 +667,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 46714,
       "forks": 8146,
       "archived": false,
@@ -584,7 +684,7 @@
         "framework",
         "gemini"
       ],
-      "fetched_at": "2026-12-24T05:50:11.784Z"
+      "fetched_at": "2026-12-24T05:55:49.789Z"
     },
     {
       "repo": "microsoft/autogen",
@@ -592,6 +692,10 @@
       "category": "multi-agent",
       "url": "https://github.com/microsoft/autogen",
       "description": "A programming framework for agentic AI",
+      "github_license": {
+        "spdx": "CC-BY-4.0",
+        "name": "Creative Commons Attribution 4.0 International"
+      },
       "license": {
         "spdx": "CC-BY-4.0",
         "name": "Creative Commons Attribution 4.0 International"
@@ -602,8 +706,10 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
-      "stars": 62041,
-      "forks": 9484,
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 62042,
+      "forks": 9483,
       "archived": true,
       "pushed_at": "2026-11-12T10:19:36Z",
       "default_branch": "main",
@@ -617,7 +723,7 @@
         "chatgpt",
         "framework"
       ],
-      "fetched_at": "2026-12-24T05:50:12.221Z"
+      "fetched_at": "2026-12-24T05:55:50.153Z"
     },
     {
       "repo": "letta-ai/letta",
@@ -625,6 +731,10 @@
       "category": "multi-agent",
       "url": "https://github.com/letta-ai/letta",
       "description": "Platform for stateful agents: AI with advanced memory that can learn and self-improve over time.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -635,6 +745,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 25812,
       "forks": 2702,
       "archived": false,
@@ -646,7 +758,7 @@
         "llm",
         "llm-agent"
       ],
-      "fetched_at": "2026-12-24T05:50:12.680Z"
+      "fetched_at": "2026-12-24T05:55:50.528Z"
     },
     {
       "repo": "Significant-Gravitas/AutoGPT",
@@ -654,16 +766,22 @@
       "category": "multi-agent",
       "url": "https://github.com/Significant-Gravitas/AutoGPT",
       "description": "AutoGPT gives you a team of AI experts for research, content, sales, and operations. Use the managed platform or self-host with your own infrastructure and model access.",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
+      "license": {
+        "spdx": "PolyForm-Shield-1.0.0",
+        "name": "PolyForm Shield (autogpt_platform) plus MIT elsewhere"
+      },
+      "commercial_use": "restricted",
       "reverse_engineering_required": true,
       "review_required": true,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "PolyForm Shield bars using the platform to compete with the licensor; other folders MIT."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: autogpt_platform under PolyForm Shield, rest MIT.",
       "stars": 188701,
       "forks": 45758,
       "archived": false,
@@ -679,11 +797,7 @@
         "artificial-intelligence",
         "automation"
       ],
-      "fetched_at": "2026-12-24T05:50:13.166Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "All portions of this repository are under one of two licenses.\n\n- Everything inside the autogpt_platform folder is under the Polyform Shield License.\n- Everything outside the autogpt_platform folder is under the MIT License.\n\nMore info:\n\n**Polyform Shield License:**\nCode and content within the `autogpt_platform` folder is licensed under the Polyform Shield License. This new project is our in-developlemt platform for building, deploying and managing agents.\nRead more about this effort here: https://agpt.co/blog/introducing-the-autogpt-platform\n\n**MIT License:**\nAll other portions of the AutoGPT"
-      }
+      "fetched_at": "2026-12-24T05:55:50.903Z"
     },
     {
       "repo": "n8n-io/n8n",
@@ -691,17 +805,23 @@
       "category": "automation",
       "url": "https://github.com/n8n-io/n8n",
       "description": "Fair-code workflow automation platform with native AI capabilities. Combine visual building with custom code, self-host or cloud, 400+ integrations.",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
+      "license": {
+        "spdx": "Sustainable-Use-1.0",
+        "name": "Sustainable Use License 1.0 (+ n8n Enterprise License for .ee files)"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
       "review_required": true,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Use or modify only for your own internal business purposes or personal/non-commercial use; providing or distributing it to others must be free and non-commercial; .ee files need an Enterprise licence; keep notices."
       ],
-      "stars": 215229,
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE.md: Sustainable Use License, internal business use only; source-available, not OSI.",
+      "stars": 215231,
       "forks": 61971,
       "archived": false,
       "pushed_at": "2026-12-24T05:49:18Z",
@@ -716,11 +836,7 @@
         "integration-framework",
         "integrations"
       ],
-      "fetched_at": "2026-12-24T05:50:13.781Z",
-      "license_snippet": {
-        "file": "LICENSE.md",
-        "snippet": "# License\n\nPortions of this software are licensed as follows:\n\n- Content of branches other than the main branch (i.e. \"master\") are not licensed.\n- Source code files that contain \".ee.\" in their filename or \".ee\" in their dirname are NOT licensed under\n  the Sustainable Use License.\n  To use source code files that contain \".ee.\" in their filename or \".ee\" in their dirname you must hold a\n\tvalid n8n Enterprise License specifically allowing you access to such source code files and as defined\n\tin \"LICENSE_EE.md\".\n- All third party components incorporated into the n8n Software are licensed under t"
-      }
+      "fetched_at": "2026-12-24T05:55:51.319Z"
     },
     {
       "repo": "temporalio/temporal",
@@ -728,6 +844,10 @@
       "category": "automation",
       "url": "https://github.com/temporalio/temporal",
       "description": "Temporal service",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -738,6 +858,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 25248,
       "forks": 2222,
       "archived": false,
@@ -753,7 +875,7 @@
         "microservice-orchestration",
         "microservices-architecture"
       ],
-      "fetched_at": "2026-12-24T05:50:14.435Z"
+      "fetched_at": "2026-12-24T05:55:51.739Z"
     },
     {
       "repo": "windmill-labs/windmill",
@@ -761,16 +883,22 @@
       "category": "automation",
       "url": "https://github.com/windmill-labs/windmill",
       "description": "Code-first platform for workflows, apps and AI agents, on the fastest self-hostable orchestrator (benchmarked against Airflow, Prefect and Temporal). Business teams build with AI, engineers control what ships. Open-source alternative to Lovable, Retool and n8n.",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
+      "license": {
+        "spdx": "AGPL-3.0-or-later",
+        "name": "AGPLv3 / Apache-2.0 mix with proprietary enterprise snippets"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
       "review_required": true,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "AGPLv3 network-source obligations if modified and offered as a service; some files Apache-2.0; enterprise snippets proprietary."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: backend AGPLv3 except enterprise-flagged snippets; mixed Apache/AGPL.",
       "stars": 19232,
       "forks": 1215,
       "archived": false,
@@ -786,11 +914,7 @@
         "python",
         "rust"
       ],
-      "fetched_at": "2026-12-24T05:50:14.882Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "Source code in this repository is variously licensed under the Apache License\nVersion 2.0 (see file ./LICENSE-APACHE), or the AGPLv3 License (see file\n./LICENSE-AGPL) and a proprietary license for certain enterprise features.\n\nEvery file is under copyright (c) Windmill Labs, Inc 2022 unless otherwise\nspecified. Every file is under License AGPL unless otherwise specified or\nbelonging to one of the below cases:\n\nThe files under backend/ are AGPLv3 Licensed, except any snippets of code under\nthe compile flag \"enterprise\". Those snippets and files are under a proprietary\nand commercial license. Th"
-      }
+      "fetched_at": "2026-12-24T05:55:52.140Z"
     },
     {
       "repo": "kestra-io/kestra",
@@ -798,6 +922,10 @@
       "category": "automation",
       "url": "https://github.com/kestra-io/kestra",
       "description": "Orchestrate everything, everywhere. The open-source control plane for workflows across data, infrastructure, business processes and AI agents. Declarative YAML, event-driven, any language, Git-versioned, scalable to millions of executions.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -808,6 +936,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 30581,
       "forks": 3547,
       "archived": false,
@@ -823,7 +953,7 @@
         "devops",
         "etl"
       ],
-      "fetched_at": "2026-12-24T05:50:15.444Z"
+      "fetched_at": "2026-12-24T05:55:52.558Z"
     },
     {
       "repo": "activepieces/activepieces",
@@ -831,16 +961,22 @@
       "category": "automation",
       "url": "https://github.com/activepieces/activepieces",
       "description": "AI Agents & MCPs & AI Workflow Automation • (~400 MCP servers for AI agents) • AI Automation / AI Agent with MCPs • AI Workflows & AI Agents • MCPs for AI Agents",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
-      "review_required": true,
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT Expat (core); packages/ee has its own licence"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "MIT terms outside the ee directories; ee directories have a separate licence."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: content outside packages/ee and server ee dirs is MIT Expat.",
       "stars": 26273,
       "forks": 4734,
       "archived": false,
@@ -856,11 +992,7 @@
         "mcp-tools",
         "mcps"
       ],
-      "fetched_at": "2026-12-24T05:50:15.926Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "Copyright (c) 2020-2024 Activepieces Inc.\n\nPortions of this software are licensed as follows:\n\n* All content that resides under the \"packages/ee/\" and \"packages/server/api/src/app/ee\" directory of this repository, if that directory exists, is licensed under the license defined in packages/ee/LICENSE\n* All third party components incorporated into the Activepieces Inc Software are licensed under the original license provided by the owner of the applicable component.\n* Content outside of the above mentioned directories or restrictions above is available under the \"MIT Expat\" license as defined be"
-      }
+      "fetched_at": "2026-12-24T05:55:52.976Z"
     },
     {
       "repo": "langgenius/dify",
@@ -868,20 +1000,26 @@
       "category": "automation",
       "url": "https://github.com/langgenius/dify",
       "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
+      "license": {
+        "spdx": "Dify-Open-Source-License",
+        "name": "Modified Apache 2.0 (Dify Open Source License)"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
       "review_required": true,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Commercial use allowed; multi-tenant operation and some branding/copyright conditions need a commercial licence; inspect the extra conditions before reselling."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: modified Apache 2.0 with multi-tenant and notice conditions.",
       "stars": 163615,
       "forks": 25954,
       "archived": false,
-      "pushed_at": "2026-12-24T05:49:33Z",
+      "pushed_at": "2026-12-24T05:52:05Z",
       "default_branch": "main",
       "topics": [
         "agent",
@@ -893,11 +1031,7 @@
         "claude",
         "deepseek"
       ],
-      "fetched_at": "2026-12-24T05:50:16.454Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "# Open Source License\n\nDify is licensed under a modified version of the Apache License 2.0, with the following additional conditions:\n\n1. Dify may be utilized commercially, including as a backend service for other applications or as an application development platform for enterprises. Should the conditions below be met, a commercial license must be obtained from the producer:\n\na. Multi-tenant service: Unless explicitly authorized by Dify in writing, you may not use the Dify source code to operate a multi-tenant environment.\n    - Tenant Definition: Within the context of Dify, one tenant corres"
-      }
+      "fetched_at": "2026-12-24T05:55:53.465Z"
     },
     {
       "repo": "FlowiseAI/Flowise",
@@ -905,6 +1039,10 @@
       "category": "automation",
       "url": "https://github.com/FlowiseAI/Flowise",
       "description": "Build AI Agents, Visually",
+      "github_license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
       "license": {
         "spdx": "NOASSERTION",
         "name": "Other"
@@ -915,6 +1053,8 @@
       "obligations": [
         "No licence metadata found; confirm terms before commercial use."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 55622,
       "forks": 25064,
       "archived": true,
@@ -930,7 +1070,7 @@
         "javascript",
         "langchain"
       ],
-      "fetched_at": "2026-12-24T05:50:16.935Z",
+      "fetched_at": "2026-12-24T05:55:53.879Z",
       "license_snippet": {
         "file": "LICENSE.md",
         "snippet": "Copyright (c) 2023-present FlowiseAI, Inc.\n\nPortions of this software are licensed as follows:\n\n-   All content that resides under https://github.com/FlowiseAI/Flowise/tree/main/packages/server/src/enterprise directory and files with explicit copyright notice such as [IdentityManager.ts](https://github.com/FlowiseAI/Flowise/tree/main/packages/server/src/IdentityManager.ts) are licensed under [Commercial License](https://github.com/FlowiseAI/Flowise/tree/main/packages/server/src/enterprise/LICENSE.md).\n-   All third party components incorporated into the FlowiseAI Software are licensed under th"
@@ -942,6 +1082,10 @@
       "category": "automation",
       "url": "https://github.com/langflow-ai/langflow",
       "description": "Langflow is a powerful tool for building and deploying AI-powered agents and workflows.",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -952,6 +1096,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 157463,
       "forks": 10538,
       "archived": false,
@@ -965,7 +1111,7 @@
         "multiagent",
         "react-flow"
       ],
-      "fetched_at": "2026-12-24T05:50:17.600Z"
+      "fetched_at": "2026-12-24T05:55:54.529Z"
     },
     {
       "repo": "open-webui/open-webui",
@@ -973,17 +1119,23 @@
       "category": "ui",
       "url": "https://github.com/open-webui/open-webui",
       "description": "User-friendly AI Interface (Supports Ollama, OpenAI API, ...)",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
+      "license": {
+        "spdx": "Open-WebUI-License",
+        "name": "Open WebUI License (BSD-3-style with branding clause)"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
       "review_required": true,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Keep copyright and disclaimers; cannot remove or alter Open WebUI branding when deployments exceed 50 end users in a rolling 30-day period without permission or an enterprise licence."
       ],
-      "stars": 161890,
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: BSD-3-style terms plus clause 4 branding condition with a 50-user exception.",
+      "stars": 161892,
       "forks": 23457,
       "archived": false,
       "pushed_at": "2026-12-24T04:49:12Z",
@@ -998,11 +1150,7 @@
         "ollama",
         "ollama-webui"
       ],
-      "fetched_at": "2026-12-24T05:50:18.034Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "Open WebUI License\n\nCopyright (c) 2023- Open WebUI Inc. [Created by Timothy Jaeryang Baek]\nAll rights reserved.\n\nRedistribution and use in source and binary forms, with or without\nmodification, are permitted provided that the following conditions are met:\n\n1. Redistributions of source code must retain the above copyright notice, this\n   list of conditions and the following disclaimer.\n\n2. Redistributions in binary form must reproduce the above copyright notice,\n   this list of conditions and the following disclaimer in the documentation\n   and/or other materials provided with the distribution."
-      }
+      "fetched_at": "2026-12-24T05:55:54.925Z"
     },
     {
       "repo": "danny-avila/LibreChat",
@@ -1010,6 +1158,10 @@
       "category": "ui",
       "url": "https://github.com/LibreChat-AI/LibreChat",
       "description": "The open-source, self-hosted AI platform. Unified access to OpenAI, Claude, Gemini, DeepSeek, local models & more. Features Agents, Subagents, MCP, Skills, Artifacts, Code Interpreter, Web Search, Memory, Projects, Scheduled Chats, Agent Channels, multimodal chat, Voice & Image Generation, and secure multi-user access. Every AI for Everyone.",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -1020,6 +1172,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 48547,
       "forks": 10008,
       "archived": false,
@@ -1035,7 +1189,7 @@
         "deepseek",
         "gemini"
       ],
-      "fetched_at": "2026-12-24T05:50:18.881Z"
+      "fetched_at": "2026-12-24T05:55:55.582Z"
     },
     {
       "repo": "open-webui/pipelines",
@@ -1043,6 +1197,10 @@
       "category": "ui",
       "url": "https://github.com/open-webui/pipelines",
       "description": "Pipelines: Versatile, UI-Agnostic OpenAI-Compatible Plugin Framework ",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -1053,6 +1211,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 2441,
       "forks": 671,
       "archived": true,
@@ -1061,7 +1221,7 @@
       "topics": [
         "open-webui"
       ],
-      "fetched_at": "2026-12-24T05:50:19.307Z"
+      "fetched_at": "2026-12-24T05:55:55.992Z"
     },
     {
       "repo": "postgres/postgres",
@@ -1069,23 +1229,29 @@
       "category": "data",
       "url": "https://github.com/postgres/postgres",
       "description": "Mirror of the official PostgreSQL GIT repository. Note that this is just a *mirror* - we don't work with pull requests on github. To contribute, please see https://wiki.postgresql.org/wiki/Submitting_a_Patch",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
-      "review_required": true,
+      "license": {
+        "spdx": "PostgreSQL",
+        "name": "PostgreSQL License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Permissive; retain copyright and permission notice."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "Official PostgreSQL licence; pgvector uses the same PostgreSQL Licence text.",
       "stars": 23325,
       "forks": 6128,
       "archived": false,
       "pushed_at": "2026-12-24T05:19:47Z",
       "default_branch": "master",
       "topics": [],
-      "fetched_at": "2026-12-24T05:50:19.761Z"
+      "fetched_at": "2026-12-24T05:55:56.389Z"
     },
     {
       "repo": "pgvector/pgvector",
@@ -1093,16 +1259,22 @@
       "category": "data",
       "url": "https://github.com/pgvector/pgvector",
       "description": "Open-source vector similarity search for Postgres",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
-      "review_required": true,
+      "license": {
+        "spdx": "PostgreSQL",
+        "name": "PostgreSQL License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Permissive; retain copyright and permission notice."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: PostgreSQL-style permission notice.",
       "stars": 24105,
       "forks": 1444,
       "archived": false,
@@ -1112,11 +1284,7 @@
         "approximate-nearest-neighbor-search",
         "nearest-neighbor-search"
       ],
-      "fetched_at": "2026-12-24T05:50:20.581Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "Portions Copyright (c) 1996-2026, PostgreSQL Global Development Group\n\nPortions Copyright (c) 1994, The Regents of the University of California\n\nPermission to use, copy, modify, and distribute this software and its\ndocumentation for any purpose, without fee, and without a written agreement\nis hereby granted, provided that the above copyright notice and this\nparagraph and the following two paragraphs appear in all copies.\n\nIN NO EVENT SHALL THE UNIVERSITY OF CALIFORNIA BE LIABLE TO ANY PARTY FOR\nDIRECT, INDIRECT, SPECIAL, INCIDENTAL, OR CONSEQUENTIAL DAMAGES, INCLUDING\nLOST PROFITS, ARISING OUT"
-      }
+      "fetched_at": "2026-12-24T05:55:56.792Z"
     },
     {
       "repo": "qdrant/qdrant",
@@ -1124,6 +1292,10 @@
       "category": "data",
       "url": "https://github.com/qdrant/qdrant",
       "description": "Qdrant - High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI. Also available in the cloud https://cloud.qdrant.io/",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1134,6 +1306,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 36167,
       "forks": 2960,
       "archived": false,
@@ -1149,7 +1323,7 @@
         "knn-algorithm",
         "machine-learning"
       ],
-      "fetched_at": "2026-12-24T05:50:21.129Z"
+      "fetched_at": "2026-12-24T05:55:57.162Z"
     },
     {
       "repo": "chroma-core/chroma",
@@ -1157,6 +1331,10 @@
       "category": "data",
       "url": "https://github.com/chroma-core/chroma",
       "description": "Search infrastructure for AI",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1167,6 +1345,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 29940,
       "forks": 2690,
       "archived": false,
@@ -1180,7 +1360,7 @@
         "rust",
         "rust-lang"
       ],
-      "fetched_at": "2026-12-24T05:50:21.590Z"
+      "fetched_at": "2026-12-24T05:55:57.601Z"
     },
     {
       "repo": "redis/redis",
@@ -1188,16 +1368,22 @@
       "category": "data",
       "url": "https://github.com/redis/redis",
       "description": "For developers, who are building real-time data-driven applications, Redis is the preferred, fastest, and most feature-rich cache, data structure server, and document and vector query engine.",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
+      "license": {
+        "spdx": "AGPL-3.0-or-later",
+        "name": "Redis 8+: choice of RSALv2, SSPLv1 or AGPLv3; older releases BSD-3"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
       "review_required": true,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Pick the AGPLv3 option for OSI open source; RSALv2/SSPL have service-provider restrictions; Valkey is BSD-3."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE.txt: tri-licence from Redis 8; choose (a) RSALv2, (b) SSPLv1 or (c) AGPLv3.",
       "stars": 78010,
       "forks": 24995,
       "archived": false,
@@ -1213,11 +1399,7 @@
         "json",
         "key-value"
       ],
-      "fetched_at": "2026-12-24T05:50:22.038Z",
-      "license_snippet": {
-        "file": "LICENSE.txt",
-        "snippet": "Starting with Redis 8, Redis Open Source is moving to a tri-licensing model with all new Redis code\ncontributions governed by the updated Redis Software Grant and Contributor License Agreement.\nAfter this release, contributions are subject to your choice of: (a) the Redis Source Available License v2\n(RSALv2);or (b) the Server Side Public License v1 (SSPLv1); or (c) the GNU Affero General Public License v3 (AGPLv3).\nRedis Open Source 7.2 and prior releases remain subject to the BSDv3 clause license as referenced\nin the REDISCONTRIBUTIONS.txt file.\n\nThe licensing structure for Redis 8.0 and subs"
-      }
+      "fetched_at": "2026-12-24T05:55:57.979Z"
     },
     {
       "repo": "valkey-io/valkey",
@@ -1225,6 +1407,10 @@
       "category": "data",
       "url": "https://github.com/valkey-io/valkey",
       "description": "A flexible distributed key-value database that is optimized for caching and other realtime workloads.",
+      "github_license": {
+        "spdx": "BSD-3-Clause",
+        "name": "BSD 3-Clause \"New\" or \"Revised\" License"
+      },
       "license": {
         "spdx": "BSD-3-Clause",
         "name": "BSD 3-Clause \"New\" or \"Revised\" License"
@@ -1235,6 +1421,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 28153,
       "forks": 1616,
       "archived": false,
@@ -1250,7 +1438,7 @@
         "valkey",
         "valkey-client"
       ],
-      "fetched_at": "2026-12-24T05:50:22.762Z"
+      "fetched_at": "2026-12-24T05:55:58.391Z"
     },
     {
       "repo": "minio/minio",
@@ -1258,6 +1446,10 @@
       "category": "data",
       "url": "https://github.com/minio/minio",
       "description": "MinIO is a high-performance, S3 compatible object store, open sourced under GNU AGPLv3 license.",
+      "github_license": {
+        "spdx": "AGPL-3.0",
+        "name": "GNU Affero General Public License v3.0"
+      },
       "license": {
         "spdx": "AGPL-3.0",
         "name": "GNU Affero General Public License v3.0"
@@ -1268,6 +1460,8 @@
       "obligations": [
         "Commercial use allowed; copyleft or attribution obligations apply."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 61269,
       "forks": 8458,
       "archived": true,
@@ -1283,7 +1477,7 @@
         "kubernetes",
         "multi-cloud"
       ],
-      "fetched_at": "2026-12-24T05:50:23.199Z"
+      "fetched_at": "2026-12-24T05:55:58.780Z"
     },
     {
       "repo": "moby/moby",
@@ -1291,6 +1485,10 @@
       "category": "infra",
       "url": "https://github.com/moby/moby",
       "description": "The Moby Project - a collaborative project for the container ecosystem to assemble container-based systems",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1301,6 +1499,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 72469,
       "forks": 19210,
       "archived": false,
@@ -1312,7 +1512,7 @@
         "go",
         "golang"
       ],
-      "fetched_at": "2026-12-24T05:50:23.640Z"
+      "fetched_at": "2026-12-24T05:55:59.213Z"
     },
     {
       "repo": "docker/compose",
@@ -1320,6 +1520,10 @@
       "category": "infra",
       "url": "https://github.com/docker/compose",
       "description": "Define and run multi-container applications with Docker",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1330,6 +1534,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 39396,
       "forks": 5947,
       "archived": false,
@@ -1342,7 +1548,7 @@
         "golang",
         "orchestration"
       ],
-      "fetched_at": "2026-12-24T05:50:24.079Z"
+      "fetched_at": "2026-12-24T05:55:59.592Z"
     },
     {
       "repo": "containers/podman",
@@ -1350,6 +1556,10 @@
       "category": "infra",
       "url": "https://github.com/podman-container-tools/podman",
       "description": "Podman: A tool for managing OCI containers and pods.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1360,6 +1570,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 33599,
       "forks": 3538,
       "archived": false,
@@ -1372,7 +1584,7 @@
         "linux",
         "oci"
       ],
-      "fetched_at": "2026-12-24T05:50:24.798Z"
+      "fetched_at": "2026-12-24T05:56:00.267Z"
     },
     {
       "repo": "NVIDIA/nvidia-container-toolkit",
@@ -1380,6 +1592,10 @@
       "category": "infra",
       "url": "https://github.com/NVIDIA/nvidia-container-toolkit",
       "description": "Build and run containers leveraging NVIDIA GPUs",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1390,13 +1606,15 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 4687,
       "forks": 643,
       "archived": false,
       "pushed_at": "2026-12-23T17:18:18Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T05:50:25.203Z"
+      "fetched_at": "2026-12-24T05:56:00.679Z"
     },
     {
       "repo": "caddyserver/caddy",
@@ -1404,6 +1622,10 @@
       "category": "infra",
       "url": "https://github.com/caddyserver/caddy",
       "description": "Fast and extensible multi-platform HTTP/1-2-3 web server with automatic HTTPS",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1414,6 +1636,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 80419,
       "forks": 5470,
       "archived": false,
@@ -1429,7 +1653,7 @@
         "http",
         "http-server"
       ],
-      "fetched_at": "2026-12-24T05:50:25.663Z"
+      "fetched_at": "2026-12-24T05:56:01.161Z"
     },
     {
       "repo": "traefik/traefik",
@@ -1437,6 +1661,10 @@
       "category": "infra",
       "url": "https://github.com/traefik/traefik",
       "description": "The Cloud Native Application Proxy",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -1447,6 +1675,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 66155,
       "forks": 6410,
       "archived": false,
@@ -1462,7 +1692,7 @@
         "ingress-nginx",
         "kubernetes"
       ],
-      "fetched_at": "2026-12-24T05:50:26.084Z"
+      "fetched_at": "2026-12-24T05:56:01.628Z"
     },
     {
       "repo": "tailscale/tailscale",
@@ -1470,6 +1700,10 @@
       "category": "infra",
       "url": "https://github.com/tailscale/tailscale",
       "description": "The easiest, most secure way to use WireGuard and 2FA.",
+      "github_license": {
+        "spdx": "BSD-3-Clause",
+        "name": "BSD 3-Clause \"New\" or \"Revised\" License"
+      },
       "license": {
         "spdx": "BSD-3-Clause",
         "name": "BSD 3-Clause \"New\" or \"Revised\" License"
@@ -1480,6 +1714,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 41539,
       "forks": 3741,
       "archived": false,
@@ -1493,7 +1729,7 @@
         "vpn",
         "wireguard"
       ],
-      "fetched_at": "2026-12-24T05:50:26.532Z"
+      "fetched_at": "2026-12-24T05:56:02.007Z"
     },
     {
       "repo": "cloudflare/cloudflared",
@@ -1501,6 +1737,10 @@
       "category": "infra",
       "url": "https://github.com/cloudflare/cloudflared",
       "description": "Cloudflare Tunnel client",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1511,6 +1751,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 17083,
       "forks": 1598,
       "archived": false,
@@ -1522,7 +1764,7 @@
         "reverse-proxy",
         "zero-trust-network-access"
       ],
-      "fetched_at": "2026-12-24T05:50:26.942Z"
+      "fetched_at": "2026-12-24T05:56:02.380Z"
     },
     {
       "repo": "comfyanonymous/ComfyUI",
@@ -1530,6 +1772,10 @@
       "category": "media",
       "url": "https://github.com/Comfy-Org/ComfyUI",
       "description": "The most powerful and modular diffusion model GUI, api and backend with a graph/nodes interface. The fastest local inference engine in the world.",
+      "github_license": {
+        "spdx": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
       "license": {
         "spdx": "GPL-3.0",
         "name": "GNU General Public License v3.0"
@@ -1540,7 +1786,9 @@
       "obligations": [
         "Commercial use allowed; copyleft or attribution obligations apply."
       ],
-      "stars": 152752,
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 152753,
       "forks": 18457,
       "archived": false,
       "pushed_at": "2026-12-24T03:11:04Z",
@@ -1553,7 +1801,7 @@
         "pytorch",
         "stable-diffusion"
       ],
-      "fetched_at": "2026-12-24T05:50:27.568Z"
+      "fetched_at": "2026-12-24T05:56:02.958Z"
     },
     {
       "repo": "AUTOMATIC1111/stable-diffusion-webui",
@@ -1561,6 +1809,10 @@
       "category": "media",
       "url": "https://github.com/AUTOMATIC1111/stable-diffusion-webui",
       "description": "Stable Diffusion web UI",
+      "github_license": {
+        "spdx": "AGPL-3.0",
+        "name": "GNU Affero General Public License v3.0"
+      },
       "license": {
         "spdx": "AGPL-3.0",
         "name": "GNU Affero General Public License v3.0"
@@ -1571,6 +1823,8 @@
       "obligations": [
         "Commercial use allowed; copyleft or attribution obligations apply."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 165493,
       "forks": 30355,
       "archived": false,
@@ -1586,7 +1840,7 @@
         "image2image",
         "img2img"
       ],
-      "fetched_at": "2026-12-24T05:50:28.008Z"
+      "fetched_at": "2026-12-24T05:56:03.365Z"
     },
     {
       "repo": "SYSTRAN/faster-whisper",
@@ -1594,6 +1848,10 @@
       "category": "media",
       "url": "https://github.com/SYSTRAN/faster-whisper",
       "description": "Faster Whisper transcription with CTranslate2",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -1604,8 +1862,10 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 27756,
-      "forks": 2448,
+      "forks": 2449,
       "archived": false,
       "pushed_at": "2026-12-21T12:13:34Z",
       "default_branch": "master",
@@ -1619,7 +1879,7 @@
         "transformer",
         "whisper"
       ],
-      "fetched_at": "2026-12-24T05:50:28.448Z"
+      "fetched_at": "2026-12-24T05:56:03.747Z"
     },
     {
       "repo": "openai/whisper",
@@ -1627,6 +1887,10 @@
       "category": "media",
       "url": "https://github.com/openai/whisper",
       "description": "Robust Speech Recognition via Large-Scale Weak Supervision",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -1637,13 +1901,15 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 115416,
       "forks": 13999,
       "archived": false,
       "pushed_at": "2026-08-31T17:19:19Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T05:50:28.855Z"
+      "fetched_at": "2026-12-24T05:56:04.172Z"
     },
     {
       "repo": "rhasspy/piper",
@@ -1651,6 +1917,10 @@
       "category": "media",
       "url": "https://github.com/rhasspy/piper",
       "description": "A fast, local neural text to speech system",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -1661,6 +1931,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 11349,
       "forks": 1141,
       "archived": true,
@@ -1671,7 +1943,7 @@
         "text-to-speech",
         "tts"
       ],
-      "fetched_at": "2026-12-24T05:50:29.292Z"
+      "fetched_at": "2026-12-24T05:56:04.520Z"
     },
     {
       "repo": "hexgrad/kokoro",
@@ -1679,6 +1951,10 @@
       "category": "media",
       "url": "https://github.com/hexgrad/kokoro",
       "description": "https://hf.co/hexgrad/Kokoro-82M",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1689,13 +1965,15 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 11001,
       "forks": 1282,
       "archived": false,
       "pushed_at": "2025-08-06T22:28:53Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T05:50:29.691Z"
+      "fetched_at": "2026-12-24T05:56:04.900Z"
     },
     {
       "repo": "FFmpeg/FFmpeg",
@@ -1703,16 +1981,22 @@
       "category": "media",
       "url": "https://github.com/FFmpeg/FFmpeg",
       "description": "Mirror of https://git.ffmpeg.org/ffmpeg.git",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
+      "license": {
+        "spdx": "LGPL-2.1-or-later",
+        "name": "LGPL-2.1+ by default; GPL-2.0+ if built with --enable-gpl"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
       "review_required": true,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "LGPL compliance for distribution (relinkable or dynamic linking); GPLv2+ if GPL-only parts are enabled."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE.md: LGPL v2.1+ default; optional GPL parts.",
       "stars": 70277,
       "forks": 15136,
       "archived": false,
@@ -1728,11 +2012,7 @@
         "matroska",
         "mp4"
       ],
-      "fetched_at": "2026-12-24T05:50:30.108Z",
-      "license_snippet": {
-        "file": "LICENSE.md",
-        "snippet": "# License\n\nMost files in FFmpeg are under the GNU Lesser General Public License version 2.1\nor later (LGPL v2.1+). Read the file `COPYING.LGPLv2.1` for details. Some other\nfiles have MIT/X11/BSD-style licenses. In combination the LGPL v2.1+ applies to\nFFmpeg.\n\nSome optional parts of FFmpeg are licensed under the GNU General Public License\nversion 2 or later (GPL v2+). See the file `COPYING.GPLv2` for details. None of\nthese parts are used by default, you have to explicitly pass `--enable-gpl` to\nconfigure to activate them. In this case, FFmpeg's license changes to GPL v2+.\n\nSpecifically, the GP"
-      }
+      "fetched_at": "2026-12-24T05:56:05.357Z"
     },
     {
       "repo": "remotion-dev/remotion",
@@ -1740,16 +2020,22 @@
       "category": "media",
       "url": "https://github.com/remotion-dev/remotion",
       "description": "🎥      Make videos programmatically with React",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
+      "license": {
+        "spdx": "Remotion-License",
+        "name": "Remotion License (free for individuals and small companies; company licence for larger for-profit organisations)"
+      },
+      "commercial_use": "restricted",
       "reverse_engineering_required": true,
       "review_required": true,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Company licence required for for-profit organisations above the size threshold."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE.md: free for individuals and small companies, company licence above threshold.",
       "stars": 81212,
       "forks": 7179,
       "archived": false,
@@ -1760,11 +2046,7 @@
         "react",
         "video"
       ],
-      "fetched_at": "2026-12-24T05:50:30.850Z",
-      "license_snippet": {
-        "file": "LICENSE.md",
-        "snippet": "# Remotion License\n\nIn Remotion 5.0, the license will slightly change. [View the changes here](https://github.com/remotion-dev/remotion/pull/3750).\n\n---\n\nDepending on the type of your legal entity, you are granted permission to use Remotion for your project. Individuals and small companies are allowed to use Remotion to create videos for free (even commercial), while a company license is required for for-profit organizations of a certain size. This two-tier system was designed to ensure funding for this project while still allowing the source code to be available and the program to be free for"
-      }
+      "fetched_at": "2026-12-24T05:56:05.741Z"
     },
     {
       "repo": "modelcontextprotocol/servers",
@@ -1772,27 +2054,29 @@
       "category": "tools",
       "url": "https://github.com/modelcontextprotocol/servers",
       "description": "Model Context Protocol Reference Servers",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
-      "review_required": true,
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache-2.0 (transitioning from MIT); docs CC-BY-4.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Apache-2.0 terms; documentation under CC-BY-4.0."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: MIT to Apache-2.0 transition; both permissive.",
       "stars": 93139,
       "forks": 12088,
       "archived": false,
       "pushed_at": "2026-12-21T03:41:25Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T05:50:31.408Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "The MCP project is undergoing a licensing transition from the MIT License to the Apache License, Version 2.0 (\"Apache-2.0\"). All new code and specification contributions to the project are licensed under Apache-2.0. Documentation contributions (excluding specifications) are licensed under CC-BY-4.0.\n\nContributions for which relicensing consent has been obtained are licensed under Apache-2.0. Contributions made by authors who originally licensed their work under the MIT License and who have not yet granted explicit permission to relicense remain licensed under the MIT License.\n\nNo rights beyond"
-      }
+      "fetched_at": "2026-12-24T05:56:06.130Z"
     },
     {
       "repo": "openinterpreter/open-interpreter",
@@ -1800,6 +2084,10 @@
       "category": "coding-agent",
       "url": "https://github.com/openinterpreter/openinterpreter",
       "description": "A coding agent for open models like Kimi K3.1 and GLM 5.3",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1810,6 +2098,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 69124,
       "forks": 5959,
       "archived": false,
@@ -1824,7 +2114,7 @@
         "qwen",
         "rust"
       ],
-      "fetched_at": "2026-12-24T05:50:32.162Z"
+      "fetched_at": "2026-12-24T05:56:06.705Z"
     },
     {
       "repo": "git/git",
@@ -1832,16 +2122,22 @@
       "category": "dev",
       "url": "https://github.com/git/git",
       "description": "Git Source Code Mirror - This is a publish-only repository but pull requests can be turned into patches to the mailing list via GitGitGadget (https://gitgitgadget.github.io/). Please follow Documentation/SubmittingPatches procedure for any of your improvements.",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
-      "review_required": true,
+      "license": {
+        "spdx": "GPL-2.0-only",
+        "name": "GNU GPL v2"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
+      "review_required": false,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "GPLv2 obligations apply if Git itself is distributed or modified; using it as a tool is fine."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "COPYING: GPL version 2.",
       "stars": 64898,
       "forks": 28781,
       "archived": false,
@@ -1852,11 +2148,7 @@
         "hacktoberfest",
         "shell"
       ],
-      "fetched_at": "2026-12-24T05:50:32.577Z",
-      "license_snippet": {
-        "file": "COPYING",
-        "snippet": "Note that the only valid version of the GPL as far as this project\n is concerned is _this_ particular version of the license (ie v2, not\n v2.2 or v3.x or whatever), unless explicitly otherwise stated.\n\n HOWEVER, in order to allow a migration to GPLv3 if that seems like\n a good idea, I also ask that people involved with the project make\n their preferences known. In particular, if you trust me to make that\n decision, you might note so in your copyright message, ie something\n like\n\n\tThis file is licensed under the GPL v2, or a later version\n\tat the discretion of Linus.\n\n  might avoid issues. But "
-      }
+      "fetched_at": "2026-12-24T05:56:07.080Z"
     },
     {
       "repo": "nodejs/node",
@@ -1864,17 +2156,23 @@
       "category": "dev",
       "url": "https://github.com/nodejs/node",
       "description": "Node.js JavaScript runtime ✨🐢🚀✨",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
-      "review_required": true,
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT (Node.js) with third-party components"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Retain the MIT notice; bundled components keep their own licences."
       ],
-      "stars": 122552,
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: MIT-style permission notice.",
+      "stars": 122553,
       "forks": 37552,
       "archived": false,
       "pushed_at": "2026-12-24T00:35:44Z",
@@ -1889,11 +2187,7 @@
         "nodejs",
         "runtime"
       ],
-      "fetched_at": "2026-12-24T05:50:33.366Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "Node.js is licensed for use as follows:\n\n\"\"\"\nCopyright Node.js contributors. All rights reserved.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to\ndeal in the Software without restriction, including without limitation the\nrights to use, copy, modify, merge, publish, distribute, sublicense, and/or\nsell copies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be incl"
-      }
+      "fetched_at": "2026-12-24T05:56:07.478Z"
     },
     {
       "repo": "python/cpython",
@@ -1901,27 +2195,29 @@
       "category": "dev",
       "url": "https://github.com/python/cpython",
       "description": "The Python programming language",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
-      "review_required": true,
+      "license": {
+        "spdx": "PSF-2.0",
+        "name": "Python Software Foundation License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Permissive; retain the PSF notice."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE: PSF licence history and terms.",
       "stars": 76815,
       "forks": 36099,
       "archived": false,
       "pushed_at": "2026-12-23T20:15:34Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T05:50:33.978Z",
-      "license_snippet": {
-        "file": "LICENSE",
-        "snippet": "A. HISTORY OF THE SOFTWARE\n==========================\n\nPython was created in the early 1990s by Guido van Rossum at Stichting\nMathematisch Centrum (CWI, see https://www.cwi.nl) in the Netherlands\nas a successor of a language called ABC.  Guido remains Python's\nprincipal author, although it includes many contributions from others.\n\nIn 1995, Guido continued his work on Python at the Corporation for\nNational Research Initiatives (CNRI, see https://www.cnri.reston.va.us)\nin Reston, Virginia where he released several versions of the\nsoftware.\n\nIn May 2000, Guido and the Python core development team"
-      }
+      "fetched_at": "2026-12-24T05:56:07.912Z"
     },
     {
       "repo": "astral-sh/uv",
@@ -1929,6 +2225,10 @@
       "category": "dev",
       "url": "https://github.com/astral-sh/uv",
       "description": "An extremely fast Python package and project manager, written in Rust.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
       "license": {
         "spdx": "Apache-2.0",
         "name": "Apache License 2.0"
@@ -1939,7 +2239,9 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
-      "stars": 93742,
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 93743,
       "forks": 3973,
       "archived": false,
       "pushed_at": "2026-12-24T04:26:49Z",
@@ -1950,7 +2252,7 @@
         "resolver",
         "uv"
       ],
-      "fetched_at": "2026-12-24T05:50:34.515Z"
+      "fetched_at": "2026-12-24T05:56:08.290Z"
     },
     {
       "repo": "neovim/neovim",
@@ -1958,16 +2260,22 @@
       "category": "dev",
       "url": "https://github.com/neovim/neovim",
       "description": "Vim-fork focused on extensibility and usability",
-      "license": {
+      "github_license": {
         "spdx": "NOASSERTION",
         "name": "Other"
       },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
-      "review_required": true,
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache 2.0 plus Vim licence for some parts"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
       "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
+        "Apache 2.0 terms plus Vim licence for contributed parts."
       ],
+      "classification": "licence-text-override",
+      "licence_evidence": "LICENSE.txt: Apache 2.0 except Vim-licensed parts.",
       "stars": 104450,
       "forks": 7405,
       "archived": false,
@@ -1982,11 +2290,7 @@
         "text-editor",
         "vim"
       ],
-      "fetched_at": "2026-12-24T05:50:34.967Z",
-      "license_snippet": {
-        "file": "LICENSE.txt",
-        "snippet": "Copyright Neovim contributors. All rights reserved.\n\nNeovim is licensed under the terms of the Apache 2.0 license, except for\nparts of Neovim that were contributed under the Vim license (see below).\n\nNeovim's license follows:\n\n====\n                                 Apache License\n                           Version 2.0, January 2004\n                        https://www.apache.org/licenses/\n\n   TERMS AND CONDITIONS FOR USE, REPRODUCTION, AND DISTRIBUTION\n\n   1. Definitions.\n\n      \"License\" shall mean the terms and conditions for use, reproduction,\n      and distribution as defined by Sections 1 t"
-      }
+      "fetched_at": "2026-12-24T05:56:08.666Z"
     },
     {
       "repo": "VSCodium/vscodium",
@@ -1994,6 +2298,10 @@
       "category": "dev",
       "url": "https://github.com/VSCodium/vscodium",
       "description": "binary releases of VS Code without MS branding/telemetry/licensing",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
       "license": {
         "spdx": "MIT",
         "name": "MIT License"
@@ -2004,6 +2312,8 @@
       "obligations": [
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
       "stars": 34610,
       "forks": 1967,
       "archived": false,
@@ -2016,7 +2326,7 @@
         "open-source-licensing",
         "vscode"
       ],
-      "fetched_at": "2026-12-24T05:50:35.658Z"
+      "fetched_at": "2026-12-24T05:56:09.026Z"
     }
   ]
 }
