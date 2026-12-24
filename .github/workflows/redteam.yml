@@ -77,6 +77,7 @@ jobs:
           cp supercomputer/.env.example supercomputer/.env
           sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=test-pg-pass/; s/^LITELLM_DB_PASSWORD=.*/LITELLM_DB_PASSWORD=test-litellm-pass/; s/^OPENWEBUI_DB_PASSWORD=.*/OPENWEBUI_DB_PASSWORD=test-webui-pass/; s/^ACTIVEPIECES_DB_PASSWORD=.*/ACTIVEPIECES_DB_PASSWORD=test-ap-pass/; s/^LITELLM_MASTER_KEY=.*/LITELLM_MASTER_KEY=sk-test-key/; s/^OPENWEBUI_SECRET_KEY=.*/OPENWEBUI_SECRET_KEY=test-secret/; s/^AP_ENCRYPTION_KEY=.*/AP_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef/; s/^AP_JWT_SECRET=.*/AP_JWT_SECRET=test-jwt-secret/" supercomputer/.env
           mkdir -p supercomputer/projects
+          chmod -R a+rwX supercomputer/projects
           timeout 900 docker compose -p redteam --env-file supercomputer/.env -f supercomputer/docker-compose.yml up -d > /tmp/compose-up.log 2>&1
           up=$?
           sleep 30

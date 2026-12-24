@@ -209,6 +209,8 @@ const generatedFiles = new Set([
   'capabilities/stack-scan.json',
   'reports/atlas-sweep-report.md',
   'reports/stack-scan-report.md',
+  'reports/red-team-images.md',
+  'reports/red-team-runtime.md',
   'reports/hour-run-report.md',
   'reports/hour-run-progress.md'
 ]);

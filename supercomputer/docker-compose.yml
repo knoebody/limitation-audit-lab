@@ -2,7 +2,7 @@ name: supercomputer
 
 services:
   postgres:
-    image: pgvector/pgvector:0.8.0-pg14
+    image: pgvector/pgvector:0.8.0-pg14@sha256:c55d7e7deac05dde62139e0ded4fcf4f58363656cbc382dbea82fbed995aa767
     restart: unless-stopped
     environment:
       POSTGRES_USER: ${POSTGRES_SUPERUSER:-postgres}
@@ -22,7 +22,7 @@ services:
     networks: [stack]
 
   valkey:
-    image: valkey/valkey:8-alpine
+    image: valkey/valkey:8-alpine@sha256:082126f460d612af52b7266ca1b20e870a2f03487c680fabd1d6c053f6d2d6b1
     restart: unless-stopped
     command: ["valkey-server", "--save", "60", "1", "--appendonly", "yes"]
     volumes:
@@ -35,7 +35,7 @@ services:
     networks: [stack]
 
   litellm:
-    image: ghcr.io/berriai/litellm:main-stable
+    image: ghcr.io/berriai/litellm:main-stable@sha256:985c86adab944dc7d8dc88ff8a1b8d325c221b196c965ab1747f29eb5a33fc07
     restart: unless-stopped
     depends_on:
       postgres:
@@ -54,7 +54,7 @@ services:
     networks: [stack]
 
   open-webui:
-    image: ghcr.io/open-webui/open-webui:main
+    image: ghcr.io/open-webui/open-webui:main@sha256:f910de1a833329094ae470cf4dafadebd11dbc597e18a40023e6dc1ae551edd6
     restart: unless-stopped
     depends_on:
       postgres:
@@ -80,7 +80,7 @@ services:
     networks: [stack]
 
   activepieces-app:
-    image: ghcr.io/activepieces/activepieces:0.95.0
+    image: ghcr.io/activepieces/activepieces:0.95.0@sha256:bd0e6e935689f8a644a912db9511c2d71b944d90a15e128b1eff7535eb1adf39
     container_name: activepieces-app
     restart: unless-stopped
     depends_on:
@@ -111,7 +111,7 @@ services:
     networks: [stack]
 
   activepieces-worker:
-    image: ghcr.io/activepieces/activepieces:0.95.0
+    image: ghcr.io/activepieces/activepieces:0.95.0@sha256:bd0e6e935689f8a644a912db9511c2d71b944d90a15e128b1eff7535eb1adf39
     restart: unless-stopped
     depends_on:
       - activepieces-app
@@ -134,7 +134,7 @@ services:
     networks: [stack]
 
   openhands:
-    image: ghcr.io/openhands/agent-canvas:1.59.0
+    image: ghcr.io/openhands/agent-canvas:1.59.0@sha256:8b0f0d55aa98d05dec02df9e1f579d7d53efcddd153c7b06f73dbb8aabec1fdf
     restart: unless-stopped
     environment:
       AGENT_CANVAS_ALLOW_LAN_SESSION_KEY: "true"

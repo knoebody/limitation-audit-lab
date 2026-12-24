@@ -64,6 +64,11 @@ else
 fi
 
 mkdir -p "$STACK_DIR/projects"
+chmod -R a+rwX "$STACK_DIR/projects"
+
+log "Applying Valkey memory-overcommit setting"
+echo 'vm.overcommit_memory=1' | sudo tee /etc/sysctl.d/99-valkey.conf >/dev/null
+sudo sysctl vm.overcommit_memory=1 >/dev/null || true
 
 log "Starting the core services with Docker Compose"
 sudo docker compose -p supercomputer --env-file "$STACK_DIR/.env" -f "$STACK_DIR/docker-compose.yml" up -d

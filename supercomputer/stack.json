@@ -264,10 +264,11 @@
       "parents": ["docker-engine"],
       "children": [],
       "dependencies": ["litellm"],
-      "why": "A full coding agent workspace (terminal, files, browser, automations) that uses local models through LiteLLM and keeps project workspaces on the PC.",
-      "install": "Compose service openhands using ghcr.io/openhands/agent-canvas:1.59.0 with a projects bind mount and a state volume; port 8000.",
+      "why": "A full coding agent workspace (terminal, files, browser, automations) that uses local models through LiteLLM and keeps project workspaces on the PC; one container with the projects mount instead of per-conversation sandboxes keeps c at 11.",
+      "install": "Compose service openhands using ghcr.io/openhands/agent-canvas:1.59.0 with a projects bind mount and a state volume; port 8000. The projects folder must be writable by uid 10001 inside the container.",
       "ports": [8000],
       "cost": "USD 0 software",
+      "notes": "Compose runs Agent Canvas as one container with the mounted projects folder (Option 2 in its README); per-conversation Docker sandboxes need the host-side multi-sandbox mode (Node 24 + Docker socket).",
       "type": "coding-agent"
     },
     {
