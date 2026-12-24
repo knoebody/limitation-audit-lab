@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-24T06:06:55.214Z",
-  "started_utc": "2026-12-24T06:06:27.070Z",
-  "elapsed_ms": 28144,
+  "generated_utc": "2026-12-24T06:09:56.118Z",
+  "started_utc": "2026-12-24T06:09:26.335Z",
+  "elapsed_ms": 29783,
   "scope": "Curated open-source candidates for a single-PC local AI stack: inference, gateways, agents, automation, data, infrastructure, media and development.",
   "bounds": "Curated candidates only; repository metadata from the GitHub API at scan time. Licence classification from scripts/license.mjs; non-standard licence text snippets are attached for review.",
   "summary": {
@@ -38,7 +38,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 140452,
+      "stars": 140454,
       "forks": 27737,
       "archived": false,
       "pushed_at": "2026-12-24T05:11:11Z",
@@ -46,7 +46,7 @@
       "topics": [
         "ggml"
       ],
-      "fetched_at": "2026-12-24T06:06:27.502Z"
+      "fetched_at": "2026-12-24T06:09:26.698Z"
     },
     {
       "repo": "ollama/ollama",
@@ -70,7 +70,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 191230,
+      "stars": 191231,
       "forks": 19847,
       "archived": false,
       "pushed_at": "2026-12-24T04:44:23Z",
@@ -85,7 +85,7 @@
         "llama",
         "llm"
       ],
-      "fetched_at": "2026-12-24T06:06:27.927Z"
+      "fetched_at": "2026-12-24T06:09:27.145Z"
     },
     {
       "repo": "vllm-project/vllm",
@@ -124,7 +124,7 @@
         "gpt-oss",
         "inference"
       ],
-      "fetched_at": "2026-12-24T06:06:28.396Z"
+      "fetched_at": "2026-12-24T06:09:27.569Z"
     },
     {
       "repo": "sgl-project/sglang",
@@ -148,7 +148,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 40152,
+      "stars": 40153,
       "forks": 11908,
       "archived": false,
       "pushed_at": "2026-12-24T06:00:41Z",
@@ -163,7 +163,7 @@
         "gpt-oss",
         "inference"
       ],
-      "fetched_at": "2026-12-24T06:06:28.793Z"
+      "fetched_at": "2026-12-24T06:09:27.995Z"
     },
     {
       "repo": "NVIDIA/TensorRT-LLM",
@@ -200,7 +200,7 @@
         "pytorch",
         "rubin"
       ],
-      "fetched_at": "2026-12-24T06:06:29.213Z"
+      "fetched_at": "2026-12-24T06:09:28.453Z"
     },
     {
       "repo": "BerriAI/litellm",
@@ -227,7 +227,7 @@
       "stars": 65631,
       "forks": 14345,
       "archived": false,
-      "pushed_at": "2026-12-24T06:05:47Z",
+      "pushed_at": "2026-12-24T06:08:53Z",
       "default_branch": "main",
       "topics": [
         "ai-gateway",
@@ -239,7 +239,7 @@
         "litellm",
         "llm"
       ],
-      "fetched_at": "2026-12-24T06:06:29.656Z"
+      "fetched_at": "2026-12-24T06:09:28.905Z"
     },
     {
       "repo": "huggingface/transformers",
@@ -278,7 +278,7 @@
         "llm",
         "machine-learning"
       ],
-      "fetched_at": "2026-12-24T06:06:30.093Z"
+      "fetched_at": "2026-12-24T06:09:29.325Z"
     },
     {
       "repo": "huggingface/text-embeddings-inference",
@@ -314,7 +314,7 @@
         "llm",
         "ml"
       ],
-      "fetched_at": "2026-12-24T06:06:30.566Z"
+      "fetched_at": "2026-12-24T06:09:29.736Z"
     },
     {
       "repo": "All-Hands-AI/OpenHands",
@@ -353,7 +353,7 @@
         "gpt",
         "llm"
       ],
-      "fetched_at": "2026-12-24T06:06:31.174Z"
+      "fetched_at": "2026-12-24T06:09:30.444Z"
     },
     {
       "repo": "Aider-AI/aider",
@@ -392,7 +392,7 @@
         "gpt-3",
         "gpt-35-turbo"
       ],
-      "fetched_at": "2026-12-24T06:06:31.586Z"
+      "fetched_at": "2026-12-24T06:09:30.884Z"
     },
     {
       "repo": "cline/cline",
@@ -422,7 +422,7 @@
       "pushed_at": "2026-12-23T21:24:18Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:06:31.986Z"
+      "fetched_at": "2026-12-24T06:09:31.349Z"
     },
     {
       "repo": "continuedev/continue",
@@ -458,7 +458,7 @@
         "developer-tools",
         "open-source"
       ],
-      "fetched_at": "2026-12-24T06:06:32.402Z"
+      "fetched_at": "2026-12-24T06:09:31.784Z"
     },
     {
       "repo": "block/goose",
@@ -493,7 +493,7 @@
         "ai-agents",
         "mcp"
       ],
-      "fetched_at": "2026-12-24T06:06:33.041Z"
+      "fetched_at": "2026-12-24T06:09:32.513Z"
     },
     {
       "repo": "browser-use/browser-use",
@@ -532,7 +532,7 @@
         "cdp",
         "cloud-browser"
       ],
-      "fetched_at": "2026-12-24T06:06:33.446Z"
+      "fetched_at": "2026-12-24T06:09:33.035Z"
     },
     {
       "repo": "microsoft/playwright",
@@ -556,7 +556,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 103298,
+      "stars": 103299,
       "forks": 7291,
       "archived": false,
       "pushed_at": "2026-12-24T04:29:19Z",
@@ -571,7 +571,7 @@
         "firefox",
         "javascript"
       ],
-      "fetched_at": "2026-12-24T06:06:33.884Z"
+      "fetched_at": "2026-12-24T06:09:33.502Z"
     },
     {
       "repo": "openai/openai-agents-python",
@@ -609,7 +609,7 @@
         "openai",
         "python"
       ],
-      "fetched_at": "2026-12-24T06:06:34.268Z"
+      "fetched_at": "2026-12-24T06:09:33.957Z"
     },
     {
       "repo": "crewAIInc/crewAI",
@@ -645,7 +645,7 @@
         "aiagentframework",
         "llms"
       ],
-      "fetched_at": "2026-12-24T06:06:34.722Z"
+      "fetched_at": "2026-12-24T06:09:34.415Z"
     },
     {
       "repo": "langchain-ai/langgraph",
@@ -684,7 +684,7 @@
         "framework",
         "gemini"
       ],
-      "fetched_at": "2026-12-24T06:06:35.152Z"
+      "fetched_at": "2026-12-24T06:09:34.888Z"
     },
     {
       "repo": "microsoft/autogen",
@@ -723,7 +723,7 @@
         "chatgpt",
         "framework"
       ],
-      "fetched_at": "2026-12-24T06:06:35.579Z"
+      "fetched_at": "2026-12-24T06:09:35.325Z"
     },
     {
       "repo": "letta-ai/letta",
@@ -758,7 +758,7 @@
         "llm",
         "llm-agent"
       ],
-      "fetched_at": "2026-12-24T06:06:35.980Z"
+      "fetched_at": "2026-12-24T06:09:35.785Z"
     },
     {
       "repo": "Significant-Gravitas/AutoGPT",
@@ -785,7 +785,7 @@
       "stars": 188701,
       "forks": 45758,
       "archived": false,
-      "pushed_at": "2026-12-24T06:03:49Z",
+      "pushed_at": "2026-12-24T06:08:59Z",
       "default_branch": "master",
       "topics": [
         "agentic-ai",
@@ -797,7 +797,7 @@
         "artificial-intelligence",
         "automation"
       ],
-      "fetched_at": "2026-12-24T06:06:36.364Z"
+      "fetched_at": "2026-12-24T06:09:36.245Z"
     },
     {
       "repo": "n8n-io/n8n",
@@ -821,7 +821,7 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE.md: Sustainable Use License, internal business use only; source-available, not OSI.",
-      "stars": 215237,
+      "stars": 215238,
       "forks": 61972,
       "archived": false,
       "pushed_at": "2026-12-24T06:01:18Z",
@@ -836,7 +836,7 @@
         "integration-framework",
         "integrations"
       ],
-      "fetched_at": "2026-12-24T06:06:36.798Z"
+      "fetched_at": "2026-12-24T06:09:36.684Z"
     },
     {
       "repo": "temporalio/temporal",
@@ -875,7 +875,7 @@
         "microservice-orchestration",
         "microservices-architecture"
       ],
-      "fetched_at": "2026-12-24T06:06:37.227Z"
+      "fetched_at": "2026-12-24T06:09:37.102Z"
     },
     {
       "repo": "windmill-labs/windmill",
@@ -914,7 +914,7 @@
         "python",
         "rust"
       ],
-      "fetched_at": "2026-12-24T06:06:37.637Z"
+      "fetched_at": "2026-12-24T06:09:37.522Z"
     },
     {
       "repo": "kestra-io/kestra",
@@ -938,7 +938,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 30581,
+      "stars": 30582,
       "forks": 3547,
       "archived": false,
       "pushed_at": "2026-12-24T05:25:11Z",
@@ -953,7 +953,7 @@
         "devops",
         "etl"
       ],
-      "fetched_at": "2026-12-24T06:06:38.033Z"
+      "fetched_at": "2026-12-24T06:09:37.924Z"
     },
     {
       "repo": "activepieces/activepieces",
@@ -992,7 +992,7 @@
         "mcp-tools",
         "mcps"
       ],
-      "fetched_at": "2026-12-24T06:06:38.446Z"
+      "fetched_at": "2026-12-24T06:09:38.396Z"
     },
     {
       "repo": "langgenius/dify",
@@ -1016,10 +1016,10 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: modified Apache 2.0 with multi-tenant and notice conditions.",
-      "stars": 163616,
+      "stars": 163617,
       "forks": 25954,
       "archived": false,
-      "pushed_at": "2026-12-24T06:00:52Z",
+      "pushed_at": "2026-12-24T06:09:13Z",
       "default_branch": "main",
       "topics": [
         "agent",
@@ -1031,7 +1031,7 @@
         "claude",
         "deepseek"
       ],
-      "fetched_at": "2026-12-24T06:06:38.886Z"
+      "fetched_at": "2026-12-24T06:09:38.857Z"
     },
     {
       "repo": "FlowiseAI/Flowise",
@@ -1070,7 +1070,7 @@
         "javascript",
         "langchain"
       ],
-      "fetched_at": "2026-12-24T06:06:39.318Z",
+      "fetched_at": "2026-12-24T06:09:39.291Z",
       "license_snippet": {
         "file": "LICENSE.md",
         "snippet": "Copyright (c) 2023-present FlowiseAI, Inc.\n\nPortions of this software are licensed as follows:\n\n-   All content that resides under https://github.com/FlowiseAI/Flowise/tree/main/packages/server/src/enterprise directory and files with explicit copyright notice such as [IdentityManager.ts](https://github.com/FlowiseAI/Flowise/tree/main/packages/server/src/IdentityManager.ts) are licensed under [Commercial License](https://github.com/FlowiseAI/Flowise/tree/main/packages/server/src/enterprise/LICENSE.md).\n-   All third party components incorporated into the FlowiseAI Software are licensed under th"
@@ -1111,7 +1111,7 @@
         "multiagent",
         "react-flow"
       ],
-      "fetched_at": "2026-12-24T06:06:39.987Z"
+      "fetched_at": "2026-12-24T06:09:39.950Z"
     },
     {
       "repo": "open-webui/open-webui",
@@ -1135,7 +1135,7 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: BSD-3-style terms plus clause 4 branding condition with a 50-user exception.",
-      "stars": 161892,
+      "stars": 161893,
       "forks": 23457,
       "archived": false,
       "pushed_at": "2026-12-24T04:49:12Z",
@@ -1150,7 +1150,7 @@
         "ollama",
         "ollama-webui"
       ],
-      "fetched_at": "2026-12-24T06:06:40.393Z"
+      "fetched_at": "2026-12-24T06:09:40.453Z"
     },
     {
       "repo": "danny-avila/LibreChat",
@@ -1177,7 +1177,7 @@
       "stars": 48549,
       "forks": 10008,
       "archived": false,
-      "pushed_at": "2026-12-24T05:58:14Z",
+      "pushed_at": "2026-12-24T06:09:04Z",
       "default_branch": "main",
       "topics": [
         "agentic-ai",
@@ -1189,7 +1189,7 @@
         "deepseek",
         "gemini"
       ],
-      "fetched_at": "2026-12-24T06:06:41.085Z"
+      "fetched_at": "2026-12-24T06:09:41.171Z"
     },
     {
       "repo": "open-webui/pipelines",
@@ -1221,7 +1221,7 @@
       "topics": [
         "open-webui"
       ],
-      "fetched_at": "2026-12-24T06:06:41.446Z"
+      "fetched_at": "2026-12-24T06:09:41.610Z"
     },
     {
       "repo": "postgres/postgres",
@@ -1251,7 +1251,7 @@
       "pushed_at": "2026-12-24T05:19:47Z",
       "default_branch": "master",
       "topics": [],
-      "fetched_at": "2026-12-24T06:06:41.862Z"
+      "fetched_at": "2026-12-24T06:09:42.040Z"
     },
     {
       "repo": "pgvector/pgvector",
@@ -1284,7 +1284,7 @@
         "approximate-nearest-neighbor-search",
         "nearest-neighbor-search"
       ],
-      "fetched_at": "2026-12-24T06:06:42.231Z"
+      "fetched_at": "2026-12-24T06:09:42.509Z"
     },
     {
       "repo": "qdrant/qdrant",
@@ -1323,7 +1323,7 @@
         "knn-algorithm",
         "machine-learning"
       ],
-      "fetched_at": "2026-12-24T06:06:42.673Z"
+      "fetched_at": "2026-12-24T06:09:42.939Z"
     },
     {
       "repo": "chroma-core/chroma",
@@ -1360,7 +1360,7 @@
         "rust",
         "rust-lang"
       ],
-      "fetched_at": "2026-12-24T06:06:43.188Z"
+      "fetched_at": "2026-12-24T06:09:43.380Z"
     },
     {
       "repo": "redis/redis",
@@ -1399,7 +1399,7 @@
         "json",
         "key-value"
       ],
-      "fetched_at": "2026-12-24T06:06:43.619Z"
+      "fetched_at": "2026-12-24T06:09:43.831Z"
     },
     {
       "repo": "valkey-io/valkey",
@@ -1438,7 +1438,7 @@
         "valkey",
         "valkey-client"
       ],
-      "fetched_at": "2026-12-24T06:06:44.061Z"
+      "fetched_at": "2026-12-24T06:09:44.253Z"
     },
     {
       "repo": "minio/minio",
@@ -1477,7 +1477,7 @@
         "kubernetes",
         "multi-cloud"
       ],
-      "fetched_at": "2026-12-24T06:06:44.493Z"
+      "fetched_at": "2026-12-24T06:09:44.665Z"
     },
     {
       "repo": "moby/moby",
@@ -1512,7 +1512,7 @@
         "go",
         "golang"
       ],
-      "fetched_at": "2026-12-24T06:06:44.902Z"
+      "fetched_at": "2026-12-24T06:09:45.101Z"
     },
     {
       "repo": "docker/compose",
@@ -1548,7 +1548,7 @@
         "golang",
         "orchestration"
       ],
-      "fetched_at": "2026-12-24T06:06:45.285Z"
+      "fetched_at": "2026-12-24T06:09:45.540Z"
     },
     {
       "repo": "containers/podman",
@@ -1584,7 +1584,7 @@
         "linux",
         "oci"
       ],
-      "fetched_at": "2026-12-24T06:06:45.963Z"
+      "fetched_at": "2026-12-24T06:09:46.284Z"
     },
     {
       "repo": "NVIDIA/nvidia-container-toolkit",
@@ -1614,7 +1614,7 @@
       "pushed_at": "2026-12-23T17:18:18Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:06:46.399Z"
+      "fetched_at": "2026-12-24T06:09:46.768Z"
     },
     {
       "repo": "caddyserver/caddy",
@@ -1653,7 +1653,7 @@
         "http",
         "http-server"
       ],
-      "fetched_at": "2026-12-24T06:06:46.807Z"
+      "fetched_at": "2026-12-24T06:09:47.191Z"
     },
     {
       "repo": "traefik/traefik",
@@ -1692,7 +1692,7 @@
         "ingress-nginx",
         "kubernetes"
       ],
-      "fetched_at": "2026-12-24T06:06:47.245Z"
+      "fetched_at": "2026-12-24T06:09:47.603Z"
     },
     {
       "repo": "tailscale/tailscale",
@@ -1729,7 +1729,7 @@
         "vpn",
         "wireguard"
       ],
-      "fetched_at": "2026-12-24T06:06:47.640Z"
+      "fetched_at": "2026-12-24T06:09:48.055Z"
     },
     {
       "repo": "cloudflare/cloudflared",
@@ -1764,7 +1764,7 @@
         "reverse-proxy",
         "zero-trust-network-access"
       ],
-      "fetched_at": "2026-12-24T06:06:48.071Z"
+      "fetched_at": "2026-12-24T06:09:48.533Z"
     },
     {
       "repo": "comfyanonymous/ComfyUI",
@@ -1788,7 +1788,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 152753,
+      "stars": 152754,
       "forks": 18442,
       "archived": false,
       "pushed_at": "2026-12-24T03:11:04Z",
@@ -1801,7 +1801,7 @@
         "pytorch",
         "stable-diffusion"
       ],
-      "fetched_at": "2026-12-24T06:06:48.706Z"
+      "fetched_at": "2026-12-24T06:09:49.170Z"
     },
     {
       "repo": "AUTOMATIC1111/stable-diffusion-webui",
@@ -1840,7 +1840,7 @@
         "image2image",
         "img2img"
       ],
-      "fetched_at": "2026-12-24T06:06:49.086Z"
+      "fetched_at": "2026-12-24T06:09:49.614Z"
     },
     {
       "repo": "SYSTRAN/faster-whisper",
@@ -1879,7 +1879,7 @@
         "transformer",
         "whisper"
       ],
-      "fetched_at": "2026-12-24T06:06:49.460Z"
+      "fetched_at": "2026-12-24T06:09:50.077Z"
     },
     {
       "repo": "openai/whisper",
@@ -1903,13 +1903,13 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 115416,
+      "stars": 115417,
       "forks": 14000,
       "archived": false,
       "pushed_at": "2026-08-31T17:19:19Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:06:49.840Z"
+      "fetched_at": "2026-12-24T06:09:50.561Z"
     },
     {
       "repo": "rhasspy/piper",
@@ -1943,7 +1943,7 @@
         "text-to-speech",
         "tts"
       ],
-      "fetched_at": "2026-12-24T06:06:50.233Z"
+      "fetched_at": "2026-12-24T06:09:50.978Z"
     },
     {
       "repo": "hexgrad/kokoro",
@@ -1973,7 +1973,7 @@
       "pushed_at": "2025-08-06T22:28:53Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:06:50.605Z"
+      "fetched_at": "2026-12-24T06:09:51.379Z"
     },
     {
       "repo": "FFmpeg/FFmpeg",
@@ -2012,7 +2012,7 @@
         "matroska",
         "mp4"
       ],
-      "fetched_at": "2026-12-24T06:06:51.014Z"
+      "fetched_at": "2026-12-24T06:09:51.849Z"
     },
     {
       "repo": "remotion-dev/remotion",
@@ -2046,7 +2046,7 @@
         "react",
         "video"
       ],
-      "fetched_at": "2026-12-24T06:06:51.391Z"
+      "fetched_at": "2026-12-24T06:09:52.251Z"
     },
     {
       "repo": "modelcontextprotocol/servers",
@@ -2071,12 +2071,12 @@
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: MIT to Apache-2.0 transition; both permissive.",
       "stars": 93140,
-      "forks": 12088,
+      "forks": 12086,
       "archived": false,
       "pushed_at": "2026-12-21T03:41:25Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:06:51.810Z"
+      "fetched_at": "2026-12-24T06:09:52.704Z"
     },
     {
       "repo": "openinterpreter/open-interpreter",
@@ -2114,7 +2114,7 @@
         "qwen",
         "rust"
       ],
-      "fetched_at": "2026-12-24T06:06:52.469Z"
+      "fetched_at": "2026-12-24T06:09:53.368Z"
     },
     {
       "repo": "git/git",
@@ -2148,7 +2148,7 @@
         "hacktoberfest",
         "shell"
       ],
-      "fetched_at": "2026-12-24T06:06:52.907Z"
+      "fetched_at": "2026-12-24T06:09:53.781Z"
     },
     {
       "repo": "nodejs/node",
@@ -2187,7 +2187,7 @@
         "nodejs",
         "runtime"
       ],
-      "fetched_at": "2026-12-24T06:06:53.342Z"
+      "fetched_at": "2026-12-24T06:09:54.222Z"
     },
     {
       "repo": "python/cpython",
@@ -2211,13 +2211,13 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: PSF licence history and terms.",
-      "stars": 76815,
+      "stars": 76816,
       "forks": 36099,
       "archived": false,
       "pushed_at": "2026-12-23T20:15:34Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:06:53.758Z"
+      "fetched_at": "2026-12-24T06:09:54.717Z"
     },
     {
       "repo": "astral-sh/uv",
@@ -2252,7 +2252,7 @@
         "resolver",
         "uv"
       ],
-      "fetched_at": "2026-12-24T06:06:54.229Z"
+      "fetched_at": "2026-12-24T06:09:55.133Z"
     },
     {
       "repo": "neovim/neovim",
@@ -2276,7 +2276,7 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE.txt: Apache 2.0 except Vim-licensed parts.",
-      "stars": 104449,
+      "stars": 104450,
       "forks": 7405,
       "archived": false,
       "pushed_at": "2026-12-24T03:15:10Z",
@@ -2290,7 +2290,7 @@
         "text-editor",
         "vim"
       ],
-      "fetched_at": "2026-12-24T06:06:54.661Z"
+      "fetched_at": "2026-12-24T06:09:55.585Z"
     },
     {
       "repo": "VSCodium/vscodium",
@@ -2326,7 +2326,7 @@
         "open-source-licensing",
         "vscode"
       ],
-      "fetched_at": "2026-12-24T06:06:55.093Z"
+      "fetched_at": "2026-12-24T06:09:55.998Z"
     }
   ]
 }
