@@ -49,17 +49,28 @@ The machine-readable graph is `stack.json` (nodes, licences, prerequisites, pare
    - OpenHands Agent Canvas: http://localhost:8000/canvas
    - LiteLLM gateway: http://localhost:4000
 
-4. Start model servers on localhost ports 8081-8083 (each pulls a GGUF on first run):
+4. Start model servers on localhost ports 8081-8084 (each pulls a GGUF on first run). The example systemd units are tuned for latency; copy them to `/etc/systemd/system/`, replace the `REPLACE_WITH_*_GGUF_REPO` placeholders and enable them:
 
    ```bash
-   llama serve -hf <coder-model-gguf-repo> --host 0.0.0.0 --port 8081
-   llama serve -hf <general-moe-gguf-repo> --host 0.0.0.0 --port 8082
-   llama serve -hf <embedding-gguf-repo> --host 0.0.0.0 --port 8083
+   llama serve -hf <coder-model-gguf-repo> --host 0.0.0.0 --port 8081 --n-gpu-layers all --ctx-size 8192 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1 --threads 16 --reasoning off
+   llama serve -hf <general-moe-gguf-repo> --host 0.0.0.0 --port 8082 --n-gpu-layers all --ctx-size 16384 --flash-attn on --parallel 1 --threads 16 --cpu-moe
+   llama serve -hf <embedding-gguf-repo> --host 0.0.0.0 --port 8083 --embedding --ctx-size 2048 --threads 8 --parallel 1
+   # optional tiny router on 8084 (see config/llama-router.service.example)
    ```
 
-   Copy `config/llama-coder.service.example`, `config/comfyui.service.example` to `/etc/systemd/system/` for boot-time services. `config/litellm.yaml` already maps the model names `coder`, `general` and `embeddings` to those ports.
+   `config/llama-coder.service.example`, `config/llama-general.service.example`, `config/llama-embeddings.service.example`, `config/llama-router.service.example` and `config/comfyui.service.example` are the boot-time units. `config/litellm.yaml` already maps the model names `coder`, `general` and `embeddings` to ports 8081-8083. Check every flag against `llama serve --help` for the installed build before enabling a unit.
 
 5. In Open WebUI and Activepieces, create the first admin account immediately. In LiteLLM use `${LITELLM_MASTER_KEY}` from `.env` as the API key. In Activepieces add credentials for your social networks and business tools.
+
+## Token latency minimisation
+
+The stack is tuned so interactive requests take the shortest path to the GPU and batch work never blocks them.
+
+- **Fast-path ladder:** deterministic answer (cache, template or retrieval only) → optional tiny router model on 8084 with reasoning off → GPU-resident `coder` on 8081 → high-fidelity MoE `general` on 8082 for hard or background work → CPU-side `embeddings` on 8083 so vector search never evicts the interactive model. `stack.json` records this order, the server profiles and the token budgets under `latency_minimization`.
+- **Keep the interactive model resident:** full GPU offload, one slot (`--parallel 1`) so a request is never queued behind another generation, flash attention on, `q8_0` KV cache to fit a working context in VRAM, and `--reasoning off` on the coder and router lanes. Leave a KV-cache and CUDA-graph margin inside VRAM; ComfyUI is launched with `--reserve-vram 5` so media jobs do not push the chat model out.
+- **Stream and reuse:** stream tokens (SSE) from LiteLLM to the client, keep stable prompt prefixes so llama.cpp's prompt cache is reused, keep contexts short (smaller context means faster prefill), and cap output tokens per lane (`token_budgets` in `stack.json`: 32 for the router, 512 interactive, 4096 background).
+- **One model per luxury:** only one GPU-heavy lane runs at a time. Vision, speech and image generation are loaded on demand; the general MoE keeps experts in RAM (`--cpu-moe`) rather than fighting for VRAM.
+- **Measure before and after changes:** `python3 supercomputer/bench_latency.py --model coder --runs 10 --max-tokens 128` reports time-to-first-token, inter-token latency and tokens/second through LiteLLM (point `--url` at a llama.cpp port to bypass the gateway). Design targets in `stack.json` are TTFT p95 ≤ 1500 ms and median inter-token latency ≤ 50 ms; they have not been measured on hardware yet.
 
 ## Operating notes
 
@@ -80,4 +91,5 @@ The machine-readable graph is `stack.json` (nodes, licences, prerequisites, pare
 
 - `reports/red-team-images.md`: all six pinned image references resolve to digests; a container reaches a host listener on `0.0.0.0` through `host.docker.internal` but not one bound to `127.0.0.1` (why native GPU services bind `0.0.0.0`).
 - `reports/red-team-runtime.md`: Compose boots on a clean Ubuntu runner and the health endpoints answer on localhost for LiteLLM, Open WebUI, Activepieces and OpenHands (after the readiness wait).
-- Not verified in CI: GPU/CUDA inference speed, Windows-to-WSL localhost forwarding, the complete Windows installer run, and model-weight behaviour.
+- `stack.yml` validates the stack graph (including the `latency_minimization` block, unit-file paths and benchmark script), shell scripts, Compose file and LiteLLM YAML, and syntax-checks `bench_latency.py`.
+- Not verified in CI: GPU/CUDA inference speed, the latency targets, Windows-to-WSL localhost forwarding, the complete Windows installer run, and model-weight behaviour.

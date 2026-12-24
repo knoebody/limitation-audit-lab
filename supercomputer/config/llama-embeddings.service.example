@@ -1,0 +1,18 @@
+# CPU-resident embeddings server on port 8083. Keeps VRAM free for the coder model.
+# Copy to /etc/systemd/system/llama-embeddings.service, replace the model repo, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now llama-embeddings
+[Unit]
+Description=llama.cpp embeddings server (CPU)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ai
+WorkingDirectory=/home/ai
+Environment=PATH=/home/ai/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/ai/.local/bin/llama serve -hf REPLACE_WITH_EMBEDDING_GGUF_REPO --host 0.0.0.0 --port 8083 --embedding --ctx-size 2048 --threads 8 --parallel 1
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target

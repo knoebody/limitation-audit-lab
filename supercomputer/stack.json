@@ -27,6 +27,36 @@
     "assumptions": "Windows 11, NVIDIA display driver with WSL CUDA support and firmware virtualization are present (prerequisites). One elevated PowerShell command may automate the remaining setup and reboot; automated reboot/resume is not counted as a human swing. Internal agent turns are not swings.",
     "result": { "c_min": 11, "s_setup_min": 1, "s_job_min": 1, "s_scheduled_min": 0 }
   },
+  "latency_minimization": {
+    "objective": "Lowest time-to-first-token and inter-token latency for interactive requests on one local PC, while keeping a high-fidelity lane for hard or background work.",
+    "fast_path": [
+      { "order": 0, "stage": "deterministic", "action": "Answer from cache, templates or retrieval only (Valkey/prompt cache) when no generation is needed.", "model": null },
+      { "order": 1, "stage": "router", "action": "Optional 1-3B router model with reasoning off classifies the request and picks the cheapest sufficient lane.", "model": "router", "port": 8084 },
+      { "order": 2, "stage": "coder", "action": "GPU-resident coding and tool-calling model; default interactive lane.", "model": "coder", "port": 8081 },
+      { "order": 3, "stage": "general", "action": "High-fidelity MoE model with experts in system RAM; hard reasoning and background jobs, off the hot path.", "model": "general", "port": 8082 },
+      { "order": 4, "stage": "embeddings", "action": "CPU-side embeddings and retrieval so vector work never evicts the coder model from VRAM.", "model": "embeddings", "port": 8083 }
+    ],
+    "server_profiles": {
+      "router": { "port": 8084, "unit": "supercomputer/config/llama-router.service.example", "optional": true, "gpu_layers": "all", "context": 4096, "kv_cache": "q8_0", "flash_attention": "on", "parallel_slots": 1, "reasoning": "off" },
+      "coder": { "port": 8081, "unit": "supercomputer/config/llama-coder.service.example", "gpu_layers": "all", "context": 8192, "kv_cache": "q8_0", "flash_attention": "on", "parallel_slots": 1, "reasoning": "off" },
+      "general": { "port": 8082, "unit": "supercomputer/config/llama-general.service.example", "gpu_layers": "all", "context": 16384, "flash_attention": "on", "parallel_slots": 1, "cpu_moe": true },
+      "embeddings": { "port": 8083, "unit": "supercomputer/config/llama-embeddings.service.example", "gpu_layers": 0, "context": 2048, "embedding": true, "parallel_slots": 1 }
+    },
+    "token_budgets": {
+      "router_max_tokens": 32,
+      "interactive_max_tokens": 512,
+      "background_max_tokens": 4096,
+      "interactive_context": 8192,
+      "background_context": 16384,
+      "retrieval_top_k": 8
+    },
+    "benchmark": {
+      "script": "supercomputer/bench_latency.py",
+      "command": "python3 supercomputer/bench_latency.py --model coder --runs 10 --max-tokens 128",
+      "targets_unverified": { "ttft_ms_p95": 1500, "itl_ms_median": 50 }
+    },
+    "notes": "Design targets only; not measured on hardware yet. Keep one GPU-resident interactive model, stream every response, reuse prompt prefixes, and push batch, vision and media work to separate lanes or on-demand services (ComfyUI is told to reserve 5 GB VRAM)."
+  },
   "nodes": [
     {
       "id": "bios-virtualization",
@@ -193,7 +223,7 @@
       "children": [],
       "dependencies": ["cuda-runtime", "ggml"],
       "why": "Best fit for 12 GB VRAM plus large system RAM: GGUF quantisation, CUDA offload, CPU expert offload for MoE models, embeddings and multimodal/TTS support in one project.",
-      "install": "Install the llama CLI inside Ubuntu WSL2 (curl -LsSf https://llama.app/install.sh | sh); run llama serve per model on ports 8081-8083 bound to 0.0.0.0 via systemd units so containers can reach it through host.docker.internal.",
+      "install": "Install the llama CLI inside Ubuntu WSL2 (curl -LsSf https://llama.app/install.sh | sh); run llama serve per model on ports 8081-8083 (optional router on 8084) bound to 0.0.0.0 via systemd units so containers can reach it through host.docker.internal. Latency-first unit examples are in config/llama-*.service.example.",
       "ports": [8081, 8082, 8083],
       "cost": "USD 0 software",
       "type": "inference"

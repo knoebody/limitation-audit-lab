@@ -1,0 +1,23 @@
+# High-fidelity, background llama.cpp server for a large MoE model.
+# Copy to /etc/systemd/system/llama-general.service, replace the model repo, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now llama-general
+[Unit]
+Description=llama.cpp high-fidelity general model server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ai
+WorkingDirectory=/home/ai
+Environment=PATH=/home/ai/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/ai/.local/bin/llama serve -hf REPLACE_WITH_GENERAL_MOE_GGUF_REPO --host 0.0.0.0 --port 8082 --n-gpu-layers all --ctx-size 16384 --flash-attn on --parallel 1 --threads 16 --cpu-moe
+Restart=on-failure
+RestartSec=5
+
+# For an MoE model, --cpu-moe keeps expert weights in the 128 GB system RAM while dense
+# layers and KV stay on the GPU. For a dense model, remove --cpu-moe and lower --ctx-size
+# until it fits. This port is for background/high-fidelity work; the coder port owns
+# interactive latency.
+
+[Install]
+WantedBy=multi-user.target

@@ -31,6 +31,8 @@ jobs:
           echo "Compose config valid"
       - name: Validate LiteLLM config is parseable YAML
         run: ruby -ryaml -e "YAML.load_file('supercomputer/config/litellm.yaml'); puts 'litellm.yaml valid YAML'"
+      - name: Syntax-check latency benchmark
+        run: python3 -m py_compile supercomputer/bench_latency.py
 
   windows-installer:
     runs-on: windows-latest

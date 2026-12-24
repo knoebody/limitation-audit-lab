@@ -1,6 +1,6 @@
 // Validates the single-PC open-source stack graph, licences, workload coverage and club/swing counts.
 // Run: node scripts/validate-stack.mjs
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -136,6 +136,37 @@ if (!Number.isInteger(result.s_job_min) || result.s_job_min < 1) fail('invalid s
 if (!Number.isInteger(result.s_scheduled_min) || result.s_scheduled_min < 0) fail('invalid s_scheduled_min');
 
 if (!Array.isArray(stack.models) || !stack.models.length) fail('no model mapping');
+
+// Optional latency-minimisation block: profiles, unit files, fast path and benchmark.
+if (stack.latency_minimization) {
+  const lat = stack.latency_minimization;
+  const fastPath = Array.isArray(lat.fast_path) ? lat.fast_path : [];
+  if (!fastPath.length) fail('latency_minimization has no fast_path');
+  const profiles = lat.server_profiles && typeof lat.server_profiles === 'object' ? lat.server_profiles : {};
+  const ports = new Set();
+  for (const [name, profile] of Object.entries(profiles)) {
+    if (!Number.isInteger(profile.port) || profile.port < 1024 || profile.port > 65535) {
+      fail('latency profile ' + name + ' has invalid port');
+    } else if (ports.has(profile.port)) {
+      fail('latency profile ' + name + ' reuses port ' + profile.port);
+    } else {
+      ports.add(profile.port);
+    }
+    if (profile.unit && !existsSync(join(root, profile.unit))) fail('latency profile ' + name + ' unit file missing: ' + profile.unit);
+  }
+  for (const step of fastPath) {
+    if (!step.stage || !step.action) fail('latency fast_path step is incomplete');
+    if (step.model !== null && step.model !== undefined) {
+      if (!profiles[step.model]) fail('latency fast_path references unknown profile: ' + step.model);
+      else if (step.port !== profiles[step.model].port) fail('latency fast_path port mismatch for ' + step.model);
+    }
+  }
+  for (const [key, value] of Object.entries(lat.token_budgets || {})) {
+    if (!Number.isInteger(value) || value < 1) fail('latency token budget ' + key + ' is not a positive integer');
+  }
+  if (!lat.benchmark || !lat.benchmark.script || !existsSync(join(root, lat.benchmark.script))) fail('latency benchmark script missing');
+  ok('latency minimisation validated: ' + Object.keys(profiles).length + ' profiles, ' + fastPath.length + ' fast-path stages');
+}
 
 if (failures > 0) {
   console.error('\n' + failures + ' check(s) failed.');

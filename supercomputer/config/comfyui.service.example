@@ -8,7 +8,7 @@ Wants=network-online.target
 [Service]
 User=ai
 WorkingDirectory=/home/ai/ComfyUI
-ExecStart=/home/ai/ComfyUI/.venv/bin/python main.py --listen 0.0.0.0 --port 8188
+ExecStart=/home/ai/ComfyUI/.venv/bin/python main.py --listen 0.0.0.0 --port 8188 --reserve-vram 5 --disable-auto-launch
 Restart=on-failure
 RestartSec=10
 

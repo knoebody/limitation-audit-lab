@@ -1,0 +1,22 @@
+# Optional tiny router model (1-3B) used only to classify intent and pick a lane; reasoning off.
+# Copy to /etc/systemd/system/llama-router.service, replace the model repo, then:
+#   sudo systemctl daemon-reload && sudo systemctl enable --now llama-router
+[Unit]
+Description=llama.cpp tiny routing model server (optional)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ai
+WorkingDirectory=/home/ai
+Environment=PATH=/home/ai/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/ai/.local/bin/llama serve -hf REPLACE_WITH_ROUTER_GGUF_REPO --host 0.0.0.0 --port 8084 --n-gpu-layers all --ctx-size 4096 --flash-attn on --cache-type-k q8_0 --cache-type-v q8_0 --parallel 1 --threads 8 --reasoning off
+Restart=on-failure
+RestartSec=5
+
+# Optional: the stack works without this model. Keep it small and GPU-resident so
+# classification adds only a few milliseconds; if VRAM is tight, skip it and let
+# LiteLLM route by alias instead.
+
+[Install]
+WantedBy=multi-user.target
