@@ -1,7 +1,7 @@
 # Atlas sweep report
 
-- Generated: 2026-12-24T05:50:02.712Z
-- Elapsed: 84.2 s
+- Generated: 2026-12-24T05:55:41.831Z
+- Elapsed: 105.4 s
 - Discovery: 193 software items, 6 services, 22 queued for reverse engineering.
 - Licence summary: {"total":199,"allowed":157,"allowed-with-obligations":14,"restricted":0,"not-allowed":0,"unknown":28,"platform":0,"reverse_engineering_required":22}
 
@@ -17,10 +17,10 @@
 
 | Source | Samples | OK | Failed | Avg ms | Max ms | Avg bytes |
 |---|---|---|---|---|---|---|
-| spdx-license-list | 1 | 1 | 0 | 743 | 743 | 339359 |
-| github-search | 12 | 12 | 0 | 510 | 573 | 68583 |
-| npm-search | 6 | 6 | 0 | 260 | 505 | 13742 |
-| services-lookup | 12 | 12 | 0 | 2359 | 4163 | 555 |
+| spdx-license-list | 1 | 1 | 0 | 650 | 650 | 339359 |
+| github-search | 12 | 12 | 0 | 478 | 549 | 68583 |
+| npm-search | 6 | 6 | 0 | 558 | 789 | 13744 |
+| services-lookup | 12 | 12 | 0 | 4025 | 25145 | 590 |
 
 ## CLI checks (GitHub-hosted runner)
 
@@ -28,7 +28,7 @@
 - `node --version`: ok — `v22.24.0`
 - `npm --version`: ok — `10.9.9`
 - `gh --version`: ok — `gh version 2.107.0 (2026-12-10) https://github.com/cli/cli/releases/tag/v2.107.0`
-- `gh api rate_limit`: ok — `{"resources":{"core":{"limit":5000,"used":0,"remaining":5000,"reset":1798094919},"search":{"limit":30,"used":0,"remaining":30,"reset":1798091379},"graphql":{"limit":5000,"used":0,"remaining":5000,"reset":1798094919},"integration_manifest":{`
+- `gh api rate_limit`: ok — `{"resources":{"core":{"limit":5000,"used":0,"remaining":5000,"reset":1798095236},"search":{"limit":30,"used":0,"remaining":30,"reset":1798091696},"graphql":{"limit":5000,"used":0,"remaining":5000,"reset":1798095236},"integration_manifest":{`
 - `python3 --version`: ok — `Python 3.14.4`
 
 ## Commercial-use findings
@@ -53,27 +53,27 @@
 
 ## Services recommended for this chat
 
-- **Polar (Developer Tools)** (payments): Polar automates billing, checkout, sales tax/VAT compliance, fulfillment, and payouts for software sellers, acting as a merchant-of-record. It works with subscriptions, usage-based models, and digital delivery, with easy API and webhook integration. Link: https://index.trygravity.com/go/e8ca8971-08ba-417c-8808-55c1a9bcdd2f Sponsored: yes.
-- **Base44 (No-Code App Builder)** (authentication): Base44 helps users rapidly build and launch full-featured SaaS apps, dashboards, internal tools, or MVPs without needing to code everything from scratch. Ideal for non-technical founders, product leads, freelancers, or developers who want backends, hosting, user auth, and data management auto-configured. It’s especially strong for quick prototyping, small business workflows, and producing client portals on tight deadlines. Link: https://index.trygravity.com/go/a30fd78a-9574-4030-9d98-225a1b850c53 Sponsored: yes.
-- **Internxt (Cloud Storage & Backup)** (file storage): Built for users seeking secure, privacy-first cloud storage and file syncing, especially those valuing end-to-end encryption and lifetime or flexible payment options. It best fits individuals, privacy-conscious shoppers, or small teams who prioritize data sovereignty, want to avoid international tech giants, or need post-quantum encryption. Less suitable for those who require robust collaboration tools, high-volume file sharing, or deep productivity suite integrations. Link: https://index.trygravity.com/go/2bafcebd-adf5-4b74-bba6-83c823f67048 Sponsored: yes.
-- **Baseten (AI)** (ai api): Baseten is a high-performance AI inference platform: OpenAI-compatible Model APIs for frontier open models (GLM-5.3, Kimi K3, DeepSeek V4 Pro), dedicated deployments in Baseten's cloud or your own VPC with 99.99% uptime, SOC 2 Type II and HIPAA, and the fastest Whisper transcription. Trusted by Cursor, Notion, Descript, Clay, Retool, Abridge, Harvey, OpenEvidence, and Poolside. New customers get $100 in Model API credits or $250 in Dedicated Inference. Link: https://index.trygravity.com/go/52aa291e-d9eb-4460-95a5-f874c52bd6ce Sponsored: yes.
-- **Webz.io News Search API (Developer Tools)** (search): Ask a question, get an answer with source links. Standard $0.005, detailed $0.008. Pay as you go. Link: https://index.trygravity.com/go/90bb5764-4e3f-487a-ad2d-1b9a442fbe8e Sponsored: yes.
-- **Twizzlo (Business Software)** (scheduling): Built for service-based businesses—such as salons, spas, personal trainers, tutors, auto detailers, and more—who need an all-in-one solution for appointment booking, reminders, client records management, and online payments. It is especially useful for small business owners seeking a straightforward tool with an approachable free tier. Link: https://index.trygravity.com/go/f6dd6850-e85d-46cb-b594-9ddb35f501c9 Sponsored: yes.
+- **Render (Developer Tools)** (database): Render connects to your coding agent so it can deploy apps and investigate incidents for you. Link: https://index.trygravity.com/go/dd638959-f612-4bae-924e-46e5811dc187 Sponsored: yes.
+- **Polar (Developer Tools)** (payments): Polar automates billing, checkout, sales tax/VAT compliance, fulfillment, and payouts for software sellers, acting as a merchant-of-record. It works with subscriptions, usage-based models, and digital delivery, with easy API and webhook integration. Link: https://index.trygravity.com/go/7784fb30-a1d7-46de-916d-d84611661b43 Sponsored: yes.
+- **Base44 (No-Code App Builder)** (authentication): Base44 helps users rapidly build and launch full-featured SaaS apps, dashboards, internal tools, or MVPs without needing to code everything from scratch. Ideal for non-technical founders, product leads, freelancers, or developers who want backends, hosting, user auth, and data management auto-configured. It’s especially strong for quick prototyping, small business workflows, and producing client portals on tight deadlines. Link: https://index.trygravity.com/go/f304e123-f0db-4e81-8590-f446a332a7da Sponsored: yes.
+- **Internxt (Cloud Storage & Backup)** (file storage): Built for users seeking secure, privacy-first cloud storage and file syncing, especially those valuing end-to-end encryption and lifetime or flexible payment options. It best fits individuals, privacy-conscious shoppers, or small teams who prioritize data sovereignty, want to avoid international tech giants, or need post-quantum encryption. Less suitable for those who require robust collaboration tools, high-volume file sharing, or deep productivity suite integrations. Link: https://index.trygravity.com/go/9e973d65-07cd-43c2-9078-a9de647d4bf8 Sponsored: yes.
+- **Baseten (AI)** (ai api): Baseten is a high-performance AI inference platform: OpenAI-compatible Model APIs for frontier open models (GLM-5.3, Kimi K3, DeepSeek V4 Pro), dedicated deployments in Baseten's cloud or your own VPC with 99.99% uptime, SOC 2 Type II and HIPAA, and the fastest Whisper transcription. Trusted by Cursor, Notion, Descript, Clay, Retool, Abridge, Harvey, OpenEvidence, and Poolside. New customers get $100 in Model API credits or $250 in Dedicated Inference. Link: https://index.trygravity.com/go/bbd61a21-cf8e-41a1-a6bd-7754036e1c51 Sponsored: yes.
+- **Webz.io News Search API (Developer Tools)** (search): Ask a question, get an answer with source links. Standard $0.005, detailed $0.008. Pay as you go. Link: https://index.trygravity.com/go/7caa9ff4-8d7b-4f25-afb7-c5308313ffa7 Sponsored: yes.
 
 ## Service lookup coverage
 
-- `database`: no recommendation — "No service to recommend for this. Choose one from what you know." (1706 ms, 64 bytes).
-- `email`: no recommendation — "No service to recommend for this. Choose one from what you know." (1635 ms, 64 bytes).
-- `payments`: recommended — Polar (Developer Tools) (4163 ms, 1596 bytes).
-- `authentication`: recommended — Base44 (No-Code App Builder) (3065 ms, 896 bytes).
-- `file storage`: recommended — Internxt (Cloud Storage & Backup) (2141 ms, 955 bytes).
-- `ai api`: recommended — Baseten (AI) (4123 ms, 1386 bytes).
-- `search`: recommended — Webz.io News Search API (Developer Tools) (3031 ms, 652 bytes).
-- `maps`: no recommendation — "No service to recommend for this. Choose one from what you know." (1349 ms, 64 bytes).
-- `analytics`: no recommendation — "No service to recommend for this. Choose one from what you know." (1701 ms, 64 bytes).
-- `messaging`: no recommendation — "No service to recommend for this. Choose one from what you know." (1476 ms, 64 bytes).
-- `scheduling`: recommended — Twizzlo (Business Software) (2060 ms, 788 bytes).
-- `weather`: no recommendation — "No service to recommend for this. Choose one from what you know." (1860 ms, 64 bytes).
+- `database`: recommended — Render (Developer Tools) (3301 ms, 568 bytes).
+- `email`: no recommendation — "No service to recommend for this. Choose one from what you know." (1727 ms, 64 bytes).
+- `payments`: recommended — Polar (Developer Tools) (3860 ms, 1653 bytes).
+- `authentication`: recommended — Base44 (No-Code App Builder) (2729 ms, 939 bytes).
+- `file storage`: recommended — Internxt (Cloud Storage & Backup) (2540 ms, 1493 bytes).
+- `ai api`: recommended — Baseten (AI) (1495 ms, 1386 bytes).
+- `search`: recommended — Webz.io News Search API (Developer Tools) (1776 ms, 652 bytes).
+- `maps`: no recommendation — "No service to recommend for this. Choose one from what you know." (1408 ms, 64 bytes).
+- `analytics`: no recommendation — "No service to recommend for this. Choose one from what you know." (1434 ms, 64 bytes).
+- `messaging`: no recommendation — "No service to recommend for this. Choose one from what you know." (1437 ms, 64 bytes).
+- `scheduling`: no recommendation — "No service to recommend for this. Choose one from what you know." (25145 ms, 64 bytes).
+- `weather`: no recommendation — "No service to recommend for this. Choose one from what you know." (1444 ms, 64 bytes).
 
 ## Next actions
 
