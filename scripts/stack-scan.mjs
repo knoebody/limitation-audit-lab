@@ -86,6 +86,119 @@ function sleep(ms) {
   return new Promise((resolve) => setTimeout(resolve, ms));
 }
 
+// Licence readings from the actual LICENSE text where GitHub returns NOASSERTION/Other.
+// Each override records what was read and why commercial use is allowed or restricted.
+const KNOWN_LICENSES = {
+  'BerriAI/litellm': {
+    spdx: 'MIT', name: 'MIT (core); litellm/enterprise has its own licence', commercial_use: 'allowed',
+    reverse_engineering_required: false, review_required: false,
+    obligations: ['MIT terms for the core gateway; enterprise directory has a separate licence and is optional.'],
+    evidence: 'LICENSE: content outside litellm/enterprise/ is MIT.'
+  },
+  'n8n-io/n8n': {
+    spdx: 'Sustainable-Use-1.0', name: 'Sustainable Use License 1.0 (+ n8n Enterprise License for .ee files)', commercial_use: 'allowed-with-obligations',
+    reverse_engineering_required: false, review_required: true,
+    obligations: ['Use or modify only for your own internal business purposes or personal/non-commercial use; providing or distributing it to others must be free and non-commercial; .ee files need an Enterprise licence; keep notices.'],
+    evidence: 'LICENSE.md: Sustainable Use License, internal business use only; source-available, not OSI.'
+  },
+  'open-webui/open-webui': {
+    spdx: 'Open-WebUI-License', name: 'Open WebUI License (BSD-3-style with branding clause)', commercial_use: 'allowed-with-obligations',
+    reverse_engineering_required: false, review_required: true,
+    obligations: ['Keep copyright and disclaimers; cannot remove or alter Open WebUI branding when deployments exceed 50 end users in a rolling 30-day period without permission or an enterprise licence.'],
+    evidence: 'LICENSE: BSD-3-style terms plus clause 4 branding condition with a 50-user exception.'
+  },
+  'langgenius/dify': {
+    spdx: 'Dify-Open-Source-License', name: 'Modified Apache 2.0 (Dify Open Source License)', commercial_use: 'allowed-with-obligations',
+    reverse_engineering_required: false, review_required: true,
+    obligations: ['Commercial use allowed; multi-tenant operation and some branding/copyright conditions need a commercial licence; inspect the extra conditions before reselling.'],
+    evidence: 'LICENSE: modified Apache 2.0 with multi-tenant and notice conditions.'
+  },
+  'activepieces/activepieces': {
+    spdx: 'MIT', name: 'MIT Expat (core); packages/ee has its own licence', commercial_use: 'allowed',
+    reverse_engineering_required: false, review_required: false,
+    obligations: ['MIT terms outside the ee directories; ee directories have a separate licence.'],
+    evidence: 'LICENSE: content outside packages/ee and server ee dirs is MIT Expat.'
+  },
+  'windmill-labs/windmill': {
+    spdx: 'AGPL-3.0-or-later', name: 'AGPLv3 / Apache-2.0 mix with proprietary enterprise snippets', commercial_use: 'allowed-with-obligations',
+    reverse_engineering_required: false, review_required: true,
+    obligations: ['AGPLv3 network-source obligations if modified and offered as a service; some files Apache-2.0; enterprise snippets proprietary.'],
+    evidence: 'LICENSE: backend AGPLv3 except enterprise-flagged snippets; mixed Apache/AGPL.'
+  },
+  'postgres/postgres': {
+    spdx: 'PostgreSQL', name: 'PostgreSQL License', commercial_use: 'allowed',
+    reverse_engineering_required: false, review_required: false,
+    obligations: ['Permissive; retain copyright and permission notice.'],
+    evidence: 'Official PostgreSQL licence; pgvector uses the same PostgreSQL Licence text.'
+  },
+  'pgvector/pgvector': {
+    spdx: 'PostgreSQL', name: 'PostgreSQL License', commercial_use: 'allowed',
+    reverse_engineering_required: false, review_required: false,
+    obligations: ['Permissive; retain copyright and permission notice.'],
+    evidence: 'LICENSE: PostgreSQL-style permission notice.'
+  },
+  'redis/redis': {
+    spdx: 'AGPL-3.0-or-later', name: 'Redis 8+: choice of RSALv2, SSPLv1 or AGPLv3; older releases BSD-3', commercial_use: 'allowed-with-obligations',
+    reverse_engineering_required: false, review_required: true,
+    obligations: ['Pick the AGPLv3 option for OSI open source; RSALv2/SSPL have service-provider restrictions; Valkey is BSD-3.'],
+    evidence: 'LICENSE.txt: tri-licence from Redis 8; choose (a) RSALv2, (b) SSPLv1 or (c) AGPLv3.'
+  },
+  'FFmpeg/FFmpeg': {
+    spdx: 'LGPL-2.1-or-later', name: 'LGPL-2.1+ by default; GPL-2.0+ if built with --enable-gpl', commercial_use: 'allowed-with-obligations',
+    reverse_engineering_required: false, review_required: true,
+    obligations: ['LGPL compliance for distribution (relinkable or dynamic linking); GPLv2+ if GPL-only parts are enabled.'],
+    evidence: 'LICENSE.md: LGPL v2.1+ default; optional GPL parts.'
+  },
+  'git/git': {
+    spdx: 'GPL-2.0-only', name: 'GNU GPL v2', commercial_use: 'allowed-with-obligations',
+    reverse_engineering_required: false, review_required: false,
+    obligations: ['GPLv2 obligations apply if Git itself is distributed or modified; using it as a tool is fine.'],
+    evidence: 'COPYING: GPL version 2.'
+  },
+  'nodejs/node': {
+    spdx: 'MIT', name: 'MIT (Node.js) with third-party components', commercial_use: 'allowed',
+    reverse_engineering_required: false, review_required: false,
+    obligations: ['Retain the MIT notice; bundled components keep their own licences.'],
+    evidence: 'LICENSE: MIT-style permission notice.'
+  },
+  'python/cpython': {
+    spdx: 'PSF-2.0', name: 'Python Software Foundation License 2.0', commercial_use: 'allowed',
+    reverse_engineering_required: false, review_required: false,
+    obligations: ['Permissive; retain the PSF notice.'],
+    evidence: 'LICENSE: PSF licence history and terms.'
+  },
+  'neovim/neovim': {
+    spdx: 'Apache-2.0', name: 'Apache 2.0 plus Vim licence for some parts', commercial_use: 'allowed',
+    reverse_engineering_required: false, review_required: false,
+    obligations: ['Apache 2.0 terms plus Vim licence for contributed parts.'],
+    evidence: 'LICENSE.txt: Apache 2.0 except Vim-licensed parts.'
+  },
+  'modelcontextprotocol/servers': {
+    spdx: 'Apache-2.0', name: 'Apache-2.0 (transitioning from MIT); docs CC-BY-4.0', commercial_use: 'allowed',
+    reverse_engineering_required: false, review_required: false,
+    obligations: ['Apache-2.0 terms; documentation under CC-BY-4.0.'],
+    evidence: 'LICENSE: MIT to Apache-2.0 transition; both permissive.'
+  },
+  'remotion-dev/remotion': {
+    spdx: 'Remotion-License', name: 'Remotion License (free for individuals and small companies; company licence for larger for-profit organisations)', commercial_use: 'restricted',
+    reverse_engineering_required: true, review_required: true,
+    obligations: ['Company licence required for for-profit organisations above the size threshold.'],
+    evidence: 'LICENSE.md: free for individuals and small companies, company licence above threshold.'
+  },
+  'Significant-Gravitas/AutoGPT': {
+    spdx: 'PolyForm-Shield-1.0.0', name: 'PolyForm Shield (autogpt_platform) plus MIT elsewhere', commercial_use: 'restricted',
+    reverse_engineering_required: true, review_required: true,
+    obligations: ['PolyForm Shield bars using the platform to compete with the licensor; other folders MIT.'],
+    evidence: 'LICENSE: autogpt_platform under PolyForm Shield, rest MIT.'
+  },
+  'NVIDIA/TensorRT-LLM': {
+    spdx: 'NVIDIA-SLA', name: 'NVIDIA Software License Agreement with product-specific terms', commercial_use: 'restricted',
+    reverse_engineering_required: true, review_required: true,
+    obligations: ['NVIDIA licence terms apply to listed kernel directories and product terms; review before redistribution.'],
+    evidence: 'LICENSE: NVIDIA SLA plus product-specific terms.'
+  }
+};
+
 async function getJson(url) {
   try {
     const res = await fetch(url, { headers });
@@ -132,16 +245,32 @@ async function main() {
     }
     const repo = res.json;
     const lic = repo.license || {};
-    const cls = classifyLicense(lic.spdx_id || '', lic.name || '', 'repository');
+    let cls = classifyLicense(lic.spdx_id || '', lic.name || '', 'repository');
+    let classification = 'github-license-metadata';
+    const known = KNOWN_LICENSES[candidate.repo];
+    if (known) {
+      cls = {
+        spdx: known.spdx,
+        license: known.name,
+        commercial_use: known.commercial_use,
+        reverse_engineering_required: known.reverse_engineering_required,
+        review_required: known.review_required,
+        obligations: known.obligations
+      };
+      classification = 'licence-text-override';
+    }
     const entry = {
       ...candidate,
       url: repo.html_url,
       description: repo.description || null,
+      github_license: { spdx: lic.spdx_id || null, name: lic.name || null },
       license: { spdx: cls.spdx, name: cls.license },
       commercial_use: cls.commercial_use,
       reverse_engineering_required: cls.reverse_engineering_required,
       review_required: cls.review_required,
       obligations: cls.obligations,
+      classification,
+      licence_evidence: known ? known.evidence : null,
       stars: repo.stargazers_count || 0,
       forks: repo.forks_count || 0,
       archived: !!repo.archived,
@@ -188,7 +317,7 @@ async function main() {
       lines.push('| ' + e.repo + ' | ' + e.role + ' | ' + e.category + ' | - | - | - | - | ' + e.error + ' |');
       continue;
     }
-    const note = (e.archived ? 'archived; ' : '') + (e.license_snippet ? 'non-standard licence text attached; ' : '') + (e.review_required ? 'review required' : '');
+    const note = (e.classification === 'licence-text-override' ? 'licence text checked; ' : '') + (e.archived ? 'archived; ' : '') + (e.license_snippet ? 'non-standard licence text attached; ' : '') + (e.review_required ? 'review required' : '');
     lines.push('| [' + e.repo + '](' + e.url + ') | ' + e.role + ' | ' + e.category + ' | ' + (e.license.spdx || 'none') + ' | ' + e.commercial_use + ' | ' + e.stars + ' | ' + (e.pushed_at || '-').slice(0, 10) + ' | ' + note + ' |');
   }
   lines.push('');
