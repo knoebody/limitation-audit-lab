@@ -1,6 +1,6 @@
 # Local AI stack candidate scan
 
-- Generated: 2026-12-24T11:25:12.216Z
+- Generated: 2026-12-24T11:29:16.869Z
 - Candidates: 90
 - Licence summary: {"total":90,"allowed":67,"allowed-with-obligations":14,"restricted":3,"not-allowed":0,"unknown":6,"platform":0,"reverse_engineering_required":9}
 
@@ -8,7 +8,7 @@
 |---|---|---|---|---|---|---|---|
 | [ggml-org/llama.cpp](https://github.com/ggml-org/llama.cpp) | LLM, embedding and reranking inference server (GGUF, CUDA + CPU offload) | inference | MIT | allowed | 140479 | 2026-12-24 |  |
 | [ollama/ollama](https://github.com/ollama/ollama) | Single-endpoint local model runner and OpenAI-compatible API | inference | MIT | allowed | 191252 | 2026-12-24 |  |
-| [vllm-project/vllm](https://github.com/vllm-project/vllm) | High-throughput GPU inference server with continuous batching | inference | Apache-2.0 | allowed | 99508 | 2026-12-24 |  |
+| [vllm-project/vllm](https://github.com/vllm-project/vllm) | High-throughput GPU inference server with continuous batching | inference | Apache-2.0 | allowed | 99509 | 2026-12-24 |  |
 | [sgl-project/sglang](https://github.com/sgl-project/sglang) | High-throughput LLM serving engine | inference | Apache-2.0 | allowed | 40167 | 2026-12-24 |  |
 | [NVIDIA/TensorRT-LLM](https://github.com/NVIDIA/TensorRT-LLM) | NVIDIA-optimised LLM inference library | inference | NVIDIA-SLA | restricted | 15358 | 2026-12-24 | licence text checked; review required |
 | [BerriAI/litellm](https://github.com/BerriAI/litellm) | OpenAI-compatible model gateway: routing, fallbacks, budgets, usage logs | gateway | MIT | allowed | 65659 | 2026-12-24 | licence text checked;  |
@@ -53,21 +53,21 @@
 | [traefik/traefik](https://github.com/traefik/traefik) | Container-aware reverse proxy and ingress | infra | MIT | allowed | 66161 | 2026-12-23 |  |
 | [tailscale/tailscale](https://github.com/tailscale/tailscale) | Private mesh access and Funnel ingress | infra | BSD-3-Clause | allowed | 41564 | 2026-12-23 |  |
 | [cloudflare/cloudflared](https://github.com/cloudflare/cloudflared) | Tunnel for public webhooks without port forwarding | infra | Apache-2.0 | allowed | 17085 | 2026-12-22 |  |
-| [comfyanonymous/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Node-based image and video generation UI and API | media | GPL-3.0 | allowed-with-obligations | 152800 | 2026-12-24 |  |
+| [comfyanonymous/ComfyUI](https://github.com/Comfy-Org/ComfyUI) | Node-based image and video generation UI and API | media | GPL-3.0 | allowed-with-obligations | 152801 | 2026-12-24 |  |
 | [AUTOMATIC1111/stable-diffusion-webui](https://github.com/AUTOMATIC1111/stable-diffusion-webui) | Image generation web UI | media | AGPL-3.0 | allowed-with-obligations | 165496 | 2026-03-02 |  |
-| [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Fast speech-to-text inference | media | MIT | allowed | 27761 | 2026-12-21 |  |
-| [openai/whisper](https://github.com/openai/whisper) | Speech-to-text model and tooling | media | MIT | allowed | 115437 | 2026-08-31 |  |
+| [SYSTRAN/faster-whisper](https://github.com/SYSTRAN/faster-whisper) | Fast speech-to-text inference | media | MIT | allowed | 27762 | 2026-12-21 |  |
+| [openai/whisper](https://github.com/openai/whisper) | Speech-to-text model and tooling | media | MIT | allowed | 115438 | 2026-08-31 |  |
 | [rhasspy/piper](https://github.com/rhasspy/piper) | Local text-to-speech voices | media | MIT | allowed | 11350 | 2025-08-26 | archived;  |
 | [hexgrad/kokoro](https://github.com/hexgrad/kokoro) | Lightweight text-to-speech model | media | Apache-2.0 | allowed | 11005 | 2025-08-06 |  |
-| [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | Audio and video processing | media | LGPL-2.1-or-later | allowed-with-obligations | 70310 | 2026-12-24 | licence text checked; review required |
+| [FFmpeg/FFmpeg](https://github.com/FFmpeg/FFmpeg) | Audio and video processing | media | LGPL-2.1-or-later | allowed-with-obligations | 70311 | 2026-12-24 | licence text checked; review required |
 | [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | Programmatic video creation | media | Remotion-License | restricted | 81264 | 2026-12-24 | licence text checked; review required |
 | [modelcontextprotocol/servers](https://github.com/modelcontextprotocol/servers) | Reference MCP servers for tools and data | tools | Apache-2.0 | allowed | 93141 | 2026-12-21 | licence text checked;  |
 | [openinterpreter/open-interpreter](https://github.com/openinterpreter/openinterpreter) | Natural-language local code execution agent | coding-agent | Apache-2.0 | allowed | 69124 | 2026-12-22 |  |
 | [git/git](https://github.com/git/git) | Version control | dev | GPL-2.0-only | allowed-with-obligations | 64902 | 2026-12-23 | licence text checked;  |
 | [nodejs/node](https://github.com/nodejs/node) | JavaScript runtime | dev | MIT | allowed | 122563 | 2026-12-24 | licence text checked;  |
-| [python/cpython](https://github.com/python/cpython) | Python runtime | dev | PSF-2.0 | allowed | 76822 | 2026-12-24 | licence text checked;  |
+| [python/cpython](https://github.com/python/cpython) | Python runtime | dev | PSF-2.0 | allowed | 76823 | 2026-12-24 | licence text checked;  |
 | [astral-sh/uv](https://github.com/astral-sh/uv) | Fast Python package and project manager | dev | Apache-2.0 | allowed | 93749 | 2026-12-24 |  |
-| [neovim/neovim](https://github.com/neovim/neovim) | Terminal editor | dev | Apache-2.0 | allowed | 104461 | 2026-12-24 | licence text checked;  |
+| [neovim/neovim](https://github.com/neovim/neovim) | Terminal editor | dev | Apache-2.0 | allowed | 104462 | 2026-12-24 | licence text checked;  |
 | [VSCodium/vscodium](https://github.com/VSCodium/vscodium) | Open-source VS Code builds | dev | MIT | allowed | 34611 | 2026-12-17 |  |
 | [langfuse/langfuse](https://github.com/langfuse/langfuse) | LLM observability, tracing and evaluations | observability | NOASSERTION | unknown | 39005 | 2026-12-24 | non-standard licence text attached; review required |
 | [Arize-ai/phoenix](https://github.com/Arize-ai/phoenix) | LLM and agent trace and eval platform | observability | NOASSERTION | unknown | 12790 | 2026-12-23 | non-standard licence text attached; review required |
@@ -76,7 +76,7 @@
 | [grafana/grafana](https://github.com/grafana/grafana) | Dashboards | observability | AGPL-3.0 | allowed-with-obligations | 78558 | 2026-12-24 |  |
 | [louislam/uptime-kuma](https://github.com/louislam/uptime-kuma) | Service uptime monitoring | observability | MIT | allowed | 95887 | 2026-12-24 |  |
 | [netdata/netdata](https://github.com/netdata/netdata) | Real-time system monitoring | observability | GPL-3.0 | allowed-with-obligations | 82030 | 2026-12-24 |  |
-| [getsentry/sentry](https://github.com/getsentry/sentry) | Error tracking | observability | NOASSERTION | unknown | 46037 | 2026-12-24 | non-standard licence text attached; review required |
+| [getsentry/sentry](https://github.com/getsentry/sentry) | Error tracking | observability | NOASSERTION | unknown | 46038 | 2026-12-24 | non-standard licence text attached; review required |
 | [docling-project/docling](https://github.com/docling-project/docling) | Document parsing for RAG | ingestion | MIT | allowed | 72388 | 2026-12-24 |  |
 | [Unstructured-IO/unstructured](https://github.com/Unstructured-IO/unstructured) | Document preprocessing for RAG | ingestion | Apache-2.0 | allowed | 16022 | 2026-12-24 |  |
 | [microsoft/markitdown](https://github.com/microsoft/markitdown) | File-to-Markdown conversion | ingestion | MIT | allowed | 204154 | 2026-12-14 |  |
@@ -89,10 +89,10 @@
 | [restic/restic](https://github.com/restic/restic) | Encrypted backups | ops | BSD-2-Clause | allowed | 38153 | 2026-12-24 |  |
 | [kopia/kopia](https://github.com/kopia/kopia) | Encrypted backups | ops | Apache-2.0 | allowed | 15171 | 2026-12-23 |  |
 | [apify/crawlee](https://github.com/apify/crawlee) | Web scraping and browser automation | agent | Apache-2.0 | allowed | 26832 | 2026-12-24 |  |
-| [mendableai/firecrawl](https://github.com/firecrawl/firecrawl) | Web crawling to Markdown | agent | AGPL-3.0 | allowed-with-obligations | 223596 | 2026-12-24 |  |
+| [mendableai/firecrawl](https://github.com/firecrawl/firecrawl) | Web crawling to Markdown | agent | AGPL-3.0 | allowed-with-obligations | 223597 | 2026-12-24 |  |
 | [browserbase/stagehand](https://github.com/browserbase/stagehand) | Browser automation SDK for agents | agent | MIT | allowed | 26412 | 2026-12-23 |  |
 | [open-webui/open-terminal](https://github.com/open-webui/open-terminal) | Open WebUI terminal and agent action layer | agent | MIT | allowed | 3807 | 2026-12-18 |  |
-| [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | Prompt and agent evaluation | evals | MIT | allowed | 28798 | 2026-12-24 |  |
+| [promptfoo/promptfoo](https://github.com/promptfoo/promptfoo) | Prompt and agent evaluation | evals | MIT | allowed | 28799 | 2026-12-24 |  |
 | [unslothai/unsloth](https://github.com/unslothai/unsloth) | Fast LoRA and QLoRA fine-tuning | training | Apache-2.0 | allowed | 85091 | 2026-12-24 |  |
 | [axolotl-ai-cloud/axolotl](https://github.com/axolotl-ai-cloud/axolotl) | Fine-tuning framework | training | Apache-2.0 | allowed | 12823 | 2026-12-23 |  |
 | [mlflow/mlflow](https://github.com/mlflow/mlflow) | Experiment tracking and model registry | training | Apache-2.0 | allowed | 30042 | 2026-12-24 |  |
