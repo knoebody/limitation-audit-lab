@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-24T10:32:27.895Z",
+  "generated_utc": "2026-12-24T10:37:11.984Z",
   "evaluator": "scripts/license.mjs",
   "policy": {
     "values": {
@@ -23,19 +23,19 @@
     "queue_rule": "Code (repository, package, skill, harness, mcp) with commercial_use in {not-allowed, restricted, unknown} is queued for reverse engineering. Services with unknown terms are flagged for review instead of reverse engineering."
   },
   "summary": {
-    "total": 201,
+    "total": 200,
     "allowed": 157,
     "allowed-with-obligations": 14,
     "restricted": 0,
     "not-allowed": 0,
-    "unknown": 30,
+    "unknown": 29,
     "platform": 0,
     "reverse_engineering_required": 22
   },
   "spdx": {
     "ok": true,
     "status": 200,
-    "ms": 973,
+    "ms": 873,
     "bytes": 339359,
     "total": 740,
     "noncommercial_like": 25,
