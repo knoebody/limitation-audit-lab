@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-24T06:09:26.294Z",
-  "started_utc": "2026-12-24T06:08:02.022Z",
-  "elapsed_ms": 84272,
+  "generated_utc": "2026-12-24T10:22:12.822Z",
+  "started_utc": "2026-12-24T10:20:17.259Z",
+  "elapsed_ms": 115563,
   "scope": "Connectable software, services, skills, harnesses, MCP servers and models discovered by the capability sweep.",
   "coverage": {
     "github_queries": [
@@ -110,7 +110,7 @@
     "spdx": {
       "ok": true,
       "status": 200,
-      "ms": 382,
+      "ms": 656,
       "bytes": 339359,
       "total": 740,
       "noncommercial_like": 25,
@@ -154,7 +154,7 @@
         "name": "gh",
         "args": "api rate_limit",
         "ok": true,
-        "out": "{\"resources\":{\"core\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798096084},\"search\":{\"limit\":30,\"used\":0,\"remaining\":30,\"reset\":1798092544},\"graphql\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798096084},\"integration_manifest\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798096084},\"source_import\":{\"limit\":100,\"used\":0,\"remaining\":100,\"reset\":1798092544},\"code_scanning_autofix\":{\"limit\":10,\"used\":0,\"remaining\":10,\"reset\":1798092544},\"actions_runner_registration\":{\"limit\":10000,\"used\":0,\"remaining\":10000,\"reset\":1798096084},\"scim\":{\"limit\":15000,\"used\":0,\"remaining\":15000,\"reset"
+        "out": "{\"resources\":{\"core\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798111217},\"search\":{\"limit\":30,\"used\":0,\"remaining\":30,\"reset\":1798107677},\"graphql\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798111217},\"integration_manifest\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798111217},\"source_import\":{\"limit\":100,\"used\":0,\"remaining\":100,\"reset\":1798107677},\"code_scanning_autofix\":{\"limit\":10,\"used\":0,\"remaining\":10,\"reset\":1798107677},\"actions_runner_registration\":{\"limit\":10000,\"used\":0,\"remaining\":10000,\"reset\":1798111217},\"scim\":{\"limit\":15000,\"used\":0,\"remaining\":15000,\"reset"
       },
       {
         "name": "python3",
@@ -166,12 +166,12 @@
     "bounds": "Bounded discovery sweep: 12 GitHub repository searches x 12, 6 npm searches x 12, 12 service-lookup categories, the SPDX licence list and Actions CLI checks. Private or licensed software, PyPI/crates.io and unindexed repositories are not enumerated; re-run the sweep to refresh."
   },
   "license_summary": {
-    "total": 200,
+    "total": 199,
     "allowed": 157,
     "allowed-with-obligations": 14,
     "restricted": 0,
     "not-allowed": 0,
-    "unknown": 29,
+    "unknown": 28,
     "platform": 0,
     "reverse_engineering_required": 22
   },
@@ -181,43 +181,43 @@
         "samples": 1,
         "ok": 1,
         "failed": 0,
-        "avg_ms": 382,
-        "max_ms": 382,
+        "avg_ms": 656,
+        "max_ms": 656,
         "avg_bytes": 339359
       },
       "github-search": {
         "samples": 12,
         "ok": 12,
         "failed": 0,
-        "avg_ms": 494,
-        "max_ms": 610,
+        "avg_ms": 525,
+        "max_ms": 598,
         "avg_bytes": 68583
       },
       "npm-search": {
         "samples": 6,
         "ok": 6,
         "failed": 0,
-        "avg_ms": 323,
-        "max_ms": 754,
-        "avg_bytes": 13743
+        "avg_ms": 197,
+        "max_ms": 518,
+        "avg_bytes": 13736
       },
       "services-lookup": {
         "samples": 12,
         "ok": 12,
         "failed": 0,
-        "avg_ms": 2180,
-        "max_ms": 3685,
-        "avg_bytes": 606
+        "avg_ms": 4993,
+        "max_ms": 7965,
+        "avg_bytes": 545
       }
     },
     "samples": [
       {
         "source": "spdx-license-list",
-        "at": "2026-12-24T06:08:05.206Z",
+        "at": "2026-12-24T10:20:18.588Z",
         "url": "https://spdx.org/licenses/licenses.json",
         "ok": true,
         "status": 200,
-        "ms": 382,
+        "ms": 656,
         "bytes": 339359,
         "rate": {
           "limit": null,
@@ -228,192 +228,192 @@
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:05.650Z",
+        "at": "2026-12-24T10:20:19.188Z",
         "url": "https://api.github.com/search/repositories?q=rea%20reverse%20engineering&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 442,
+        "ms": 598,
         "bytes": 71611,
         "rate": {
           "limit": "30",
           "remaining": "29",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "1"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:08.380Z",
+        "at": "2026-12-24T10:20:21.798Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Area&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 528,
+        "ms": 407,
         "bytes": 70537,
         "rate": {
           "limit": "30",
           "remaining": "28",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "2"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:11.005Z",
+        "at": "2026-12-24T10:20:24.570Z",
         "url": "https://api.github.com/search/repositories?q=reverse%20engineering%20cli&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 424,
+        "ms": 570,
         "bytes": 66310,
         "rate": {
           "limit": "30",
           "remaining": "27",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "3"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:13.716Z",
+        "at": "2026-12-24T10:20:27.298Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Areverse-engineering%20cli&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 510,
+        "ms": 527,
         "bytes": 68635,
         "rate": {
           "limit": "30",
           "remaining": "26",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "4"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:16.438Z",
+        "at": "2026-12-24T10:20:30.049Z",
         "url": "https://api.github.com/search/repositories?q=cli%20in%3Aname%20stars%3A%3E3000&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 521,
+        "ms": 550,
         "bytes": 65087,
         "rate": {
           "limit": "30",
           "remaining": "25",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "5"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:19.160Z",
+        "at": "2026-12-24T10:20:32.794Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Aagent-skills&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 521,
+        "ms": 544,
         "bytes": 67200,
         "rate": {
           "limit": "30",
           "remaining": "24",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "6"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:21.800Z",
+        "at": "2026-12-24T10:20:35.510Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Aclaude-skills&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 438,
+        "ms": 516,
         "bytes": 70700,
         "rate": {
           "limit": "30",
           "remaining": "23",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "7"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:24.463Z",
+        "at": "2026-12-24T10:20:38.288Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Amcp&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 462,
+        "ms": 577,
         "bytes": 67650,
         "rate": {
           "limit": "30",
           "remaining": "22",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "8"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:27.127Z",
+        "at": "2026-12-24T10:20:41.071Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Amodel-context-protocol&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 463,
+        "ms": 583,
         "bytes": 69967,
         "rate": {
           "limit": "30",
           "remaining": "21",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "9"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:29.824Z",
+        "at": "2026-12-24T10:20:43.736Z",
         "url": "https://api.github.com/search/repositories?q=llm%20harness&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 496,
+        "ms": 464,
         "bytes": 68387,
         "rate": {
           "limit": "30",
           "remaining": "20",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "10"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:32.542Z",
+        "at": "2026-12-24T10:20:46.406Z",
         "url": "https://api.github.com/search/repositories?q=agent%20harness&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 517,
+        "ms": 468,
         "bytes": 68662,
         "rate": {
           "limit": "30",
           "remaining": "19",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "11"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T06:08:35.354Z",
+        "at": "2026-12-24T10:20:49.098Z",
         "url": "https://api.github.com/search/repositories?q=ai%20model%20gateway&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 610,
+        "ms": 491,
         "bytes": 68249,
         "rate": {
           "limit": "30",
           "remaining": "18",
-          "reset": "1798092545",
+          "reset": "1798107678",
           "used": "12"
         }
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T06:08:38.309Z",
+        "at": "2026-12-24T10:20:51.466Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=reverse%20engineering%20cli&size=12",
         "ok": true,
         "status": 200,
-        "ms": 754,
-        "bytes": 12943,
+        "ms": 166,
+        "bytes": 12938,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -423,12 +423,12 @@
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T06:08:39.462Z",
+        "at": "2026-12-24T10:20:52.187Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=rea%20reverse%20engineering&size=12",
         "ok": true,
         "status": 200,
-        "ms": 552,
-        "bytes": 13133,
+        "ms": 119,
+        "bytes": 13134,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -438,12 +438,12 @@
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T06:08:40.155Z",
+        "at": "2026-12-24T10:20:52.919Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=mcp%20server&size=12",
         "ok": true,
         "status": 200,
-        "ms": 93,
-        "bytes": 16413,
+        "ms": 132,
+        "bytes": 16407,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -453,11 +453,11 @@
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T06:08:40.929Z",
+        "at": "2026-12-24T10:20:54.037Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=agent%20skills&size=12",
         "ok": true,
         "status": 200,
-        "ms": 174,
+        "ms": 518,
         "bytes": 13102,
         "rate": {
           "limit": null,
@@ -468,12 +468,12 @@
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T06:08:41.791Z",
+        "at": "2026-12-24T10:20:54.751Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=llm%20harness&size=12",
         "ok": true,
         "status": 200,
-        "ms": 262,
-        "bytes": 12297,
+        "ms": 113,
+        "bytes": 12300,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -483,12 +483,12 @@
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T06:08:42.496Z",
+        "at": "2026-12-24T10:20:55.482Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=ai%20model%20gateway&size=12",
         "ok": true,
         "status": 200,
-        "ms": 105,
-        "bytes": 14569,
+        "ms": 131,
+        "bytes": 14537,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -498,12 +498,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:08:46.367Z",
+        "at": "2026-12-24T10:21:00.485Z",
         "url": "https://api.milq.ai/freemilk/services?q=database",
         "ok": true,
         "status": 200,
-        "ms": 3270,
-        "bytes": 611,
+        "ms": 4403,
+        "bytes": 524,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -513,11 +513,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:08:49.420Z",
+        "at": "2026-12-24T10:21:05.075Z",
         "url": "https://api.milq.ai/freemilk/services?q=email",
         "ok": true,
         "status": 200,
-        "ms": 1652,
+        "ms": 3189,
         "bytes": 64,
         "rate": {
           "limit": null,
@@ -528,12 +528,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:08:54.263Z",
+        "at": "2026-12-24T10:21:14.441Z",
         "url": "https://api.milq.ai/freemilk/services?q=payments",
         "ok": true,
         "status": 200,
-        "ms": 3443,
-        "bytes": 1649,
+        "ms": 7965,
+        "bytes": 1540,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -543,11 +543,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:08:58.280Z",
+        "at": "2026-12-24T10:21:21.877Z",
         "url": "https://api.milq.ai/freemilk/services?q=authentication",
         "ok": true,
         "status": 200,
-        "ms": 2616,
+        "ms": 6035,
         "bytes": 928,
         "rate": {
           "limit": null,
@@ -558,12 +558,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:09:00.942Z",
+        "at": "2026-12-24T10:21:27.155Z",
         "url": "https://api.milq.ai/freemilk/services?q=file%20storage",
         "ok": true,
         "status": 200,
-        "ms": 1262,
-        "bytes": 963,
+        "ms": 3877,
+        "bytes": 976,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -573,12 +573,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:09:03.906Z",
+        "at": "2026-12-24T10:21:36.153Z",
         "url": "https://api.milq.ai/freemilk/services?q=ai%20api",
         "ok": true,
         "status": 200,
-        "ms": 1563,
-        "bytes": 1417,
+        "ms": 7597,
+        "bytes": 1401,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -588,12 +588,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:09:06.495Z",
+        "at": "2026-12-24T10:21:39.805Z",
         "url": "https://api.milq.ai/freemilk/services?q=search",
         "ok": true,
         "status": 200,
-        "ms": 1189,
-        "bytes": 598,
+        "ms": 2252,
+        "bytes": 64,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -603,11 +603,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:09:09.440Z",
+        "at": "2026-12-24T10:21:44.146Z",
         "url": "https://api.milq.ai/freemilk/services?q=maps",
         "ok": true,
         "status": 200,
-        "ms": 1545,
+        "ms": 2939,
         "bytes": 64,
         "rate": {
           "limit": null,
@@ -618,11 +618,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:09:12.289Z",
+        "at": "2026-12-24T10:21:53.223Z",
         "url": "https://api.milq.ai/freemilk/services?q=analytics",
         "ok": true,
         "status": 200,
-        "ms": 1448,
+        "ms": 7676,
         "bytes": 64,
         "rate": {
           "limit": null,
@@ -633,11 +633,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:09:16.940Z",
+        "at": "2026-12-24T10:21:57.130Z",
         "url": "https://api.milq.ai/freemilk/services?q=messaging",
         "ok": true,
         "status": 200,
-        "ms": 3251,
+        "ms": 2508,
         "bytes": 64,
         "rate": {
           "limit": null,
@@ -648,12 +648,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:09:22.025Z",
+        "at": "2026-12-24T10:22:05.091Z",
         "url": "https://api.milq.ai/freemilk/services?q=scheduling",
         "ok": true,
         "status": 200,
-        "ms": 3685,
-        "bytes": 789,
+        "ms": 6561,
+        "bytes": 790,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -663,11 +663,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T06:09:24.665Z",
+        "at": "2026-12-24T10:22:11.405Z",
         "url": "https://api.milq.ai/freemilk/services?q=weather",
         "ok": true,
         "status": 200,
-        "ms": 1239,
+        "ms": 4913,
         "bytes": 64,
         "rate": {
           "limit": null,
@@ -721,10 +721,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 509172,
-          "forks": 121234,
-          "size_kb": 401534,
-          "open_issues": 1232,
+          "stars": 509386,
+          "forks": 121247,
+          "size_kb": 401898,
+          "open_issues": 1242,
           "language": "TypeScript"
         }
       },
@@ -778,10 +778,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 327572,
-          "forks": 47780,
+          "stars": 327642,
+          "forks": 47790,
           "size_kb": 69248,
-          "open_issues": 242,
+          "open_issues": 249,
           "language": "JavaScript"
         }
       },
@@ -835,8 +835,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 218977,
-          "forks": 12959,
+          "stars": 219065,
+          "forks": 12964,
           "size_kb": 14333,
           "open_issues": 467,
           "language": "JavaScript"
@@ -892,10 +892,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 215237,
-          "forks": 61972,
-          "size_kb": 1075468,
-          "open_issues": 1167,
+          "stars": 215324,
+          "forks": 61978,
+          "size_kb": 1076296,
+          "open_issues": 1168,
           "language": "TypeScript"
         }
       },
@@ -949,10 +949,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 211396,
-          "forks": 24674,
+          "stars": 211487,
+          "forks": 24677,
           "size_kb": 6714,
-          "open_issues": 1672,
+          "open_issues": 1673,
           "language": "Python"
         }
       },
@@ -1006,10 +1006,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 188701,
-          "forks": 45758,
-          "size_kb": 762947,
-          "open_issues": 891,
+          "stars": 188706,
+          "forks": 45753,
+          "size_kb": 765456,
+          "open_issues": 881,
           "language": "Python"
         }
       },
@@ -1063,67 +1063,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 164435,
-          "forks": 15892,
+          "stars": 164511,
+          "forks": 15899,
           "size_kb": 40932,
-          "open_issues": 2052,
-          "language": "Python"
-        }
-      },
-      "status": "discovered",
-      "limits": "Not connected or executed in this sweep; licence and API terms still need review.",
-      "evidence": [
-        "capabilities/discovered.json",
-        "reports/atlas-sweep-report.md"
-      ],
-      "notes": "Found by GitHub repository search for \"topic:mcp\"."
-    },
-    {
-      "id": "SW-GH-626805178",
-      "name": "langgenius/dify",
-      "kind": "mcp",
-      "category": "mcp",
-      "url": "https://github.com/langgenius/dify",
-      "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
-      "source": "github-search",
-      "query": "topic:mcp",
-      "channel": "CH-09",
-      "auth": "none for the public API; GITHUB_TOKEN used in Actions",
-      "license": {
-        "spdx": "NOASSERTION",
-        "name": "Other"
-      },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": true,
-      "review_required": true,
-      "obligations": [
-        "No licence metadata found; confirm terms before commercial use."
-      ],
-      "inputs": {
-        "summary": "Unmeasured in this sweep: repository metadata only. Clone URL: https://github.com/langgenius/dify.git",
-        "fields": [
-          "git clone URL",
-          "repository files",
-          "CLI or library entry points (if any)"
-        ]
-      },
-      "outputs": {
-        "summary": "Unmeasured in this sweep: repository metadata only",
-        "fields": [
-          "source files",
-          "release assets",
-          "documentation",
-          "issues and pull requests"
-        ]
-      },
-      "throughput": {
-        "summary": "Metadata observed; runtime throughput not measured",
-        "measured": false,
-        "observed": {
-          "stars": 163616,
-          "forks": 25954,
-          "size_kb": 851613,
-          "open_issues": 1722,
+          "open_issues": 2060,
           "language": "Python"
         }
       },
@@ -1177,11 +1120,68 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 163611,
-          "forks": 10601,
+          "stars": 163696,
+          "forks": 10607,
           "size_kb": 145194,
-          "open_issues": 808,
+          "open_issues": 817,
           "language": "Rust"
+        }
+      },
+      "status": "discovered",
+      "limits": "Not connected or executed in this sweep; licence and API terms still need review.",
+      "evidence": [
+        "capabilities/discovered.json",
+        "reports/atlas-sweep-report.md"
+      ],
+      "notes": "Found by GitHub repository search for \"topic:mcp\"."
+    },
+    {
+      "id": "SW-GH-626805178",
+      "name": "langgenius/dify",
+      "kind": "mcp",
+      "category": "mcp",
+      "url": "https://github.com/langgenius/dify",
+      "description": "Build Agentic workflows, RAG pipelines, with rich AI model and tool support on one collaborative workspace. Deploy on cloud, VPC, or self-hosted, so teams move from prototype to production without rebuilding the stack.",
+      "source": "github-search",
+      "query": "topic:mcp",
+      "channel": "CH-09",
+      "auth": "none for the public API; GITHUB_TOKEN used in Actions",
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "commercial_use": "unknown",
+      "reverse_engineering_required": true,
+      "review_required": true,
+      "obligations": [
+        "No licence metadata found; confirm terms before commercial use."
+      ],
+      "inputs": {
+        "summary": "Unmeasured in this sweep: repository metadata only. Clone URL: https://github.com/langgenius/dify.git",
+        "fields": [
+          "git clone URL",
+          "repository files",
+          "CLI or library entry points (if any)"
+        ]
+      },
+      "outputs": {
+        "summary": "Unmeasured in this sweep: repository metadata only",
+        "fields": [
+          "source files",
+          "release assets",
+          "documentation",
+          "issues and pull requests"
+        ]
+      },
+      "throughput": {
+        "summary": "Metadata observed; runtime throughput not measured",
+        "measured": false,
+        "observed": {
+          "stars": 163637,
+          "forks": 25959,
+          "size_kb": 848689,
+          "open_issues": 1723,
+          "language": "Python"
         }
       },
       "status": "discovered",
@@ -1234,10 +1234,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 161893,
-          "forks": 23457,
+          "stars": 161917,
+          "forks": 23459,
           "size_kb": 1096919,
-          "open_issues": 282,
+          "open_issues": 284,
           "language": "Svelte"
         }
       },
@@ -1291,10 +1291,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 159976,
-          "forks": 46046,
+          "stars": 159985,
+          "forks": 46044,
           "size_kb": 187113,
-          "open_issues": 7,
+          "open_issues": 8,
           "language": "JavaScript"
         }
       },
@@ -1348,10 +1348,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 145583,
-          "forks": 21511,
-          "size_kb": 353764,
-          "open_issues": 70,
+          "stars": 145599,
+          "forks": 21512,
+          "size_kb": 351005,
+          "open_issues": 78,
           "language": "TypeScript"
         }
       },
@@ -1405,9 +1405,9 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 133020,
-          "forks": 9046,
-          "size_kb": 196051,
+          "stars": 133092,
+          "forks": 9051,
+          "size_kb": 196510,
           "open_issues": 58,
           "language": "JavaScript"
         }
@@ -1462,10 +1462,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 130273,
-          "forks": 7973,
+          "stars": 130372,
+          "forks": 7974,
           "size_kb": 1010456,
-          "open_issues": 69,
+          "open_issues": 70,
           "language": "Rust"
         }
       },
@@ -1519,10 +1519,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 126534,
-          "forks": 13161,
+          "stars": 126559,
+          "forks": 13163,
           "size_kb": 1726,
-          "open_issues": 130,
+          "open_issues": 131,
           "language": "JavaScript"
         }
       },
@@ -1576,10 +1576,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 124231,
-          "forks": 13951,
+          "stars": 124250,
+          "forks": 13952,
           "size_kb": 44077,
-          "open_issues": 621,
+          "open_issues": 623,
           "language": "Python"
         }
       },
@@ -1633,10 +1633,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 124012,
-          "forks": 20710,
-          "size_kb": 684099,
-          "open_issues": 6931,
+          "stars": 124056,
+          "forks": 20719,
+          "size_kb": 681557,
+          "open_issues": 6934,
           "language": "TypeScript"
         }
       },
@@ -1690,10 +1690,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 123989,
-          "forks": 10934,
-          "size_kb": 1261290,
-          "open_issues": 118,
+          "stars": 124003,
+          "forks": 10939,
+          "size_kb": 1247928,
+          "open_issues": 121,
           "language": "TypeScript"
         }
       },
@@ -1747,10 +1747,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 123270,
-          "forks": 11204,
-          "size_kb": 3606,
-          "open_issues": 255,
+          "stars": 123325,
+          "forks": 11209,
+          "size_kb": 3517,
+          "open_issues": 258,
           "language": "Python"
         }
       },
@@ -1804,8 +1804,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 113751,
-          "forks": 7818,
+          "stars": 113805,
+          "forks": 7817,
           "size_kb": 1707124,
           "open_issues": 419,
           "language": "JavaScript"
@@ -1861,10 +1861,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 113318,
-          "forks": 12674,
-          "size_kb": 3668027,
-          "open_issues": 1642,
+          "stars": 113355,
+          "forks": 12679,
+          "size_kb": 3668676,
+          "open_issues": 1646,
           "language": "TypeScript"
         }
       },
@@ -1918,9 +1918,9 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 113026,
-          "forks": 10633,
-          "size_kb": 601164,
+          "stars": 113167,
+          "forks": 10670,
+          "size_kb": 600534,
           "open_issues": 327,
           "language": "TypeScript"
         }
@@ -1978,7 +1978,7 @@
           "stars": 110219,
           "forks": 15202,
           "size_kb": 106677,
-          "open_issues": 910,
+          "open_issues": 912,
           "language": "TypeScript"
         }
       },
@@ -2032,8 +2032,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 97498,
-          "forks": 8265,
+          "stars": 97517,
+          "forks": 8263,
           "size_kb": 37746,
           "open_issues": 336,
           "language": "TypeScript"
@@ -2089,10 +2089,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 90338,
-          "forks": 16341,
-          "size_kb": 183537,
-          "open_issues": 870,
+          "stars": 90391,
+          "forks": 16343,
+          "size_kb": 184706,
+          "open_issues": 852,
           "language": "JavaScript"
         }
       },
@@ -2146,10 +2146,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 87167,
-          "forks": 7754,
-          "size_kb": 63237,
-          "open_issues": 40,
+          "stars": 87221,
+          "forks": 7757,
+          "size_kb": 63209,
+          "open_issues": 43,
           "language": "Python"
         }
       },
@@ -2203,10 +2203,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 86747,
-          "forks": 12368,
-          "size_kb": 130360,
-          "open_issues": 1173,
+          "stars": 86755,
+          "forks": 12371,
+          "size_kb": 132082,
+          "open_issues": 1177,
           "language": "Python"
         }
       },
@@ -2260,10 +2260,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 85084,
+          "stars": 85097,
           "forks": 9994,
-          "size_kb": 764014,
-          "open_issues": 689,
+          "size_kb": 764042,
+          "open_issues": 691,
           "language": "TypeScript"
         }
       },
@@ -2317,8 +2317,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 84019,
-          "forks": 15186,
+          "stars": 84040,
+          "forks": 15192,
           "size_kb": 213666,
           "open_issues": 90,
           "language": "Python"
@@ -2374,7 +2374,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 81966,
+          "stars": 81986,
           "forks": 13004,
           "size_kb": 6669,
           "open_issues": 127,
@@ -2431,8 +2431,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 75631,
-          "forks": 6830,
+          "stars": 75676,
+          "forks": 6832,
           "size_kb": 42161,
           "open_issues": 446,
           "language": "Python"
@@ -2488,10 +2488,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 73113,
-          "forks": 2906,
+          "stars": 74021,
+          "forks": 3006,
           "size_kb": 1212766,
-          "open_issues": 2043,
+          "open_issues": 2051,
           "language": "Dart"
         }
       },
@@ -2545,10 +2545,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 72326,
-          "forks": 8226,
+          "stars": 72327,
+          "forks": 8229,
           "size_kb": 640732,
-          "open_issues": 1927,
+          "open_issues": 1919,
           "language": "TypeScript"
         }
       },
@@ -2602,10 +2602,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 71635,
+          "stars": 71631,
           "forks": 5860,
-          "size_kb": 1222689,
-          "open_issues": 2517,
+          "size_kb": 1226288,
+          "open_issues": 2500,
           "language": "TypeScript"
         }
       },
@@ -2659,8 +2659,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 68172,
-          "forks": 10214,
+          "stars": 68206,
+          "forks": 10222,
           "size_kb": 8945,
           "open_issues": 82,
           "language": "JavaScript"
@@ -2716,8 +2716,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 67615,
-          "forks": 3993,
+          "stars": 67632,
+          "forks": 3994,
           "size_kb": 948,
           "open_issues": 52,
           "language": "Python"
@@ -2773,8 +2773,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 61556,
-          "forks": 5359,
+          "stars": 61595,
+          "forks": 5361,
           "size_kb": 471790,
           "open_issues": 130,
           "language": "Python"
@@ -2830,10 +2830,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 61210,
-          "forks": 9372,
+          "stars": 61227,
+          "forks": 9374,
           "size_kb": 75335,
-          "open_issues": 257,
+          "open_issues": 260,
           "language": "Go"
         }
       },
@@ -2887,10 +2887,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 60513,
-          "forks": 4683,
-          "size_kb": 63831,
-          "open_issues": 305,
+          "stars": 60610,
+          "forks": 4686,
+          "size_kb": 63846,
+          "open_issues": 309,
           "language": "Go"
         }
       },
@@ -2944,8 +2944,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 59764,
-          "forks": 4145,
+          "stars": 59780,
+          "forks": 4147,
           "size_kb": 222,
           "open_issues": 4,
           "language": "Shell"
@@ -3001,9 +3001,9 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 54119,
-          "forks": 13263,
-          "size_kb": 104819,
+          "stars": 54139,
+          "forks": 13262,
+          "size_kb": 104931,
           "open_issues": 1325,
           "language": "Go"
         }
@@ -3058,10 +3058,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 51742,
-          "forks": 9529,
-          "size_kb": 22995942,
-          "open_issues": 12240,
+          "stars": 51755,
+          "forks": 9531,
+          "size_kb": 23037987,
+          "open_issues": 12274,
           "language": "C++"
         }
       },
@@ -3115,10 +3115,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 50997,
-          "forks": 18376,
-          "size_kb": 39960,
-          "open_issues": 261,
+          "stars": 51186,
+          "forks": 18456,
+          "size_kb": 39657,
+          "open_issues": 267,
           "language": "Go"
         }
       },
@@ -3172,10 +3172,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 50959,
+          "stars": 50969,
           "forks": 8849,
-          "size_kb": 158431,
-          "open_issues": 651,
+          "size_kb": 159788,
+          "open_issues": 652,
           "language": "Python"
         }
       },
@@ -3229,10 +3229,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 50325,
-          "forks": 4181,
+          "stars": 50338,
+          "forks": 4180,
           "size_kb": 417323,
-          "open_issues": 513,
+          "open_issues": 518,
           "language": "C"
         }
       },
@@ -3286,10 +3286,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 48481,
-          "forks": 10496,
-          "size_kb": 35182,
-          "open_issues": 84,
+          "stars": 48486,
+          "forks": 10498,
+          "size_kb": 35139,
+          "open_issues": 89,
           "language": "Python"
         }
       },
@@ -3343,8 +3343,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 47764,
-          "forks": 9487,
+          "stars": 47767,
+          "forks": 9488,
           "size_kb": 85388,
           "open_issues": 1182,
           "language": "Go"
@@ -3400,8 +3400,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 44076,
-          "forks": 4657,
+          "stars": 44080,
+          "forks": 4658,
           "size_kb": 6834,
           "open_issues": 12,
           "language": "Python"
@@ -3457,7 +3457,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 43303,
+          "stars": 43306,
           "forks": 4251,
           "size_kb": 457499,
           "open_issues": 327,
@@ -3514,8 +3514,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 41111,
-          "forks": 5143,
+          "stars": 41138,
+          "forks": 5142,
           "size_kb": 50725,
           "open_issues": 7,
           "language": "Python"
@@ -3571,8 +3571,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 41019,
-          "forks": 3879,
+          "stars": 41057,
+          "forks": 3883,
           "size_kb": 6484,
           "open_issues": 87,
           "language": "Python"
@@ -3628,7 +3628,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 38766,
+          "stars": 38767,
           "forks": 4080,
           "size_kb": 6925,
           "open_issues": 389,
@@ -3685,8 +3685,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 35057,
-          "forks": 5004,
+          "stars": 35062,
+          "forks": 5003,
           "size_kb": 828564,
           "open_issues": 15,
           "language": "C++"
@@ -3742,10 +3742,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 34754,
+          "stars": 34755,
           "forks": 4069,
           "size_kb": 9143,
-          "open_issues": 276,
+          "open_issues": 277,
           "language": "Jupyter Notebook"
         }
       },
@@ -3799,7 +3799,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 34295,
+          "stars": 34301,
           "forks": 2358,
           "size_kb": 322648,
           "open_issues": 160,
@@ -3856,7 +3856,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 34058,
+          "stars": 34056,
           "forks": 3880,
           "size_kb": 3631,
           "open_issues": 18,
@@ -3913,10 +3913,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 33761,
+          "stars": 33770,
           "forks": 3288,
           "size_kb": 25597,
-          "open_issues": 150,
+          "open_issues": 154,
           "language": "JavaScript"
         }
       },
@@ -3970,7 +3970,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 32902,
+          "stars": 32907,
           "forks": 2061,
           "size_kb": 10741,
           "open_issues": 137,
@@ -4027,10 +4027,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 32214,
-          "forks": 4591,
-          "size_kb": 453215,
-          "open_issues": 259,
+          "stars": 32219,
+          "forks": 4592,
+          "size_kb": 453361,
+          "open_issues": 261,
           "language": "Python"
         }
       },
@@ -4084,10 +4084,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 31513,
+          "stars": 31522,
           "forks": 5298,
-          "size_kb": 210612,
-          "open_issues": 13,
+          "size_kb": 212294,
+          "open_issues": 11,
           "language": "Python"
         }
       },
@@ -4142,7 +4142,7 @@
         "measured": false,
         "observed": {
           "stars": 31349,
-          "forks": 12529,
+          "forks": 12530,
           "size_kb": 39446,
           "open_issues": 1075,
           "language": "TypeScript"
@@ -4198,9 +4198,9 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 29699,
-          "forks": 5184,
-          "size_kb": 203193,
+          "stars": 29704,
+          "forks": 5185,
+          "size_kb": 203196,
           "open_issues": 50,
           "language": "Python"
         }
@@ -4255,10 +4255,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 29474,
-          "forks": 3591,
+          "stars": 29519,
+          "forks": 3597,
           "size_kb": 106996,
-          "open_issues": 426,
+          "open_issues": 429,
           "language": "Rust"
         }
       },
@@ -4312,10 +4312,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 29104,
-          "forks": 2803,
-          "size_kb": 87217,
-          "open_issues": 185,
+          "stars": 29106,
+          "forks": 2806,
+          "size_kb": 87216,
+          "open_issues": 187,
           "language": "Python"
         }
       },
@@ -4369,10 +4369,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 27988,
+          "stars": 27992,
           "forks": 1354,
-          "size_kb": 734504,
-          "open_issues": 67,
+          "size_kb": 734555,
+          "open_issues": 69,
           "language": "Rust"
         }
       },
@@ -4426,8 +4426,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 27500,
-          "forks": 3168,
+          "stars": 27506,
+          "forks": 3171,
           "size_kb": 28369,
           "open_issues": 23,
           "language": "TypeScript"
@@ -4483,8 +4483,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 24376,
-          "forks": 927,
+          "stars": 24378,
+          "forks": 928,
           "size_kb": 110419,
           "open_issues": 158,
           "language": "TypeScript"
@@ -4540,10 +4540,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 23977,
-          "forks": 2792,
+          "stars": 23988,
+          "forks": 2795,
           "size_kb": 493058,
-          "open_issues": 1257,
+          "open_issues": 1258,
           "language": "Rust"
         }
       },
@@ -4597,8 +4597,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 23178,
-          "forks": 2515,
+          "stars": 23186,
+          "forks": 2516,
           "size_kb": 8258,
           "open_issues": 17,
           "language": "JavaScript"
@@ -4654,8 +4654,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 22127,
-          "forks": 3063,
+          "stars": 22139,
+          "forks": 3064,
           "size_kb": 25386,
           "open_issues": 7,
           "language": "Python"
@@ -4714,7 +4714,7 @@
           "stars": 21852,
           "forks": 2973,
           "size_kb": 216187,
-          "open_issues": 1535,
+          "open_issues": 1536,
           "language": "TypeScript"
         }
       },
@@ -4768,10 +4768,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 19804,
-          "forks": 8516,
+          "stars": 19805,
+          "forks": 8515,
           "size_kb": 217914,
-          "open_issues": 932,
+          "open_issues": 933,
           "language": "Python"
         }
       },
@@ -4825,8 +4825,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 18628,
-          "forks": 1417,
+          "stars": 18637,
+          "forks": 1416,
           "size_kb": 137497,
           "open_issues": 28,
           "language": "Python"
@@ -4882,10 +4882,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 18197,
-          "forks": 1529,
+          "stars": 18224,
+          "forks": 1533,
           "size_kb": 1410866,
-          "open_issues": 29,
+          "open_issues": 34,
           "language": "Rust"
         }
       },
@@ -4939,8 +4939,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 17927,
-          "forks": 5738,
+          "stars": 17928,
+          "forks": 5737,
           "size_kb": 3233970,
           "open_issues": 24,
           "language": "Python"
@@ -4996,9 +4996,9 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 16935,
+          "stars": 16943,
           "forks": 1727,
-          "size_kb": 46608,
+          "size_kb": 46291,
           "open_issues": 141,
           "language": "C#"
         }
@@ -5053,7 +5053,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 12895,
+          "stars": 12900,
           "forks": 1145,
           "size_kb": 6949,
           "open_issues": 8,
@@ -5110,10 +5110,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 10915,
-          "forks": 1177,
+          "stars": 10916,
+          "forks": 1178,
           "size_kb": 269571,
-          "open_issues": 523,
+          "open_issues": 524,
           "language": "Go"
         }
       },
@@ -5167,10 +5167,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 10639,
+          "stars": 10645,
           "forks": 1816,
-          "size_kb": 1490043,
-          "open_issues": 1894,
+          "size_kb": 1492682,
+          "open_issues": 1888,
           "language": "Go"
         }
       },
@@ -5224,7 +5224,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 9342,
+          "stars": 9341,
           "forks": 1222,
           "size_kb": 34852,
           "open_issues": 51,
@@ -5281,10 +5281,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 9203,
+          "stars": 9205,
           "forks": 1106,
-          "size_kb": 10034,
-          "open_issues": 9,
+          "size_kb": 11140,
+          "open_issues": 0,
           "language": "TypeScript"
         }
       },
@@ -5338,10 +5338,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 5438,
-          "forks": 360,
+          "stars": 5440,
+          "forks": 361,
           "size_kb": 34408,
-          "open_issues": 126,
+          "open_issues": 129,
           "language": "C#"
         }
       },
@@ -5509,10 +5509,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 5166,
-          "forks": 444,
+          "stars": 5172,
+          "forks": 445,
           "size_kb": 15806,
-          "open_issues": 39,
+          "open_issues": 54,
           "language": "JavaScript"
         }
       },
@@ -5623,7 +5623,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 4816,
+          "stars": 4819,
           "forks": 824,
           "size_kb": 25,
           "open_issues": 2,
@@ -5680,8 +5680,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 4659,
-          "forks": 612,
+          "stars": 4660,
+          "forks": 613,
           "size_kb": 18061,
           "open_issues": 5,
           "language": "TypeScript"
@@ -5737,8 +5737,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 4351,
-          "forks": 374,
+          "stars": 4350,
+          "forks": 376,
           "size_kb": 8621,
           "open_issues": 4,
           "language": "TypeScript"
@@ -5794,9 +5794,9 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 4227,
+          "stars": 4230,
           "forks": 613,
-          "size_kb": 134236,
+          "size_kb": 134250,
           "open_issues": 1825,
           "language": "Python"
         }
@@ -5908,10 +5908,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 2721,
+          "stars": 2720,
           "forks": 317,
-          "size_kb": 53304,
-          "open_issues": 23,
+          "size_kb": 53480,
+          "open_issues": 14,
           "language": "TypeScript"
         }
       },
@@ -5965,10 +5965,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 2678,
-          "forks": 578,
+          "stars": 2681,
+          "forks": 579,
           "size_kb": 2123,
-          "open_issues": 7,
+          "open_issues": 8,
           "language": "Python"
         }
       },
@@ -6079,7 +6079,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 2366,
+          "stars": 2365,
           "forks": 556,
           "size_kb": 880,
           "open_issues": 107,
@@ -6136,10 +6136,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 1720,
-          "forks": 349,
-          "size_kb": 2967,
-          "open_issues": 20,
+          "stars": 1766,
+          "forks": 357,
+          "size_kb": 3122,
+          "open_issues": 22,
           "language": "JavaScript"
         }
       },
@@ -6193,11 +6193,68 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 1684,
+          "stars": 1687,
           "forks": 229,
           "size_kb": 861,
           "open_issues": 2,
           "language": "HTML"
+        }
+      },
+      "status": "discovered",
+      "limits": "Not connected or executed in this sweep; licence and API terms still need review.",
+      "evidence": [
+        "capabilities/discovered.json",
+        "reports/atlas-sweep-report.md"
+      ],
+      "notes": "Found by GitHub repository search for \"topic:reverse-engineering cli\"."
+    },
+    {
+      "id": "SW-GH-1418094021",
+      "name": "emirmrkaljevic/usb-rea",
+      "kind": "repository",
+      "category": "cli",
+      "url": "https://github.com/emirmrkaljevic/usb-rea",
+      "description": "Reverse Engineer any USB gadget: capture vendor-app traffic, infer the protocol with evidence, generate an open Python/libusb driver. CLI + MCP server.",
+      "source": "github-search",
+      "query": "topic:reverse-engineering cli",
+      "channel": "CH-09",
+      "auth": "none for the public API; GITHUB_TOKEN used in Actions",
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "inputs": {
+        "summary": "Unmeasured in this sweep: repository metadata only. Clone URL: https://github.com/emirmrkaljevic/usb-rea.git",
+        "fields": [
+          "git clone URL",
+          "repository files",
+          "CLI or library entry points (if any)"
+        ]
+      },
+      "outputs": {
+        "summary": "Unmeasured in this sweep: repository metadata only",
+        "fields": [
+          "source files",
+          "release assets",
+          "documentation",
+          "issues and pull requests"
+        ]
+      },
+      "throughput": {
+        "summary": "Metadata observed; runtime throughput not measured",
+        "measured": false,
+        "observed": {
+          "stars": 1526,
+          "forks": 162,
+          "size_kb": 3064,
+          "open_issues": 0,
+          "language": "Python"
         }
       },
       "status": "discovered",
@@ -6307,7 +6364,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 1492,
+          "stars": 1493,
           "forks": 174,
           "size_kb": 58068,
           "open_issues": 214,
@@ -6321,63 +6378,6 @@
         "reports/atlas-sweep-report.md"
       ],
       "notes": "Found by GitHub repository search for \"ai model gateway\"."
-    },
-    {
-      "id": "SW-GH-1418094021",
-      "name": "emirmrkaljevic/usb-rea",
-      "kind": "repository",
-      "category": "cli",
-      "url": "https://github.com/emirmrkaljevic/usb-rea",
-      "description": "Reverse Engineer any USB gadget: capture vendor-app traffic, infer the protocol with evidence, generate an open Python/libusb driver. CLI + MCP server.",
-      "source": "github-search",
-      "query": "topic:reverse-engineering cli",
-      "channel": "CH-09",
-      "auth": "none for the public API; GITHUB_TOKEN used in Actions",
-      "license": {
-        "spdx": "MIT",
-        "name": "MIT License"
-      },
-      "commercial_use": "allowed",
-      "reverse_engineering_required": false,
-      "review_required": false,
-      "obligations": [
-        "Commercial use allowed; keep attribution and notice text where the licence requires it."
-      ],
-      "inputs": {
-        "summary": "Unmeasured in this sweep: repository metadata only. Clone URL: https://github.com/emirmrkaljevic/usb-rea.git",
-        "fields": [
-          "git clone URL",
-          "repository files",
-          "CLI or library entry points (if any)"
-        ]
-      },
-      "outputs": {
-        "summary": "Unmeasured in this sweep: repository metadata only",
-        "fields": [
-          "source files",
-          "release assets",
-          "documentation",
-          "issues and pull requests"
-        ]
-      },
-      "throughput": {
-        "summary": "Metadata observed; runtime throughput not measured",
-        "measured": false,
-        "observed": {
-          "stars": 1479,
-          "forks": 157,
-          "size_kb": 3006,
-          "open_issues": 0,
-          "language": "Python"
-        }
-      },
-      "status": "discovered",
-      "limits": "Not connected or executed in this sweep; licence and API terms still need review.",
-      "evidence": [
-        "capabilities/discovered.json",
-        "reports/atlas-sweep-report.md"
-      ],
-      "notes": "Found by GitHub repository search for \"topic:reverse-engineering cli\"."
     },
     {
       "id": "SW-GH-1301485123",
@@ -6478,8 +6478,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 1419,
-          "forks": 298,
+          "stars": 1420,
+          "forks": 299,
           "size_kb": 767,
           "open_issues": 5,
           "language": "Python"
@@ -6649,8 +6649,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 1351,
-          "forks": 186,
+          "stars": 1355,
+          "forks": 187,
           "size_kb": 3535,
           "open_issues": 2,
           "language": "Rust"
@@ -6763,7 +6763,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 1097,
+          "stars": 1099,
           "forks": 163,
           "size_kb": 9485,
           "open_issues": 19,
@@ -6877,7 +6877,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 930,
+          "stars": 931,
           "forks": 198,
           "size_kb": 52689,
           "open_issues": 2,
@@ -7334,7 +7334,7 @@
         "measured": false,
         "observed": {
           "stars": 282,
-          "forks": 41,
+          "forks": 42,
           "size_kb": 3344,
           "open_issues": 14,
           "language": "Rust"
@@ -7744,6 +7744,61 @@
       "notes": "Found by npm registry search for \"ai model gateway\"."
     },
     {
+      "id": "SW-NPM--ai-sdk-azure",
+      "name": "@ai-sdk/azure",
+      "kind": "package",
+      "category": "models",
+      "url": "https://www.npmjs.com/package/@ai-sdk/azure",
+      "repository": "https://github.com/vercel/ai",
+      "description": "Azure OpenAI provider for the AI SDK — use Azure OpenAI models in TypeScript with typed structured outputs, streaming, tool loops, and agents.",
+      "source": "npm-search",
+      "query": "ai model gateway",
+      "channel": "CH-10",
+      "auth": "none",
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache-2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "inputs": {
+        "summary": "Package metadata only: install with npm install @ai-sdk/azure (version 4.0.152)",
+        "fields": [
+          "npm package name",
+          "version",
+          "package exports or CLI entry points (not inspected)"
+        ]
+      },
+      "outputs": {
+        "summary": "Package metadata only: package contents and runtime output not inspected",
+        "fields": [
+          "package files",
+          "exports or CLI output (not inspected)"
+        ]
+      },
+      "throughput": {
+        "summary": "npm download counts observed; runtime throughput not measured",
+        "measured": false,
+        "observed": {
+          "monthly_downloads": 18465373,
+          "weekly_downloads": 4306145,
+          "dependents": "263",
+          "version": "4.0.152"
+        }
+      },
+      "status": "discovered",
+      "limits": "Not installed or executed in this sweep; licence and package contents still need review.",
+      "evidence": [
+        "capabilities/discovered.json",
+        "reports/atlas-sweep-report.md"
+      ],
+      "notes": "Found by npm registry search for \"ai model gateway\"."
+    },
+    {
       "id": "SW-NPM--ai-sdk-deepseek",
       "name": "@ai-sdk/deepseek",
       "kind": "package",
@@ -8063,61 +8118,6 @@
           "weekly_downloads": 26587416,
           "dependents": "3146",
           "version": "4.0.144"
-        }
-      },
-      "status": "discovered",
-      "limits": "Not installed or executed in this sweep; licence and package contents still need review.",
-      "evidence": [
-        "capabilities/discovered.json",
-        "reports/atlas-sweep-report.md"
-      ],
-      "notes": "Found by npm registry search for \"ai model gateway\"."
-    },
-    {
-      "id": "SW-NPM--ai-sdk-openai-compatible",
-      "name": "@ai-sdk/openai-compatible",
-      "kind": "package",
-      "category": "models",
-      "url": "https://www.npmjs.com/package/@ai-sdk/openai-compatible",
-      "repository": "https://github.com/vercel/ai",
-      "description": "OpenAI-compatible provider for the AI SDK — connect Ollama, vLLM, LM Studio, and any OpenAI-compatible API to AI SDK's TypeScript primitives.",
-      "source": "npm-search",
-      "query": "ai model gateway",
-      "channel": "CH-10",
-      "auth": "none",
-      "license": {
-        "spdx": "Apache-2.0",
-        "name": "Apache-2.0"
-      },
-      "commercial_use": "allowed",
-      "reverse_engineering_required": false,
-      "review_required": false,
-      "obligations": [
-        "Commercial use allowed; keep attribution and notice text where the licence requires it."
-      ],
-      "inputs": {
-        "summary": "Package metadata only: install with npm install @ai-sdk/openai-compatible (version 3.0.112)",
-        "fields": [
-          "npm package name",
-          "version",
-          "package exports or CLI entry points (not inspected)"
-        ]
-      },
-      "outputs": {
-        "summary": "Package metadata only: package contents and runtime output not inspected",
-        "fields": [
-          "package files",
-          "exports or CLI output (not inspected)"
-        ]
-      },
-      "throughput": {
-        "summary": "npm download counts observed; runtime throughput not measured",
-        "measured": false,
-        "observed": {
-          "monthly_downloads": 62997295,
-          "weekly_downloads": 14549861,
-          "dependents": "1148",
-          "version": "3.0.112"
         }
       },
       "status": "discovered",
@@ -10131,7 +10131,7 @@
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
       "inputs": {
-        "summary": "Package metadata only: install with npm install @wecre8agency/onecontext (version 0.4.49)",
+        "summary": "Package metadata only: install with npm install @wecre8agency/onecontext (version 0.4.55)",
         "fields": [
           "npm package name",
           "version",
@@ -10149,10 +10149,10 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 9960,
-          "weekly_downloads": 9960,
+          "monthly_downloads": 12552,
+          "weekly_downloads": 9181,
           "dependents": 0,
-          "version": "0.4.49"
+          "version": "0.4.55"
         }
       },
       "status": "discovered",
@@ -10406,7 +10406,7 @@
         "Commercial use allowed; keep attribution and notice text where the licence requires it."
       ],
       "inputs": {
-        "summary": "Package metadata only: install with npm install bla-agents (version 3.10.21)",
+        "summary": "Package metadata only: install with npm install bla-agents (version 3.11.0)",
         "fields": [
           "npm package name",
           "version",
@@ -10427,7 +10427,7 @@
           "monthly_downloads": 55000,
           "weekly_downloads": 11952,
           "dependents": "0",
-          "version": "3.10.21"
+          "version": "3.11.0"
         }
       },
       "status": "discovered",
@@ -11547,8 +11547,8 @@
       "category": "database",
       "query": "database",
       "description": "Render connects to your coding agent so it can deploy apps and investigate incidents for you.",
-      "fit": "Since you requested a general 'database' without specific constraints, Render is the strongest candidate as it provides managed Postgres databases and other data storage solutions as part of its platform. It is a production-ready choice for developers needing a reliable, scalable relational datastore.",
-      "link": "https://index.trygravity.com/go/465254a3-c8cc-4c06-b2ae-b71b1fd4a81e",
+      "fit": "Render provides managed PostgreSQL databases, which is a robust solution for developers needing a relational database for production applications. It is a strong general-purpose choice for a bare 'database' request.",
+      "link": "https://index.trygravity.com/go/c24c42eb-3449-4056-b082-88149fd08404",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11579,8 +11579,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 3270,
-          "bytes": 611
+          "latency_ms": 4403,
+          "bytes": 524
         }
       },
       "status": "discovered",
@@ -11598,8 +11598,8 @@
       "category": "payments",
       "query": "payments",
       "description": "Polar automates billing, checkout, sales tax/VAT compliance, fulfillment, and payouts for software sellers, acting as a merchant-of-record. It works with subscriptions, usage-based models, and digital delivery, with easy API and webhook integration.",
-      "fit": "Polar is a comprehensive merchant-of-record and billing platform that handles the full lifecycle of payments, including subscriptions, tax compliance, and digital fulfillment. It is the strongest general-purpose candidate for a developer looking to integrate payment capabilities into a software product.",
-      "link": "https://index.trygravity.com/go/99c60b86-fae0-4251-88e5-f824f534888e",
+      "fit": "Since the request is a bare category ('payments'), I am recommending the strongest general-purpose merchant-of-record and billing platform. Polar is designed for software sellers to handle subscriptions, checkouts, and tax compliance via API.",
+      "link": "https://index.trygravity.com/go/da85ed46-88cc-428e-9a14-7df39caecb20",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11630,8 +11630,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 3443,
-          "bytes": 1649
+          "latency_ms": 7965,
+          "bytes": 1540
         }
       },
       "status": "discovered",
@@ -11649,8 +11649,8 @@
       "category": "authentication",
       "query": "authentication",
       "description": "Base44 helps users rapidly build and launch full-featured SaaS apps, dashboards, internal tools, or MVPs without needing to code everything from scratch. Ideal for non-technical founders, product leads, freelancers, or developers who want backends, hosting, user auth, and data management auto-configured. It’s especially strong for quick prototyping, small business workflows, and producing client portals on tight deadlines.",
-      "fit": "Base44 is a Backend-as-a-Service (BaaS) that provides built-in user authentication as part of its platform. It is the only candidate in the catalog that explicitly offers authentication as a core capability for building applications.",
-      "link": "https://index.trygravity.com/go/ae49ca5c-953f-4241-9f0d-60d4f9841cec",
+      "fit": "Base44 is a backend-as-a-service (BaaS) that provides built-in user authentication as part of its platform. It is the only candidate in the catalog that explicitly offers authentication as a core capability for building applications.",
+      "link": "https://index.trygravity.com/go/da160960-de2f-4ea0-b42c-b7e7a9100ee2",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11681,7 +11681,7 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 2616,
+          "latency_ms": 6035,
           "bytes": 928
         }
       },
@@ -11700,8 +11700,8 @@
       "category": "file storage",
       "query": "file storage",
       "description": "Built for users seeking secure, privacy-first cloud storage and file syncing, especially those valuing end-to-end encryption and lifetime or flexible payment options. It best fits individuals, privacy-conscious shoppers, or small teams who prioritize data sovereignty, want to avoid international tech giants, or need post-quantum encryption. Less suitable for those who require robust collaboration tools, high-volume file sharing, or deep productivity suite integrations.",
-      "fit": "Internxt provides a secure, privacy-first cloud storage solution with end-to-end encryption, making it a strong general-purpose choice for file storage needs. It is suitable for users prioritizing data sovereignty and security.",
-      "link": "https://index.trygravity.com/go/407360fb-d9fa-4e92-97d8-0c65bf67498a",
+      "fit": "Internxt is a cloud storage service that provides secure, end-to-end encrypted file storage. It is the most suitable candidate for a general 'file storage' request as it offers a scalable, cloud-based solution for storing and syncing files.",
+      "link": "https://index.trygravity.com/go/4d8aa6dc-444f-4495-9256-add7363d5558",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11732,8 +11732,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 1262,
-          "bytes": 963
+          "latency_ms": 3877,
+          "bytes": 976
         }
       },
       "status": "discovered",
@@ -11751,8 +11751,8 @@
       "category": "ai api",
       "query": "ai api",
       "description": "Baseten is a high-performance AI inference platform: OpenAI-compatible Model APIs for frontier open models (GLM-5.3, Kimi K3, DeepSeek V4 Pro), dedicated deployments in Baseten's cloud or your own VPC with 99.99% uptime, SOC 2 Type II and HIPAA, and the fastest Whisper transcription. Trusted by Cursor, Notion, Descript, Clay, Retool, Abridge, Harvey, OpenEvidence, and Poolside. New customers get $100 in Model API credits or $250 in Dedicated Inference.",
-      "fit": "Baseten provides high-performance, OpenAI-compatible Model APIs for frontier open models and dedicated inference infrastructure, making it a direct match for an 'ai api' request. It is suitable for production-grade LLM deployment and scaling.",
-      "link": "https://index.trygravity.com/go/3219ec20-a9cb-4503-a199-f45c8ccf5e9e",
+      "fit": "Baseten provides high-performance, OpenAI-compatible Model APIs for frontier open models and dedicated inference infrastructure. It is a direct match for a developer looking for an AI inference API to power their applications.",
+      "link": "https://index.trygravity.com/go/459e0054-6252-4822-a166-37928c0bd118",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11783,8 +11783,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 1563,
-          "bytes": 1417
+          "latency_ms": 7597,
+          "bytes": 1401
         }
       },
       "status": "discovered",
@@ -11797,64 +11797,13 @@
     },
     {
       "id": "SV-006",
-      "name": "Webz.io News Search API (Developer Tools)",
-      "kind": "service",
-      "category": "search",
-      "query": "search",
-      "description": "Ask a question, get an answer with source links. Standard $0.005, detailed $0.008. Pay as you go.",
-      "fit": "The user's request is a bare 'search' command. Webz.io News Search API is the strongest candidate that provides a programmable, API-driven search capability for real-time news and global data, which is a common developer use case for a search request.",
-      "link": "https://index.trygravity.com/go/87f4daab-9dd6-4f44-904a-f2911070297e",
-      "sponsored": "yes",
-      "source": "services-lookup",
-      "channel": "CH-11",
-      "auth": "none observed",
-      "license": {
-        "spdx": null,
-        "name": null
-      },
-      "commercial_use": "unknown",
-      "reverse_engineering_required": false,
-      "review_required": true,
-      "obligations": [
-        "Service terms were not returned by the lookup; review before commercial use."
-      ],
-      "inputs": {
-        "summary": "Category query only; the service API itself is not connected in this sweep",
-        "fields": [
-          "q (category)"
-        ]
-      },
-      "outputs": {
-        "summary": "Recommended service, description, fit, link and sponsored flag",
-        "fields": [
-          "text recommendation"
-        ]
-      },
-      "throughput": {
-        "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
-        "measured": false,
-        "observed": {
-          "latency_ms": 1189,
-          "bytes": 598
-        }
-      },
-      "status": "discovered",
-      "limits": "Terms and API limits not returned by the lookup; review before connecting.",
-      "evidence": [
-        "capabilities/discovered.json",
-        "reports/atlas-sweep-report.md"
-      ],
-      "notes": "Sponsored flag: yes."
-    },
-    {
-      "id": "SV-007",
       "name": "Twizzlo (Business Software)",
       "kind": "service",
       "category": "scheduling",
       "query": "scheduling",
       "description": "Built for service-based businesses—such as salons, spas, personal trainers, tutors, auto detailers, and more—who need an all-in-one solution for appointment booking, reminders, client records management, and online payments. It is especially useful for small business owners seeking a straightforward tool with an approachable free tier.",
-      "fit": "Twizzlo is a dedicated scheduling and appointment booking platform designed for service-based businesses. It provides a complete solution for managing calendars, client records, and reminders.",
-      "link": "https://index.trygravity.com/go/dd88bdb9-d6e7-4560-ad52-4c0d7647c140",
+      "fit": "Twizzlo is a specialized scheduling and appointment booking platform designed for service-based businesses. It provides a complete solution for managing calendars, client records, and bookings.",
+      "link": "https://index.trygravity.com/go/60b82fc0-36fd-4dab-b60a-112018f6820c",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11885,8 +11834,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 3685,
-          "bytes": 789
+          "latency_ms": 6561,
+          "bytes": 790
         }
       },
       "status": "discovered",
@@ -11903,8 +11852,8 @@
       "query": "database",
       "ok": true,
       "status": 200,
-      "ms": 3270,
-      "bytes": 611,
+      "ms": 4403,
+      "bytes": 524,
       "recommended": [
         "Render (Developer Tools)"
       ],
@@ -11915,7 +11864,7 @@
       "query": "email",
       "ok": true,
       "status": 200,
-      "ms": 1652,
+      "ms": 3189,
       "bytes": 64,
       "recommended": [],
       "outcome": "no recommendation",
@@ -11925,8 +11874,8 @@
       "query": "payments",
       "ok": true,
       "status": 200,
-      "ms": 3443,
-      "bytes": 1649,
+      "ms": 7965,
+      "bytes": 1540,
       "recommended": [
         "Polar (Developer Tools)"
       ],
@@ -11937,7 +11886,7 @@
       "query": "authentication",
       "ok": true,
       "status": 200,
-      "ms": 2616,
+      "ms": 6035,
       "bytes": 928,
       "recommended": [
         "Base44 (No-Code App Builder)"
@@ -11949,8 +11898,8 @@
       "query": "file storage",
       "ok": true,
       "status": 200,
-      "ms": 1262,
-      "bytes": 963,
+      "ms": 3877,
+      "bytes": 976,
       "recommended": [
         "Internxt (Cloud Storage & Backup)"
       ],
@@ -11961,8 +11910,8 @@
       "query": "ai api",
       "ok": true,
       "status": 200,
-      "ms": 1563,
-      "bytes": 1417,
+      "ms": 7597,
+      "bytes": 1401,
       "recommended": [
         "Baseten (AI)"
       ],
@@ -11973,19 +11922,17 @@
       "query": "search",
       "ok": true,
       "status": 200,
-      "ms": 1189,
-      "bytes": 598,
-      "recommended": [
-        "Webz.io News Search API (Developer Tools)"
-      ],
-      "outcome": "recommended",
-      "reply": "Recommended service: Webz.io News Search API (Developer Tools)\nWhat it is: Ask a question, get an answer with source links. Standard $0.005, detailed $0.008. Pa"
+      "ms": 2252,
+      "bytes": 64,
+      "recommended": [],
+      "outcome": "no recommendation",
+      "reply": "No service to recommend for this. Choose one from what you know."
     },
     {
       "query": "maps",
       "ok": true,
       "status": 200,
-      "ms": 1545,
+      "ms": 2939,
       "bytes": 64,
       "recommended": [],
       "outcome": "no recommendation",
@@ -11995,7 +11942,7 @@
       "query": "analytics",
       "ok": true,
       "status": 200,
-      "ms": 1448,
+      "ms": 7676,
       "bytes": 64,
       "recommended": [],
       "outcome": "no recommendation",
@@ -12005,7 +11952,7 @@
       "query": "messaging",
       "ok": true,
       "status": 200,
-      "ms": 3251,
+      "ms": 2508,
       "bytes": 64,
       "recommended": [],
       "outcome": "no recommendation",
@@ -12015,8 +11962,8 @@
       "query": "scheduling",
       "ok": true,
       "status": 200,
-      "ms": 3685,
-      "bytes": 789,
+      "ms": 6561,
+      "bytes": 790,
       "recommended": [
         "Twizzlo (Business Software)"
       ],
@@ -12027,7 +11974,7 @@
       "query": "weather",
       "ok": true,
       "status": 200,
-      "ms": 1239,
+      "ms": 4913,
       "bytes": 64,
       "recommended": [],
       "outcome": "no recommendation",

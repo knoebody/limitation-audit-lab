@@ -1,19 +1,19 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-24T06:09:56.118Z",
-  "started_utc": "2026-12-24T06:09:26.335Z",
-  "elapsed_ms": 29783,
+  "generated_utc": "2026-12-24T10:22:54.667Z",
+  "started_utc": "2026-12-24T10:22:12.879Z",
+  "elapsed_ms": 41788,
   "scope": "Curated open-source candidates for a single-PC local AI stack: inference, gateways, agents, automation, data, infrastructure, media and development.",
   "bounds": "Curated candidates only; repository metadata from the GitHub API at scan time. Licence classification from scripts/license.mjs; non-standard licence text snippets are attached for review.",
   "summary": {
-    "total": 63,
-    "allowed": 49,
-    "allowed-with-obligations": 10,
+    "total": 90,
+    "allowed": 67,
+    "allowed-with-obligations": 14,
     "restricted": 3,
     "not-allowed": 0,
-    "unknown": 1,
+    "unknown": 6,
     "platform": 0,
-    "reverse_engineering_required": 4
+    "reverse_engineering_required": 9
   },
   "entries": [
     {
@@ -38,15 +38,15 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 140454,
-      "forks": 27737,
+      "stars": 140478,
+      "forks": 27750,
       "archived": false,
-      "pushed_at": "2026-12-24T05:11:11Z",
+      "pushed_at": "2026-12-24T09:46:50Z",
       "default_branch": "master",
       "topics": [
         "ggml"
       ],
-      "fetched_at": "2026-12-24T06:09:26.698Z"
+      "fetched_at": "2026-12-24T10:22:13.370Z"
     },
     {
       "repo": "ollama/ollama",
@@ -70,8 +70,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 191231,
-      "forks": 19847,
+      "stars": 191251,
+      "forks": 19848,
       "archived": false,
       "pushed_at": "2026-12-24T04:44:23Z",
       "default_branch": "main",
@@ -85,7 +85,7 @@
         "llama",
         "llm"
       ],
-      "fetched_at": "2026-12-24T06:09:27.145Z"
+      "fetched_at": "2026-12-24T10:22:13.783Z"
     },
     {
       "repo": "vllm-project/vllm",
@@ -109,10 +109,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 99461,
-      "forks": 26733,
+      "stars": 99505,
+      "forks": 26746,
       "archived": false,
-      "pushed_at": "2026-12-24T05:58:01Z",
+      "pushed_at": "2026-12-24T10:08:45Z",
       "default_branch": "main",
       "topics": [
         "amd",
@@ -124,7 +124,7 @@
         "gpt-oss",
         "inference"
       ],
-      "fetched_at": "2026-12-24T06:09:27.569Z"
+      "fetched_at": "2026-12-24T10:22:14.239Z"
     },
     {
       "repo": "sgl-project/sglang",
@@ -148,10 +148,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 40153,
-      "forks": 11908,
+      "stars": 40164,
+      "forks": 11922,
       "archived": false,
-      "pushed_at": "2026-12-24T06:00:41Z",
+      "pushed_at": "2026-12-24T10:20:14Z",
       "default_branch": "main",
       "topics": [
         "attention",
@@ -163,7 +163,7 @@
         "gpt-oss",
         "inference"
       ],
-      "fetched_at": "2026-12-24T06:09:27.995Z"
+      "fetched_at": "2026-12-24T10:22:14.692Z"
     },
     {
       "repo": "NVIDIA/TensorRT-LLM",
@@ -187,10 +187,10 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: NVIDIA SLA plus product-specific terms.",
-      "stars": 15356,
-      "forks": 3076,
+      "stars": 15358,
+      "forks": 3077,
       "archived": false,
-      "pushed_at": "2026-12-24T04:57:37Z",
+      "pushed_at": "2026-12-24T08:37:39Z",
       "default_branch": "main",
       "topics": [
         "blackwell",
@@ -200,7 +200,7 @@
         "pytorch",
         "rubin"
       ],
-      "fetched_at": "2026-12-24T06:09:28.453Z"
+      "fetched_at": "2026-12-24T10:22:15.171Z"
     },
     {
       "repo": "BerriAI/litellm",
@@ -224,10 +224,10 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: content outside litellm/enterprise/ is MIT.",
-      "stars": 65631,
-      "forks": 14345,
+      "stars": 65656,
+      "forks": 14356,
       "archived": false,
-      "pushed_at": "2026-12-24T06:08:53Z",
+      "pushed_at": "2026-12-24T10:20:51Z",
       "default_branch": "main",
       "topics": [
         "ai-gateway",
@@ -239,7 +239,7 @@
         "litellm",
         "llm"
       ],
-      "fetched_at": "2026-12-24T06:09:28.905Z"
+      "fetched_at": "2026-12-24T10:22:15.606Z"
     },
     {
       "repo": "huggingface/transformers",
@@ -263,8 +263,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 170182,
-      "forks": 35594,
+      "stars": 170190,
+      "forks": 35598,
       "archived": false,
       "pushed_at": "2026-12-23T23:30:19Z",
       "default_branch": "main",
@@ -278,7 +278,7 @@
         "llm",
         "machine-learning"
       ],
-      "fetched_at": "2026-12-24T06:09:29.325Z"
+      "fetched_at": "2026-12-24T10:22:16.042Z"
     },
     {
       "repo": "huggingface/text-embeddings-inference",
@@ -303,7 +303,7 @@
       "classification": "github-license-metadata",
       "licence_evidence": null,
       "stars": 5182,
-      "forks": 492,
+      "forks": 493,
       "archived": false,
       "pushed_at": "2026-12-08T14:44:30Z",
       "default_branch": "main",
@@ -314,7 +314,7 @@
         "llm",
         "ml"
       ],
-      "fetched_at": "2026-12-24T06:09:29.736Z"
+      "fetched_at": "2026-12-24T10:22:16.516Z"
     },
     {
       "repo": "All-Hands-AI/OpenHands",
@@ -338,10 +338,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 96235,
-      "forks": 12958,
+      "stars": 96253,
+      "forks": 12960,
       "archived": false,
-      "pushed_at": "2026-12-24T05:24:29Z",
+      "pushed_at": "2026-12-24T10:19:42Z",
       "default_branch": "main",
       "topics": [
         "agent",
@@ -353,7 +353,7 @@
         "gpt",
         "llm"
       ],
-      "fetched_at": "2026-12-24T06:09:30.444Z"
+      "fetched_at": "2026-12-24T10:22:17.239Z"
     },
     {
       "repo": "Aider-AI/aider",
@@ -377,7 +377,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 50585,
+      "stars": 50587,
       "forks": 5204,
       "archived": false,
       "pushed_at": "2026-05-22T14:02:20Z",
@@ -392,7 +392,7 @@
         "gpt-3",
         "gpt-35-turbo"
       ],
-      "fetched_at": "2026-12-24T06:09:30.884Z"
+      "fetched_at": "2026-12-24T10:22:17.702Z"
     },
     {
       "repo": "cline/cline",
@@ -416,13 +416,13 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 72326,
-      "forks": 8226,
+      "stars": 72327,
+      "forks": 8229,
       "archived": false,
       "pushed_at": "2026-12-23T21:24:18Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:09:31.349Z"
+      "fetched_at": "2026-12-24T10:22:18.132Z"
     },
     {
       "repo": "continuedev/continue",
@@ -449,7 +449,7 @@
       "stars": 36727,
       "forks": 5651,
       "archived": false,
-      "pushed_at": "2026-12-20T11:00:14Z",
+      "pushed_at": "2026-12-24T07:39:23Z",
       "default_branch": "main",
       "topics": [
         "agent",
@@ -458,7 +458,7 @@
         "developer-tools",
         "open-source"
       ],
-      "fetched_at": "2026-12-24T06:09:31.784Z"
+      "fetched_at": "2026-12-24T10:22:18.522Z"
     },
     {
       "repo": "block/goose",
@@ -482,8 +482,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 58151,
-      "forks": 6836,
+      "stars": 58160,
+      "forks": 6835,
       "archived": false,
       "pushed_at": "2026-12-24T00:35:02Z",
       "default_branch": "main",
@@ -493,7 +493,7 @@
         "ai-agents",
         "mcp"
       ],
-      "fetched_at": "2026-12-24T06:09:32.513Z"
+      "fetched_at": "2026-12-24T10:22:19.138Z"
     },
     {
       "repo": "browser-use/browser-use",
@@ -517,8 +517,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 124231,
-      "forks": 13951,
+      "stars": 124250,
+      "forks": 13952,
       "archived": false,
       "pushed_at": "2026-12-21T11:25:57Z",
       "default_branch": "main",
@@ -532,7 +532,7 @@
         "cdp",
         "cloud-browser"
       ],
-      "fetched_at": "2026-12-24T06:09:33.035Z"
+      "fetched_at": "2026-12-24T10:22:19.542Z"
     },
     {
       "repo": "microsoft/playwright",
@@ -556,10 +556,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 103299,
+      "stars": 103316,
       "forks": 7291,
       "archived": false,
-      "pushed_at": "2026-12-24T04:29:19Z",
+      "pushed_at": "2026-12-24T10:14:43Z",
       "default_branch": "main",
       "topics": [
         "automation",
@@ -571,7 +571,7 @@
         "firefox",
         "javascript"
       ],
-      "fetched_at": "2026-12-24T06:09:33.502Z"
+      "fetched_at": "2026-12-24T10:22:19.944Z"
     },
     {
       "repo": "openai/openai-agents-python",
@@ -595,10 +595,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 31513,
+      "stars": 31522,
       "forks": 5298,
       "archived": false,
-      "pushed_at": "2026-12-24T05:56:45Z",
+      "pushed_at": "2026-12-24T08:32:57Z",
       "default_branch": "main",
       "topics": [
         "agents",
@@ -609,7 +609,7 @@
         "openai",
         "python"
       ],
-      "fetched_at": "2026-12-24T06:09:33.957Z"
+      "fetched_at": "2026-12-24T10:22:20.396Z"
     },
     {
       "repo": "crewAIInc/crewAI",
@@ -633,10 +633,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 62199,
-      "forks": 9635,
+      "stars": 62207,
+      "forks": 9636,
       "archived": false,
-      "pushed_at": "2026-12-24T04:19:45Z",
+      "pushed_at": "2026-12-24T08:36:41Z",
       "default_branch": "main",
       "topics": [
         "agents",
@@ -645,7 +645,7 @@
         "aiagentframework",
         "llms"
       ],
-      "fetched_at": "2026-12-24T06:09:34.415Z"
+      "fetched_at": "2026-12-24T10:22:20.820Z"
     },
     {
       "repo": "langchain-ai/langgraph",
@@ -669,8 +669,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 46715,
-      "forks": 8147,
+      "stars": 46731,
+      "forks": 8152,
       "archived": false,
       "pushed_at": "2026-12-22T18:54:43Z",
       "default_branch": "main",
@@ -684,7 +684,7 @@
         "framework",
         "gemini"
       ],
-      "fetched_at": "2026-12-24T06:09:34.888Z"
+      "fetched_at": "2026-12-24T10:22:21.281Z"
     },
     {
       "repo": "microsoft/autogen",
@@ -708,8 +708,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 62042,
-      "forks": 9483,
+      "stars": 62038,
+      "forks": 9481,
       "archived": true,
       "pushed_at": "2026-11-12T10:19:36Z",
       "default_branch": "main",
@@ -723,7 +723,7 @@
         "chatgpt",
         "framework"
       ],
-      "fetched_at": "2026-12-24T06:09:35.325Z"
+      "fetched_at": "2026-12-24T10:22:21.668Z"
     },
     {
       "repo": "letta-ai/letta",
@@ -747,8 +747,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 25812,
-      "forks": 2702,
+      "stars": 25816,
+      "forks": 2701,
       "archived": false,
       "pushed_at": "2026-10-18T22:28:04Z",
       "default_branch": "main",
@@ -758,7 +758,7 @@
         "llm",
         "llm-agent"
       ],
-      "fetched_at": "2026-12-24T06:09:35.785Z"
+      "fetched_at": "2026-12-24T10:22:22.122Z"
     },
     {
       "repo": "Significant-Gravitas/AutoGPT",
@@ -782,10 +782,10 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: autogpt_platform under PolyForm Shield, rest MIT.",
-      "stars": 188701,
-      "forks": 45758,
+      "stars": 188706,
+      "forks": 45753,
       "archived": false,
-      "pushed_at": "2026-12-24T06:08:59Z",
+      "pushed_at": "2026-12-24T10:21:11Z",
       "default_branch": "master",
       "topics": [
         "agentic-ai",
@@ -797,7 +797,7 @@
         "artificial-intelligence",
         "automation"
       ],
-      "fetched_at": "2026-12-24T06:09:36.245Z"
+      "fetched_at": "2026-12-24T10:22:22.608Z"
     },
     {
       "repo": "n8n-io/n8n",
@@ -821,10 +821,10 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE.md: Sustainable Use License, internal business use only; source-available, not OSI.",
-      "stars": 215238,
-      "forks": 61972,
+      "stars": 215324,
+      "forks": 61978,
       "archived": false,
-      "pushed_at": "2026-12-24T06:01:18Z",
+      "pushed_at": "2026-12-24T10:21:56Z",
       "default_branch": "master",
       "topics": [
         "ai",
@@ -836,7 +836,7 @@
         "integration-framework",
         "integrations"
       ],
-      "fetched_at": "2026-12-24T06:09:36.684Z"
+      "fetched_at": "2026-12-24T10:22:23.066Z"
     },
     {
       "repo": "temporalio/temporal",
@@ -860,10 +860,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 25249,
-      "forks": 2222,
+      "stars": 25254,
+      "forks": 2223,
       "archived": false,
-      "pushed_at": "2026-12-24T05:08:19Z",
+      "pushed_at": "2026-12-24T09:23:24Z",
       "default_branch": "main",
       "topics": [
         "cronjob-scheduler",
@@ -875,7 +875,7 @@
         "microservice-orchestration",
         "microservices-architecture"
       ],
-      "fetched_at": "2026-12-24T06:09:37.102Z"
+      "fetched_at": "2026-12-24T10:22:23.513Z"
     },
     {
       "repo": "windmill-labs/windmill",
@@ -899,8 +899,8 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: backend AGPLv3 except enterprise-flagged snippets; mixed Apache/AGPL.",
-      "stars": 19232,
-      "forks": 1215,
+      "stars": 19235,
+      "forks": 1214,
       "archived": false,
       "pushed_at": "2026-12-24T04:29:40Z",
       "default_branch": "main",
@@ -914,7 +914,7 @@
         "python",
         "rust"
       ],
-      "fetched_at": "2026-12-24T06:09:37.522Z"
+      "fetched_at": "2026-12-24T10:22:23.987Z"
     },
     {
       "repo": "kestra-io/kestra",
@@ -938,10 +938,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 30582,
-      "forks": 3547,
+      "stars": 30588,
+      "forks": 3548,
       "archived": false,
-      "pushed_at": "2026-12-24T05:25:11Z",
+      "pushed_at": "2026-12-24T10:17:02Z",
       "default_branch": "develop",
       "topics": [
         "ai-agents",
@@ -953,7 +953,7 @@
         "devops",
         "etl"
       ],
-      "fetched_at": "2026-12-24T06:09:37.924Z"
+      "fetched_at": "2026-12-24T10:22:24.377Z"
     },
     {
       "repo": "activepieces/activepieces",
@@ -977,10 +977,10 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: content outside packages/ee and server ee dirs is MIT Expat.",
-      "stars": 26273,
+      "stars": 26276,
       "forks": 4734,
       "archived": false,
-      "pushed_at": "2026-12-23T22:31:32Z",
+      "pushed_at": "2026-12-24T10:00:43Z",
       "default_branch": "main",
       "topics": [
         "ai-agent",
@@ -992,7 +992,7 @@
         "mcp-tools",
         "mcps"
       ],
-      "fetched_at": "2026-12-24T06:09:38.396Z"
+      "fetched_at": "2026-12-24T10:22:24.835Z"
     },
     {
       "repo": "langgenius/dify",
@@ -1016,10 +1016,10 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: modified Apache 2.0 with multi-tenant and notice conditions.",
-      "stars": 163617,
-      "forks": 25954,
+      "stars": 163637,
+      "forks": 25959,
       "archived": false,
-      "pushed_at": "2026-12-24T06:09:13Z",
+      "pushed_at": "2026-12-24T10:20:24Z",
       "default_branch": "main",
       "topics": [
         "agent",
@@ -1031,7 +1031,7 @@
         "claude",
         "deepseek"
       ],
-      "fetched_at": "2026-12-24T06:09:38.857Z"
+      "fetched_at": "2026-12-24T10:22:25.234Z"
     },
     {
       "repo": "FlowiseAI/Flowise",
@@ -1056,7 +1056,7 @@
       "classification": "github-license-metadata",
       "licence_evidence": null,
       "stars": 55622,
-      "forks": 25064,
+      "forks": 25062,
       "archived": true,
       "pushed_at": "2026-08-13T12:38:19Z",
       "default_branch": "main",
@@ -1070,7 +1070,7 @@
         "javascript",
         "langchain"
       ],
-      "fetched_at": "2026-12-24T06:09:39.291Z",
+      "fetched_at": "2026-12-24T10:22:25.627Z",
       "license_snippet": {
         "file": "LICENSE.md",
         "snippet": "Copyright (c) 2023-present FlowiseAI, Inc.\n\nPortions of this software are licensed as follows:\n\n-   All content that resides under https://github.com/FlowiseAI/Flowise/tree/main/packages/server/src/enterprise directory and files with explicit copyright notice such as [IdentityManager.ts](https://github.com/FlowiseAI/Flowise/tree/main/packages/server/src/IdentityManager.ts) are licensed under [Commercial License](https://github.com/FlowiseAI/Flowise/tree/main/packages/server/src/enterprise/LICENSE.md).\n-   All third party components incorporated into the FlowiseAI Software are licensed under th"
@@ -1098,7 +1098,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 157463,
+      "stars": 157464,
       "forks": 10535,
       "archived": false,
       "pushed_at": "2026-12-24T02:46:45Z",
@@ -1111,7 +1111,7 @@
         "multiagent",
         "react-flow"
       ],
-      "fetched_at": "2026-12-24T06:09:39.950Z"
+      "fetched_at": "2026-12-24T10:22:26.345Z"
     },
     {
       "repo": "open-webui/open-webui",
@@ -1135,8 +1135,8 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: BSD-3-style terms plus clause 4 branding condition with a 50-user exception.",
-      "stars": 161893,
-      "forks": 23457,
+      "stars": 161917,
+      "forks": 23459,
       "archived": false,
       "pushed_at": "2026-12-24T04:49:12Z",
       "default_branch": "main",
@@ -1150,7 +1150,7 @@
         "ollama",
         "ollama-webui"
       ],
-      "fetched_at": "2026-12-24T06:09:40.453Z"
+      "fetched_at": "2026-12-24T10:22:26.791Z"
     },
     {
       "repo": "danny-avila/LibreChat",
@@ -1174,10 +1174,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 48549,
-      "forks": 10008,
+      "stars": 48558,
+      "forks": 10013,
       "archived": false,
-      "pushed_at": "2026-12-24T06:09:04Z",
+      "pushed_at": "2026-12-24T10:15:19Z",
       "default_branch": "main",
       "topics": [
         "agentic-ai",
@@ -1189,7 +1189,7 @@
         "deepseek",
         "gemini"
       ],
-      "fetched_at": "2026-12-24T06:09:41.171Z"
+      "fetched_at": "2026-12-24T10:22:27.470Z"
     },
     {
       "repo": "open-webui/pipelines",
@@ -1221,7 +1221,7 @@
       "topics": [
         "open-webui"
       ],
-      "fetched_at": "2026-12-24T06:09:41.610Z"
+      "fetched_at": "2026-12-24T10:22:27.877Z"
     },
     {
       "repo": "postgres/postgres",
@@ -1245,13 +1245,13 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "Official PostgreSQL licence; pgvector uses the same PostgreSQL Licence text.",
-      "stars": 23325,
+      "stars": 23326,
       "forks": 6120,
       "archived": false,
       "pushed_at": "2026-12-24T05:19:47Z",
       "default_branch": "master",
       "topics": [],
-      "fetched_at": "2026-12-24T06:09:42.040Z"
+      "fetched_at": "2026-12-24T10:22:28.348Z"
     },
     {
       "repo": "pgvector/pgvector",
@@ -1284,7 +1284,7 @@
         "approximate-nearest-neighbor-search",
         "nearest-neighbor-search"
       ],
-      "fetched_at": "2026-12-24T06:09:42.509Z"
+      "fetched_at": "2026-12-24T10:22:28.815Z"
     },
     {
       "repo": "qdrant/qdrant",
@@ -1308,7 +1308,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 36167,
+      "stars": 36173,
       "forks": 2960,
       "archived": false,
       "pushed_at": "2026-12-24T00:00:26Z",
@@ -1323,7 +1323,7 @@
         "knn-algorithm",
         "machine-learning"
       ],
-      "fetched_at": "2026-12-24T06:09:42.939Z"
+      "fetched_at": "2026-12-24T10:22:29.315Z"
     },
     {
       "repo": "chroma-core/chroma",
@@ -1348,7 +1348,7 @@
       "classification": "github-license-metadata",
       "licence_evidence": null,
       "stars": 29940,
-      "forks": 2690,
+      "forks": 2691,
       "archived": false,
       "pushed_at": "2026-12-18T21:07:57Z",
       "default_branch": "main",
@@ -1360,7 +1360,7 @@
         "rust",
         "rust-lang"
       ],
-      "fetched_at": "2026-12-24T06:09:43.380Z"
+      "fetched_at": "2026-12-24T10:22:29.809Z"
     },
     {
       "repo": "redis/redis",
@@ -1384,8 +1384,8 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE.txt: tri-licence from Redis 8; choose (a) RSALv2, (b) SSPLv1 or (c) AGPLv3.",
-      "stars": 78011,
-      "forks": 24995,
+      "stars": 78024,
+      "forks": 24996,
       "archived": false,
       "pushed_at": "2026-12-22T08:05:22Z",
       "default_branch": "unstable",
@@ -1399,7 +1399,7 @@
         "json",
         "key-value"
       ],
-      "fetched_at": "2026-12-24T06:09:43.831Z"
+      "fetched_at": "2026-12-24T10:22:30.196Z"
     },
     {
       "repo": "valkey-io/valkey",
@@ -1423,10 +1423,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 28153,
-      "forks": 1608,
+      "stars": 28154,
+      "forks": 1609,
       "archived": false,
-      "pushed_at": "2026-12-24T02:14:37Z",
+      "pushed_at": "2026-12-24T10:02:11Z",
       "default_branch": "unstable",
       "topics": [
         "cache",
@@ -1438,7 +1438,7 @@
         "valkey",
         "valkey-client"
       ],
-      "fetched_at": "2026-12-24T06:09:44.253Z"
+      "fetched_at": "2026-12-24T10:22:30.628Z"
     },
     {
       "repo": "minio/minio",
@@ -1463,7 +1463,7 @@
       "classification": "github-license-metadata",
       "licence_evidence": null,
       "stars": 61269,
-      "forks": 8458,
+      "forks": 8463,
       "archived": true,
       "pushed_at": "2026-04-24T17:54:39Z",
       "default_branch": "master",
@@ -1477,7 +1477,7 @@
         "kubernetes",
         "multi-cloud"
       ],
-      "fetched_at": "2026-12-24T06:09:44.665Z"
+      "fetched_at": "2026-12-24T10:22:31.014Z"
     },
     {
       "repo": "moby/moby",
@@ -1501,8 +1501,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 72470,
-      "forks": 19196,
+      "stars": 72472,
+      "forks": 19194,
       "archived": false,
       "pushed_at": "2026-12-23T17:45:29Z",
       "default_branch": "master",
@@ -1512,7 +1512,7 @@
         "go",
         "golang"
       ],
-      "fetched_at": "2026-12-24T06:09:45.101Z"
+      "fetched_at": "2026-12-24T10:22:31.485Z"
     },
     {
       "repo": "docker/compose",
@@ -1536,10 +1536,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 39396,
-      "forks": 5947,
+      "stars": 39401,
+      "forks": 5946,
       "archived": false,
-      "pushed_at": "2026-12-23T09:07:35Z",
+      "pushed_at": "2026-12-24T09:07:37Z",
       "default_branch": "main",
       "topics": [
         "docker",
@@ -1548,7 +1548,7 @@
         "golang",
         "orchestration"
       ],
-      "fetched_at": "2026-12-24T06:09:45.540Z"
+      "fetched_at": "2026-12-24T10:22:31.945Z"
     },
     {
       "repo": "containers/podman",
@@ -1572,7 +1572,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 33599,
+      "stars": 33601,
       "forks": 3538,
       "archived": false,
       "pushed_at": "2026-12-23T14:15:54Z",
@@ -1584,7 +1584,7 @@
         "linux",
         "oci"
       ],
-      "fetched_at": "2026-12-24T06:09:46.284Z"
+      "fetched_at": "2026-12-24T10:22:32.634Z"
     },
     {
       "repo": "NVIDIA/nvidia-container-toolkit",
@@ -1609,12 +1609,12 @@
       "classification": "github-license-metadata",
       "licence_evidence": null,
       "stars": 4687,
-      "forks": 643,
+      "forks": 644,
       "archived": false,
       "pushed_at": "2026-12-23T17:18:18Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:09:46.768Z"
+      "fetched_at": "2026-12-24T10:22:33.067Z"
     },
     {
       "repo": "caddyserver/caddy",
@@ -1638,10 +1638,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 80419,
+      "stars": 80425,
       "forks": 5470,
       "archived": false,
-      "pushed_at": "2026-12-23T19:38:07Z",
+      "pushed_at": "2026-12-24T10:12:06Z",
       "default_branch": "master",
       "topics": [
         "acme",
@@ -1653,7 +1653,7 @@
         "http",
         "http-server"
       ],
-      "fetched_at": "2026-12-24T06:09:47.191Z"
+      "fetched_at": "2026-12-24T10:22:33.453Z"
     },
     {
       "repo": "traefik/traefik",
@@ -1677,8 +1677,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 66155,
-      "forks": 6409,
+      "stars": 66160,
+      "forks": 6416,
       "archived": false,
       "pushed_at": "2026-12-23T13:27:33Z",
       "default_branch": "master",
@@ -1692,7 +1692,7 @@
         "ingress-nginx",
         "kubernetes"
       ],
-      "fetched_at": "2026-12-24T06:09:47.603Z"
+      "fetched_at": "2026-12-24T10:22:33.884Z"
     },
     {
       "repo": "tailscale/tailscale",
@@ -1716,8 +1716,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 41542,
-      "forks": 3741,
+      "stars": 41560,
+      "forks": 3740,
       "archived": false,
       "pushed_at": "2026-12-23T01:04:22Z",
       "default_branch": "main",
@@ -1729,7 +1729,7 @@
         "vpn",
         "wireguard"
       ],
-      "fetched_at": "2026-12-24T06:09:48.055Z"
+      "fetched_at": "2026-12-24T10:22:34.379Z"
     },
     {
       "repo": "cloudflare/cloudflared",
@@ -1753,8 +1753,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 17084,
-      "forks": 1598,
+      "stars": 17085,
+      "forks": 1599,
       "archived": false,
       "pushed_at": "2026-12-22T17:39:08Z",
       "default_branch": "master",
@@ -1764,7 +1764,7 @@
         "reverse-proxy",
         "zero-trust-network-access"
       ],
-      "fetched_at": "2026-12-24T06:09:48.533Z"
+      "fetched_at": "2026-12-24T10:22:34.790Z"
     },
     {
       "repo": "comfyanonymous/ComfyUI",
@@ -1788,10 +1788,10 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 152754,
-      "forks": 18442,
+      "stars": 152792,
+      "forks": 18447,
       "archived": false,
-      "pushed_at": "2026-12-24T03:11:04Z",
+      "pushed_at": "2026-12-24T08:39:11Z",
       "default_branch": "master",
       "topics": [
         "ai",
@@ -1801,7 +1801,7 @@
         "pytorch",
         "stable-diffusion"
       ],
-      "fetched_at": "2026-12-24T06:09:49.170Z"
+      "fetched_at": "2026-12-24T10:22:35.448Z"
     },
     {
       "repo": "AUTOMATIC1111/stable-diffusion-webui",
@@ -1825,8 +1825,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 165493,
-      "forks": 30347,
+      "stars": 165495,
+      "forks": 30343,
       "archived": false,
       "pushed_at": "2026-03-02T07:00:53Z",
       "default_branch": "master",
@@ -1840,7 +1840,7 @@
         "image2image",
         "img2img"
       ],
-      "fetched_at": "2026-12-24T06:09:49.614Z"
+      "fetched_at": "2026-12-24T10:22:35.835Z"
     },
     {
       "repo": "SYSTRAN/faster-whisper",
@@ -1864,8 +1864,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 27757,
-      "forks": 2449,
+      "stars": 27761,
+      "forks": 2451,
       "archived": false,
       "pushed_at": "2026-12-21T12:13:34Z",
       "default_branch": "master",
@@ -1879,7 +1879,7 @@
         "transformer",
         "whisper"
       ],
-      "fetched_at": "2026-12-24T06:09:50.077Z"
+      "fetched_at": "2026-12-24T10:22:36.253Z"
     },
     {
       "repo": "openai/whisper",
@@ -1903,13 +1903,13 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 115417,
-      "forks": 14000,
+      "stars": 115434,
+      "forks": 14002,
       "archived": false,
       "pushed_at": "2026-08-31T17:19:19Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:09:50.561Z"
+      "fetched_at": "2026-12-24T10:22:36.697Z"
     },
     {
       "repo": "rhasspy/piper",
@@ -1943,7 +1943,7 @@
         "text-to-speech",
         "tts"
       ],
-      "fetched_at": "2026-12-24T06:09:50.978Z"
+      "fetched_at": "2026-12-24T10:22:37.115Z"
     },
     {
       "repo": "hexgrad/kokoro",
@@ -1967,13 +1967,13 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 11001,
+      "stars": 11004,
       "forks": 1282,
       "archived": false,
       "pushed_at": "2025-08-06T22:28:53Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:09:51.379Z"
+      "fetched_at": "2026-12-24T10:22:37.530Z"
     },
     {
       "repo": "FFmpeg/FFmpeg",
@@ -1997,8 +1997,8 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE.md: LGPL v2.1+ default; optional GPL parts.",
-      "stars": 70278,
-      "forks": 15136,
+      "stars": 70302,
+      "forks": 15143,
       "archived": false,
       "pushed_at": "2026-12-24T05:07:25Z",
       "default_branch": "master",
@@ -2012,7 +2012,7 @@
         "matroska",
         "mp4"
       ],
-      "fetched_at": "2026-12-24T06:09:51.849Z"
+      "fetched_at": "2026-12-24T10:22:37.916Z"
     },
     {
       "repo": "remotion-dev/remotion",
@@ -2036,17 +2036,17 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE.md: free for individuals and small companies, company licence above threshold.",
-      "stars": 81214,
-      "forks": 7179,
+      "stars": 81256,
+      "forks": 7182,
       "archived": false,
-      "pushed_at": "2026-12-23T19:45:20Z",
+      "pushed_at": "2026-12-24T10:13:18Z",
       "default_branch": "main",
       "topics": [
         "javascript",
         "react",
         "video"
       ],
-      "fetched_at": "2026-12-24T06:09:52.251Z"
+      "fetched_at": "2026-12-24T10:22:38.368Z"
     },
     {
       "repo": "modelcontextprotocol/servers",
@@ -2071,12 +2071,12 @@
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: MIT to Apache-2.0 transition; both permissive.",
       "stars": 93140,
-      "forks": 12086,
+      "forks": 12087,
       "archived": false,
       "pushed_at": "2026-12-21T03:41:25Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:09:52.704Z"
+      "fetched_at": "2026-12-24T10:22:38.839Z"
     },
     {
       "repo": "openinterpreter/open-interpreter",
@@ -2101,7 +2101,7 @@
       "classification": "github-license-metadata",
       "licence_evidence": null,
       "stars": 69124,
-      "forks": 5959,
+      "forks": 5958,
       "archived": false,
       "pushed_at": "2026-12-22T07:56:53Z",
       "default_branch": "main",
@@ -2114,7 +2114,7 @@
         "qwen",
         "rust"
       ],
-      "fetched_at": "2026-12-24T06:09:53.368Z"
+      "fetched_at": "2026-12-24T10:22:39.467Z"
     },
     {
       "repo": "git/git",
@@ -2138,8 +2138,8 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "COPYING: GPL version 2.",
-      "stars": 64898,
-      "forks": 28773,
+      "stars": 64901,
+      "forks": 28771,
       "archived": false,
       "pushed_at": "2026-12-23T22:39:10Z",
       "default_branch": "master",
@@ -2148,7 +2148,7 @@
         "hacktoberfest",
         "shell"
       ],
-      "fetched_at": "2026-12-24T06:09:53.781Z"
+      "fetched_at": "2026-12-24T10:22:39.862Z"
     },
     {
       "repo": "nodejs/node",
@@ -2172,10 +2172,10 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: MIT-style permission notice.",
-      "stars": 122554,
-      "forks": 37549,
+      "stars": 122562,
+      "forks": 37548,
       "archived": false,
-      "pushed_at": "2026-12-24T00:35:44Z",
+      "pushed_at": "2026-12-24T09:45:08Z",
       "default_branch": "main",
       "topics": [
         "javascript",
@@ -2187,7 +2187,7 @@
         "nodejs",
         "runtime"
       ],
-      "fetched_at": "2026-12-24T06:09:54.222Z"
+      "fetched_at": "2026-12-24T10:22:40.258Z"
     },
     {
       "repo": "python/cpython",
@@ -2211,13 +2211,13 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE: PSF licence history and terms.",
-      "stars": 76816,
-      "forks": 36099,
+      "stars": 76822,
+      "forks": 36101,
       "archived": false,
-      "pushed_at": "2026-12-23T20:15:34Z",
+      "pushed_at": "2026-12-24T10:06:58Z",
       "default_branch": "main",
       "topics": [],
-      "fetched_at": "2026-12-24T06:09:54.717Z"
+      "fetched_at": "2026-12-24T10:22:40.667Z"
     },
     {
       "repo": "astral-sh/uv",
@@ -2241,8 +2241,8 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 93743,
-      "forks": 3966,
+      "stars": 93746,
+      "forks": 3965,
       "archived": false,
       "pushed_at": "2026-12-24T04:26:49Z",
       "default_branch": "main",
@@ -2252,7 +2252,7 @@
         "resolver",
         "uv"
       ],
-      "fetched_at": "2026-12-24T06:09:55.133Z"
+      "fetched_at": "2026-12-24T10:22:41.057Z"
     },
     {
       "repo": "neovim/neovim",
@@ -2276,7 +2276,7 @@
       ],
       "classification": "licence-text-override",
       "licence_evidence": "LICENSE.txt: Apache 2.0 except Vim-licensed parts.",
-      "stars": 104450,
+      "stars": 104462,
       "forks": 7405,
       "archived": false,
       "pushed_at": "2026-12-24T03:15:10Z",
@@ -2290,7 +2290,7 @@
         "text-editor",
         "vim"
       ],
-      "fetched_at": "2026-12-24T06:09:55.585Z"
+      "fetched_at": "2026-12-24T10:22:41.521Z"
     },
     {
       "repo": "VSCodium/vscodium",
@@ -2314,7 +2314,7 @@
       ],
       "classification": "github-license-metadata",
       "licence_evidence": null,
-      "stars": 34609,
+      "stars": 34610,
       "forks": 1967,
       "archived": false,
       "pushed_at": "2026-12-17T00:28:41Z",
@@ -2326,7 +2326,1057 @@
         "open-source-licensing",
         "vscode"
       ],
-      "fetched_at": "2026-12-24T06:09:55.998Z"
+      "fetched_at": "2026-12-24T10:22:41.970Z"
+    },
+    {
+      "repo": "langfuse/langfuse",
+      "role": "LLM observability, tracing and evaluations",
+      "category": "observability",
+      "url": "https://github.com/langfuse/langfuse",
+      "description": "🪢 Open source AI engineering platform: AI Gateway, agent observability, evals, and prompt/skill management, built on OpenTelemetry. One open platform for every AI call and every agent. Self-host or use Langfuse Cloud.",
+      "github_license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "commercial_use": "unknown",
+      "reverse_engineering_required": true,
+      "review_required": true,
+      "obligations": [
+        "No licence metadata found; confirm terms before commercial use."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 39004,
+      "forks": 4522,
+      "archived": false,
+      "pushed_at": "2026-12-24T10:21:41Z",
+      "default_branch": "main",
+      "topics": [
+        "ai-gateway",
+        "analytics",
+        "evaluation",
+        "gateway",
+        "langchain",
+        "large-language-models",
+        "llama-index",
+        "llm"
+      ],
+      "fetched_at": "2026-12-24T10:22:42.404Z",
+      "license_snippet": {
+        "file": "LICENSE",
+        "snippet": "Copyright (c) 2023-2026 ClickHouse, Inc.\n\nPortions of this software are licensed as follows:\n\n- All content that resides under the \"ee/\", \"web/src/ee/\", \"worker/src/ee/\", and/or \"packages/shared/src/server/ee/\" directories of this repository, if these directories exist, is licensed under the license defined in \"ee/LICENSE\".\n- All third party components incorporated into the Langfuse Software are licensed under the original license provided by the owner of the applicable component.\n- Content outside of the above mentioned directories or restrictions above is available under the \"MIT Expat\" lice"
+      }
+    },
+    {
+      "repo": "Arize-ai/phoenix",
+      "role": "LLM and agent trace and eval platform",
+      "category": "observability",
+      "url": "https://github.com/Arize-ai/phoenix",
+      "description": "AI Observability & Evaluation",
+      "github_license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "commercial_use": "unknown",
+      "reverse_engineering_required": true,
+      "review_required": true,
+      "obligations": [
+        "No licence metadata found; confirm terms before commercial use."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 12789,
+      "forks": 1438,
+      "archived": false,
+      "pushed_at": "2026-12-23T22:49:47Z",
+      "default_branch": "main",
+      "topics": [
+        "agents",
+        "ai-monitoring",
+        "ai-observability",
+        "aiengineering",
+        "anthropic",
+        "datasets",
+        "evals",
+        "langchain"
+      ],
+      "fetched_at": "2026-12-24T10:22:42.985Z",
+      "license_snippet": {
+        "file": "LICENSE",
+        "snippet": "Elastic License 2.0 (ELv2)\n\n**Acceptance**\nBy using the software, you agree to all of the terms and conditions below.\n\n**Copyright License**\nThe licensor grants you a non-exclusive, royalty-free, worldwide, non-sublicensable, non-transferable license to use, copy, distribute, make available, and prepare derivative works of the software, in each case subject to the limitations and conditions below.\n\n**Limitations**\nYou may not provide the software to third parties as a hosted or managed service, where the service provides users with access to any substantial set of the features or functionality"
+      }
+    },
+    {
+      "repo": "open-telemetry/opentelemetry-collector",
+      "role": "Telemetry collection pipeline",
+      "category": "observability",
+      "url": "https://github.com/open-telemetry/opentelemetry-collector",
+      "description": "OpenTelemetry Collector",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 7924,
+      "forks": 2435,
+      "archived": false,
+      "pushed_at": "2026-12-23T23:43:38Z",
+      "default_branch": "main",
+      "topics": [
+        "metrics",
+        "monitoring",
+        "observability",
+        "open-telemetry",
+        "opentelemetry",
+        "telemetry"
+      ],
+      "fetched_at": "2026-12-24T10:22:43.522Z"
+    },
+    {
+      "repo": "prometheus/prometheus",
+      "role": "Metrics and alerting",
+      "category": "observability",
+      "url": "https://github.com/prometheus/prometheus",
+      "description": "The Prometheus monitoring system and time series database.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 68420,
+      "forks": 11185,
+      "archived": false,
+      "pushed_at": "2026-12-24T07:37:37Z",
+      "default_branch": "main",
+      "topics": [
+        "alerting",
+        "graphing",
+        "hacktoberfest",
+        "metrics",
+        "monitoring",
+        "prometheus",
+        "time-series"
+      ],
+      "fetched_at": "2026-12-24T10:22:43.965Z"
+    },
+    {
+      "repo": "grafana/grafana",
+      "role": "Dashboards",
+      "category": "observability",
+      "url": "https://github.com/grafana/grafana",
+      "description": "The open and composable observability and data visualization platform. Visualize metrics, logs, and traces from multiple sources like Prometheus, Loki, Elasticsearch, InfluxDB, Postgres and many more. ",
+      "github_license": {
+        "spdx": "AGPL-3.0",
+        "name": "GNU Affero General Public License v3.0"
+      },
+      "license": {
+        "spdx": "AGPL-3.0",
+        "name": "GNU Affero General Public License v3.0"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; copyleft or attribution obligations apply."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 78558,
+      "forks": 15118,
+      "archived": false,
+      "pushed_at": "2026-12-24T09:29:07Z",
+      "default_branch": "main",
+      "topics": [
+        "alerting",
+        "analytics",
+        "business-intelligence",
+        "dashboard",
+        "data-visualization",
+        "elasticsearch",
+        "go",
+        "grafana"
+      ],
+      "fetched_at": "2026-12-24T10:22:44.410Z"
+    },
+    {
+      "repo": "louislam/uptime-kuma",
+      "role": "Service uptime monitoring",
+      "category": "observability",
+      "url": "https://github.com/louislam/uptime-kuma",
+      "description": "A fancy self-hosted monitoring tool",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 95887,
+      "forks": 8982,
+      "archived": false,
+      "pushed_at": "2026-12-24T00:04:56Z",
+      "default_branch": "master",
+      "topics": [
+        "docker",
+        "monitor",
+        "monitoring",
+        "responsive",
+        "self-hosted",
+        "selfhosted",
+        "single-page-app",
+        "socket-io"
+      ],
+      "fetched_at": "2026-12-24T10:22:44.823Z"
+    },
+    {
+      "repo": "netdata/netdata",
+      "role": "Real-time system monitoring",
+      "category": "observability",
+      "url": "https://github.com/netdata/netdata",
+      "description": "Full-stack observability · Metrics · Logs · Traces · Flows · Topology · Infrastructure · APM · NPM · DBM · RUM · Synthetics · Cloud · AI SRE · OpenTelemetry · SNMP · NetFlow/IPFIX/sFlow · IPMI · Redfish · 2000+ integrations",
+      "github_license": {
+        "spdx": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
+      "license": {
+        "spdx": "GPL-3.0",
+        "name": "GNU General Public License v3.0"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; copyleft or attribution obligations apply."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 82030,
+      "forks": 6789,
+      "archived": false,
+      "pushed_at": "2026-12-24T10:03:59Z",
+      "default_branch": "master",
+      "topics": [
+        "ai",
+        "anomaly-detection",
+        "dashboard",
+        "data-visualization",
+        "database",
+        "devops",
+        "docker",
+        "grafana"
+      ],
+      "fetched_at": "2026-12-24T10:22:45.261Z"
+    },
+    {
+      "repo": "getsentry/sentry",
+      "role": "Error tracking",
+      "category": "observability",
+      "url": "https://github.com/getsentry/sentry",
+      "description": "Developer-first error tracking and performance monitoring",
+      "github_license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "commercial_use": "unknown",
+      "reverse_engineering_required": true,
+      "review_required": true,
+      "obligations": [
+        "No licence metadata found; confirm terms before commercial use."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 46037,
+      "forks": 5022,
+      "archived": false,
+      "pushed_at": "2026-12-24T09:41:07Z",
+      "default_branch": "master",
+      "topics": [
+        "apm",
+        "crash-reporting",
+        "crash-reports",
+        "csp-report",
+        "devops",
+        "django",
+        "error-logging",
+        "error-monitoring"
+      ],
+      "fetched_at": "2026-12-24T10:22:45.672Z",
+      "license_snippet": {
+        "file": "LICENSE.md",
+        "snippet": "# Functional Source License, Version 1.1, Apache 2.0 Future License\n\n## Abbreviation\n\nFSL-1.1-Apache-2.0\n\n## Notice\n\nCopyright 2008-2024 Functional Software, Inc. dba Sentry\n\n## Terms and Conditions\n\n### Licensor (\"We\")\n\nThe party offering the Software under these Terms and Conditions.\n\n### The Software\n\nThe \"Software\" is each version of the software that we make available under\nthese Terms and Conditions, as indicated by our inclusion of these Terms and\nConditions with the Software.\n\n### License Grant\n\nSubject to your compliance with this License Grant and the Patents,\nRedistribution and Trad"
+      }
+    },
+    {
+      "repo": "docling-project/docling",
+      "role": "Document parsing for RAG",
+      "category": "ingestion",
+      "url": "https://github.com/docling-project/docling",
+      "description": "Get your documents ready for gen AI",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 72388,
+      "forks": 5732,
+      "archived": false,
+      "pushed_at": "2026-12-24T08:22:24Z",
+      "default_branch": "main",
+      "topics": [
+        "ai",
+        "convert",
+        "document-parser",
+        "document-parsing",
+        "documents",
+        "docx",
+        "html",
+        "markdown"
+      ],
+      "fetched_at": "2026-12-24T10:22:46.371Z"
+    },
+    {
+      "repo": "Unstructured-IO/unstructured",
+      "role": "Document preprocessing for RAG",
+      "category": "ingestion",
+      "url": "https://github.com/Unstructured-IO/unstructured",
+      "description": "Convert documents to structured data effortlessly. Unstructured is open-source ETL solution for transforming complex documents into clean, structured formats for language models.  Visit our website to learn more about our enterprise grade Platform product for production grade workflows, partitioning, enrichments, chunking and embedding.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 16021,
+      "forks": 1472,
+      "archived": false,
+      "pushed_at": "2026-12-24T04:18:57Z",
+      "default_branch": "main",
+      "topics": [
+        "data-pipelines",
+        "deep-learning",
+        "document-image-analysis",
+        "document-image-processing",
+        "document-parser",
+        "document-parsing",
+        "docx",
+        "donut"
+      ],
+      "fetched_at": "2026-12-24T10:22:46.847Z"
+    },
+    {
+      "repo": "microsoft/markitdown",
+      "role": "File-to-Markdown conversion",
+      "category": "ingestion",
+      "url": "https://github.com/microsoft/markitdown",
+      "description": "Python tool for converting files and office documents to Markdown.",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 204140,
+      "forks": 15688,
+      "archived": false,
+      "pushed_at": "2026-12-14T08:12:46Z",
+      "default_branch": "main",
+      "topics": [
+        "autogen",
+        "autogen-extension",
+        "langchain",
+        "markdown",
+        "microsoft-office",
+        "openai",
+        "pdf"
+      ],
+      "fetched_at": "2026-12-24T10:22:47.261Z"
+    },
+    {
+      "repo": "infisical/infisical",
+      "role": "Secrets management",
+      "category": "security",
+      "url": "https://github.com/Infisical/infisical",
+      "description": "Infisical is the open-source platform for securing secrets, certificates, access, and AI Agents.",
+      "github_license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "commercial_use": "unknown",
+      "reverse_engineering_required": true,
+      "review_required": true,
+      "obligations": [
+        "No licence metadata found; confirm terms before commercial use."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 34460,
+      "forks": 2762,
+      "archived": false,
+      "pushed_at": "2026-12-24T09:45:44Z",
+      "default_branch": "main",
+      "topics": [
+        "acme",
+        "agents",
+        "ai-agents",
+        "certificate-management",
+        "devsecops",
+        "environment-variables",
+        "kubernetes",
+        "open-source"
+      ],
+      "fetched_at": "2026-12-24T10:22:47.659Z",
+      "license_snippet": {
+        "file": "LICENSE",
+        "snippet": "Copyright (c) 2022 Infisical Inc.\n\nPortions of this software are licensed as follows:\n\n- All content that resides under any \"ee/\" directory of this repository, if such directories exists, are licensed under the license defined in \"ee/LICENSE\".\n- All third party components incorporated into the Infisical Software are licensed under the original license provided by the owner of the applicable component.\n- Content outside of the above mentioned directories or restrictions above is available under the \"MIT Expat\" license as defined below.\n\nPermission is hereby granted, free of charge, to any perso"
+      }
+    },
+    {
+      "repo": "hashicorp/vault",
+      "role": "Secrets management",
+      "category": "security",
+      "url": "https://github.com/hashicorp/vault",
+      "description": "A tool for secrets management, encryption as a service, and privileged access management",
+      "github_license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "license": {
+        "spdx": "NOASSERTION",
+        "name": "Other"
+      },
+      "commercial_use": "unknown",
+      "reverse_engineering_required": true,
+      "review_required": true,
+      "obligations": [
+        "No licence metadata found; confirm terms before commercial use."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 36708,
+      "forks": 4863,
+      "archived": false,
+      "pushed_at": "2026-12-21T21:05:55Z",
+      "default_branch": "main",
+      "topics": [
+        "go",
+        "secrets",
+        "vault"
+      ],
+      "fetched_at": "2026-12-24T10:22:48.162Z",
+      "license_snippet": {
+        "file": "LICENSE",
+        "snippet": "License text copyright (c) 2020 MariaDB Corporation Ab, All Rights Reserved.\n\"Business Source License\" is a trademark of MariaDB Corporation Ab.\n\nParameters\n\nLicensor:             International Business Machines Corporation (IBM)\nLicensed Work:        Vault Version 1.15.0 or later. The Licensed Work is (c) 2024\n                      IBM Corp.\nAdditional Use Grant: You may make production use of the Licensed Work, provided\n                      Your use does not include offering the Licensed Work to third\n                      parties on a hosted or embedded basis in order to compete with \n    "
+      }
+    },
+    {
+      "repo": "renovatebot/renovate",
+      "role": "Automated dependency updates",
+      "category": "ops",
+      "url": "https://github.com/renovatebot/renovate",
+      "description": "Home of the Mend Renovate CLI: Cross-platform Dependency Automation by Mend.io",
+      "github_license": {
+        "spdx": "AGPL-3.0",
+        "name": "GNU Affero General Public License v3.0"
+      },
+      "license": {
+        "spdx": "AGPL-3.0",
+        "name": "GNU Affero General Public License v3.0"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; copyleft or attribution obligations apply."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 23638,
+      "forks": 3557,
+      "archived": false,
+      "pushed_at": "2026-12-24T10:21:12Z",
+      "default_branch": "main",
+      "topics": [
+        "azure-devops",
+        "bitbucket",
+        "dependencies",
+        "dependencies-checking",
+        "dependency-manager",
+        "github",
+        "gitlab",
+        "npm"
+      ],
+      "fetched_at": "2026-12-24T10:22:48.686Z"
+    },
+    {
+      "repo": "containrrr/watchtower",
+      "role": "Container image auto-updates",
+      "category": "ops",
+      "url": "https://github.com/containrrr/watchtower",
+      "description": "A process for automating Docker container base image updates. ",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 24551,
+      "forks": 1161,
+      "archived": true,
+      "pushed_at": "2025-12-17T14:44:11Z",
+      "default_branch": "main",
+      "topics": [
+        "automation",
+        "continuous-delivery",
+        "devops",
+        "docker",
+        "hacktoberfest",
+        "notifications",
+        "receive-notifications",
+        "registry"
+      ],
+      "fetched_at": "2026-12-24T10:22:49.126Z"
+    },
+    {
+      "repo": "crazy-max/diun",
+      "role": "Container update notifications",
+      "category": "ops",
+      "url": "https://github.com/crazy-max/diun",
+      "description": "Receive notifications when an image is updated on a Docker registry",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 5190,
+      "forks": 172,
+      "archived": false,
+      "pushed_at": "2026-12-13T18:28:43Z",
+      "default_branch": "master",
+      "topics": [
+        "automation",
+        "discord",
+        "docker",
+        "golang",
+        "gotify",
+        "kubernetes",
+        "manifest",
+        "nomad"
+      ],
+      "fetched_at": "2026-12-24T10:22:49.565Z"
+    },
+    {
+      "repo": "aquasecurity/trivy",
+      "role": "Vulnerability and misconfiguration scanning",
+      "category": "ops",
+      "url": "https://github.com/aquasecurity/trivy",
+      "description": "Find vulnerabilities, misconfigurations, secrets, SBOM in containers, Kubernetes, code repositories, clouds and more",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 41344,
+      "forks": 1125,
+      "archived": false,
+      "pushed_at": "2026-12-24T10:16:12Z",
+      "default_branch": "main",
+      "topics": [
+        "containers",
+        "devsecops",
+        "docker",
+        "go",
+        "golang",
+        "hacktoberfest",
+        "iac",
+        "infrastructure-as-code"
+      ],
+      "fetched_at": "2026-12-24T10:22:49.978Z"
+    },
+    {
+      "repo": "restic/restic",
+      "role": "Encrypted backups",
+      "category": "ops",
+      "url": "https://github.com/restic/restic",
+      "description": "Fast, secure, efficient backup program",
+      "github_license": {
+        "spdx": "BSD-2-Clause",
+        "name": "BSD 2-Clause \"Simplified\" License"
+      },
+      "license": {
+        "spdx": "BSD-2-Clause",
+        "name": "BSD 2-Clause \"Simplified\" License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 38151,
+      "forks": 2069,
+      "archived": false,
+      "pushed_at": "2026-12-24T01:42:36Z",
+      "default_branch": "master",
+      "topics": [
+        "backup",
+        "dedupe",
+        "deduplication",
+        "go",
+        "restic",
+        "secure-by-default"
+      ],
+      "fetched_at": "2026-12-24T10:22:50.387Z"
+    },
+    {
+      "repo": "kopia/kopia",
+      "role": "Encrypted backups",
+      "category": "ops",
+      "url": "https://github.com/kopia/kopia",
+      "description": "Cross-platform backup tool for Windows, macOS & Linux with fast, incremental backups, client-side end-to-end encryption, compression and data deduplication. CLI and GUI included.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 15171,
+      "forks": 862,
+      "archived": false,
+      "pushed_at": "2026-12-23T18:43:38Z",
+      "default_branch": "master",
+      "topics": [
+        "backup",
+        "cloud",
+        "deduplication",
+        "encryption",
+        "google-cloud-storage"
+      ],
+      "fetched_at": "2026-12-24T10:22:50.790Z"
+    },
+    {
+      "repo": "apify/crawlee",
+      "role": "Web scraping and browser automation",
+      "category": "agent",
+      "url": "https://github.com/apify/crawlee",
+      "description": "Crawlee—A web scraping and browser automation library for Node.js to build reliable crawlers. In JavaScript and TypeScript. Extract data for AI, LLMs, RAG, or GPTs. Download HTML, PDF, JPG, PNG, and other files from websites. Works with Puppeteer, Playwright, Cheerio, JSDOM, and raw HTTP. Both headful and headless mode. With proxy rotation.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 26833,
+      "forks": 1825,
+      "archived": false,
+      "pushed_at": "2026-12-23T16:18:17Z",
+      "default_branch": "master",
+      "topics": [
+        "apify",
+        "automation",
+        "crawler",
+        "crawling",
+        "headless",
+        "headless-chrome",
+        "javascript",
+        "nodejs"
+      ],
+      "fetched_at": "2026-12-24T10:22:51.190Z"
+    },
+    {
+      "repo": "mendableai/firecrawl",
+      "role": "Web crawling to Markdown",
+      "category": "agent",
+      "url": "https://github.com/firecrawl/firecrawl",
+      "description": "Firecrawl is the knowledge infrastructure to make your agents smarter. It connects your agents to the web, and to Alexandria, our library of everything else.",
+      "github_license": {
+        "spdx": "AGPL-3.0",
+        "name": "GNU Affero General Public License v3.0"
+      },
+      "license": {
+        "spdx": "AGPL-3.0",
+        "name": "GNU Affero General Public License v3.0"
+      },
+      "commercial_use": "allowed-with-obligations",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; copyleft or attribution obligations apply."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 223583,
+      "forks": 11659,
+      "archived": false,
+      "pushed_at": "2026-12-24T09:04:36Z",
+      "default_branch": "main",
+      "topics": [
+        "ai",
+        "ai-agents",
+        "ai-crawler",
+        "ai-scraping",
+        "ai-search",
+        "crawler",
+        "data-extraction",
+        "html-to-markdown"
+      ],
+      "fetched_at": "2026-12-24T10:22:51.924Z"
+    },
+    {
+      "repo": "browserbase/stagehand",
+      "role": "Browser automation SDK for agents",
+      "category": "agent",
+      "url": "https://github.com/browserbase/stagehand",
+      "description": "The SDK to extract data and interact with any site on the web. Get started with Claude Code, Codex, Eve, Mastra, and more.",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 26412,
+      "forks": 1892,
+      "archived": false,
+      "pushed_at": "2026-12-23T21:04:38Z",
+      "default_branch": "main",
+      "topics": [
+        "agents",
+        "ai",
+        "ai-agents",
+        "browser-agent",
+        "browser-automation",
+        "cdp",
+        "cloud-browser",
+        "data-extraction"
+      ],
+      "fetched_at": "2026-12-24T10:22:52.357Z"
+    },
+    {
+      "repo": "open-webui/open-terminal",
+      "role": "Open WebUI terminal and agent action layer",
+      "category": "agent",
+      "url": "https://github.com/open-webui/open-terminal",
+      "description": "A remote machine API 👾",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 3807,
+      "forks": 356,
+      "archived": false,
+      "pushed_at": "2026-12-18T00:30:30Z",
+      "default_branch": "main",
+      "topics": [
+        "agentic-ai",
+        "ai",
+        "ai-agents",
+        "ai-tools",
+        "open-webui"
+      ],
+      "fetched_at": "2026-12-24T10:22:52.794Z"
+    },
+    {
+      "repo": "promptfoo/promptfoo",
+      "role": "Prompt and agent evaluation",
+      "category": "evals",
+      "url": "https://github.com/promptfoo/promptfoo",
+      "description": "Test your prompts, agents, and RAGs. Red teaming/pentesting/vulnerability scanning for AI. Compare performance of GPT, Claude, Gemini, DeepSeek, and more. Simple declarative configs with command line and CI/CD integration.  Used by OpenAI and Anthropic.",
+      "github_license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "license": {
+        "spdx": "MIT",
+        "name": "MIT License"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 28796,
+      "forks": 3124,
+      "archived": false,
+      "pushed_at": "2026-12-24T06:20:35Z",
+      "default_branch": "main",
+      "topics": [
+        "ci",
+        "ci-cd",
+        "cicd",
+        "evaluation",
+        "evaluation-framework",
+        "llm",
+        "llm-eval",
+        "llm-evaluation"
+      ],
+      "fetched_at": "2026-12-24T10:22:53.234Z"
+    },
+    {
+      "repo": "unslothai/unsloth",
+      "role": "Fast LoRA and QLoRA fine-tuning",
+      "category": "training",
+      "url": "https://github.com/unslothai/unsloth",
+      "description": "Run and train LLMs and diffusion models locally. Supports GGUF, MLX, Qwen4, DeepSeek-V4.1, Gemma 4, FLUX and more.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 85086,
+      "forks": 7979,
+      "archived": false,
+      "pushed_at": "2026-12-24T10:22:49Z",
+      "default_branch": "main",
+      "topics": [
+        "agent",
+        "ai",
+        "chatgpt",
+        "deepseek",
+        "fine-tuning",
+        "gemma",
+        "image-generation",
+        "llama"
+      ],
+      "fetched_at": "2026-12-24T10:22:53.695Z"
+    },
+    {
+      "repo": "axolotl-ai-cloud/axolotl",
+      "role": "Fine-tuning framework",
+      "category": "training",
+      "url": "https://github.com/axolotl-ai-cloud/axolotl",
+      "description": "Go ahead and axolotl questions",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 12823,
+      "forks": 1510,
+      "archived": false,
+      "pushed_at": "2026-12-23T10:05:37Z",
+      "default_branch": "main",
+      "topics": [
+        "fine-tuning",
+        "llm"
+      ],
+      "fetched_at": "2026-12-24T10:22:54.158Z"
+    },
+    {
+      "repo": "mlflow/mlflow",
+      "role": "Experiment tracking and model registry",
+      "category": "training",
+      "url": "https://github.com/mlflow/mlflow",
+      "description": "The open source AI engineering platform for agents, LLMs, and ML models. MLflow enables teams of all sizes to debug, evaluate, monitor, and optimize production-quality AI applications while controlling costs and managing access to models and data.",
+      "github_license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "license": {
+        "spdx": "Apache-2.0",
+        "name": "Apache License 2.0"
+      },
+      "commercial_use": "allowed",
+      "reverse_engineering_required": false,
+      "review_required": false,
+      "obligations": [
+        "Commercial use allowed; keep attribution and notice text where the licence requires it."
+      ],
+      "classification": "github-license-metadata",
+      "licence_evidence": null,
+      "stars": 30005,
+      "forks": 6822,
+      "archived": false,
+      "pushed_at": "2026-12-24T10:13:14Z",
+      "default_branch": "master",
+      "topics": [
+        "agentops",
+        "agents",
+        "ai",
+        "ai-governance",
+        "apache-spark",
+        "evaluation",
+        "langchain",
+        "llm-evaluation"
+      ],
+      "fetched_at": "2026-12-24T10:22:54.547Z"
     }
   ]
 }
