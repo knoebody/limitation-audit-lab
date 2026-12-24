@@ -1,6 +1,6 @@
 # Red-team image reference checks
 
-Generated: 2026-12-24T10:26:38Z
+Generated: 2026-12-24T10:31:01Z
 
 | Image | Result | Digest / details |
 |---|---|---|
@@ -20,8 +20,8 @@ Testing whether a container can reach a host listener bound to 127.0.0.1 versus 
 25f1d6b1951a: Pulling fs layer
 25f1d6b1951a: Download complete
 3a030ca3f633: Download complete
-25f1d6b1951a: Pull complete
 d4050d56ebf2: Download complete
+25f1d6b1951a: Pull complete
 Digest: sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc
 Status: Downloaded newer image for alpine:3.20
 wget: can't connect to remote host (172.17.0.1): Connection refused
