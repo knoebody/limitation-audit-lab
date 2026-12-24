@@ -1,8 +1,8 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-24T10:37:11.984Z",
-  "started_utc": "2026-12-24T10:35:41.039Z",
-  "elapsed_ms": 90945,
+  "generated_utc": "2026-12-24T11:24:32.279Z",
+  "started_utc": "2026-12-24T11:23:06.933Z",
+  "elapsed_ms": 85346,
   "scope": "Connectable software, services, skills, harnesses, MCP servers and models discovered by the capability sweep.",
   "coverage": {
     "github_queries": [
@@ -110,7 +110,7 @@
     "spdx": {
       "ok": true,
       "status": 200,
-      "ms": 873,
+      "ms": 611,
       "bytes": 339359,
       "total": 740,
       "noncommercial_like": 25,
@@ -154,7 +154,7 @@
         "name": "gh",
         "args": "api rate_limit",
         "ok": true,
-        "out": "{\"resources\":{\"core\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798112141},\"search\":{\"limit\":30,\"used\":0,\"remaining\":30,\"reset\":1798108601},\"graphql\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798112141},\"integration_manifest\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798112141},\"source_import\":{\"limit\":100,\"used\":0,\"remaining\":100,\"reset\":1798108601},\"code_scanning_autofix\":{\"limit\":10,\"used\":0,\"remaining\":10,\"reset\":1798108601},\"actions_runner_registration\":{\"limit\":10000,\"used\":0,\"remaining\":10000,\"reset\":1798112141},\"scim\":{\"limit\":15000,\"used\":0,\"remaining\":15000,\"reset"
+        "out": "{\"resources\":{\"core\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798114987},\"search\":{\"limit\":30,\"used\":0,\"remaining\":30,\"reset\":1798111447},\"graphql\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798114987},\"integration_manifest\":{\"limit\":5000,\"used\":0,\"remaining\":5000,\"reset\":1798114987},\"source_import\":{\"limit\":100,\"used\":0,\"remaining\":100,\"reset\":1798111447},\"code_scanning_autofix\":{\"limit\":10,\"used\":0,\"remaining\":10,\"reset\":1798111447},\"actions_runner_registration\":{\"limit\":10000,\"used\":0,\"remaining\":10000,\"reset\":1798114987},\"scim\":{\"limit\":15000,\"used\":0,\"remaining\":15000,\"reset"
       },
       {
         "name": "python3",
@@ -181,43 +181,43 @@
         "samples": 1,
         "ok": 1,
         "failed": 0,
-        "avg_ms": 873,
-        "max_ms": 873,
+        "avg_ms": 611,
+        "max_ms": 611,
         "avg_bytes": 339359
       },
       "github-search": {
         "samples": 12,
         "ok": 12,
         "failed": 0,
-        "avg_ms": 527,
-        "max_ms": 641,
+        "avg_ms": 512,
+        "max_ms": 615,
         "avg_bytes": 68583
       },
       "npm-search": {
         "samples": 6,
         "ok": 6,
         "failed": 0,
-        "avg_ms": 182,
-        "max_ms": 363,
-        "avg_bytes": 13739
+        "avg_ms": 425,
+        "max_ms": 637,
+        "avg_bytes": 13737
       },
       "services-lookup": {
         "samples": 12,
         "ok": 12,
         "failed": 0,
-        "avg_ms": 2925,
-        "max_ms": 4877,
-        "avg_bytes": 607
+        "avg_ms": 2387,
+        "max_ms": 4441,
+        "avg_bytes": 518
       }
     },
     "samples": [
       {
         "source": "spdx-license-list",
-        "at": "2026-12-24T10:35:42.633Z",
+        "at": "2026-12-24T11:23:08.100Z",
         "url": "https://spdx.org/licenses/licenses.json",
         "ok": true,
         "status": 200,
-        "ms": 873,
+        "ms": 611,
         "bytes": 339359,
         "rate": {
           "limit": null,
@@ -228,192 +228,192 @@
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:35:43.230Z",
+        "at": "2026-12-24T11:23:08.710Z",
         "url": "https://api.github.com/search/repositories?q=rea%20reverse%20engineering&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 595,
+        "ms": 608,
         "bytes": 71611,
         "rate": {
           "limit": "30",
           "remaining": "29",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "1"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:35:45.880Z",
+        "at": "2026-12-24T11:23:11.334Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Area&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 447,
+        "ms": 422,
         "bytes": 70537,
         "rate": {
           "limit": "30",
           "remaining": "28",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "2"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:35:48.571Z",
+        "at": "2026-12-24T11:23:14.010Z",
         "url": "https://api.github.com/search/repositories?q=reverse%20engineering%20cli&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 489,
+        "ms": 474,
         "bytes": 66310,
         "rate": {
           "limit": "30",
           "remaining": "27",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "3"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:35:51.292Z",
+        "at": "2026-12-24T11:23:16.641Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Areverse-engineering%20cli&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 520,
+        "ms": 430,
         "bytes": 68635,
         "rate": {
           "limit": "30",
           "remaining": "26",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "4"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:35:54.042Z",
+        "at": "2026-12-24T11:23:19.322Z",
         "url": "https://api.github.com/search/repositories?q=cli%20in%3Aname%20stars%3A%3E3000&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 549,
+        "ms": 480,
         "bytes": 65087,
         "rate": {
           "limit": "30",
           "remaining": "25",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "5"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:35:56.711Z",
+        "at": "2026-12-24T11:23:22.011Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Aagent-skills&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 468,
+        "ms": 488,
         "bytes": 67200,
         "rate": {
           "limit": "30",
           "remaining": "24",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "6"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:35:59.379Z",
+        "at": "2026-12-24T11:23:24.665Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Aclaude-skills&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 468,
+        "ms": 453,
         "bytes": 70700,
         "rate": {
           "limit": "30",
           "remaining": "23",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "7"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:36:02.161Z",
+        "at": "2026-12-24T11:23:27.482Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Amcp&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 581,
+        "ms": 615,
         "bytes": 67650,
         "rate": {
           "limit": "30",
           "remaining": "22",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "8"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:36:04.881Z",
+        "at": "2026-12-24T11:23:30.290Z",
         "url": "https://api.github.com/search/repositories?q=topic%3Amodel-context-protocol&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 518,
+        "ms": 607,
         "bytes": 69967,
         "rate": {
           "limit": "30",
           "remaining": "21",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "9"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:36:07.593Z",
+        "at": "2026-12-24T11:23:32.961Z",
         "url": "https://api.github.com/search/repositories?q=llm%20harness&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 511,
+        "ms": 470,
         "bytes": 68387,
         "rate": {
           "limit": "30",
           "remaining": "20",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "10"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:36:10.328Z",
+        "at": "2026-12-24T11:23:35.670Z",
         "url": "https://api.github.com/search/repositories?q=agent%20harness&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 534,
+        "ms": 508,
         "bytes": 68662,
         "rate": {
           "limit": "30",
           "remaining": "19",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "11"
         }
       },
       {
         "source": "github-search",
-        "at": "2026-12-24T10:36:13.170Z",
+        "at": "2026-12-24T11:23:38.464Z",
         "url": "https://api.github.com/search/repositories?q=ai%20model%20gateway&sort=stars&order=desc&per_page=12",
         "ok": true,
         "status": 200,
-        "ms": 641,
+        "ms": 593,
         "bytes": 68249,
         "rate": {
           "limit": "30",
           "remaining": "18",
-          "reset": "1798108602",
+          "reset": "1798111448",
           "used": "12"
         }
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T10:36:15.515Z",
+        "at": "2026-12-24T11:23:41.301Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=reverse%20engineering%20cli&size=12",
         "ok": true,
         "status": 200,
-        "ms": 145,
-        "bytes": 12942,
+        "ms": 637,
+        "bytes": 12936,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -423,11 +423,11 @@
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T10:36:16.229Z",
+        "at": "2026-12-24T11:23:42.408Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=rea%20reverse%20engineering&size=12",
         "ok": true,
         "status": 200,
-        "ms": 113,
+        "ms": 506,
         "bytes": 13132,
         "rate": {
           "limit": null,
@@ -438,11 +438,11 @@
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T10:36:17.193Z",
+        "at": "2026-12-24T11:23:43.305Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=mcp%20server&size=12",
         "ok": true,
         "status": 200,
-        "ms": 363,
+        "ms": 297,
         "bytes": 16409,
         "rate": {
           "limit": null,
@@ -453,12 +453,12 @@
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T10:36:17.904Z",
+        "at": "2026-12-24T11:23:44.279Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=agent%20skills&size=12",
         "ok": true,
         "status": 200,
-        "ms": 111,
-        "bytes": 13104,
+        "ms": 374,
+        "bytes": 13102,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -468,12 +468,12 @@
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T10:36:18.779Z",
+        "at": "2026-12-24T11:23:45.370Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=llm%20harness&size=12",
         "ok": true,
         "status": 200,
-        "ms": 275,
-        "bytes": 12306,
+        "ms": 491,
+        "bytes": 12304,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -483,12 +483,12 @@
       },
       {
         "source": "npm-search",
-        "at": "2026-12-24T10:36:19.464Z",
+        "at": "2026-12-24T11:23:46.213Z",
         "url": "https://registry.npmjs.org/-/v1/search?text=ai%20model%20gateway&size=12",
         "ok": true,
         "status": 200,
-        "ms": 85,
-        "bytes": 14539,
+        "ms": 242,
+        "bytes": 14537,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -498,12 +498,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:36:23.742Z",
+        "at": "2026-12-24T11:23:49.586Z",
         "url": "https://api.milq.ai/freemilk/services?q=database",
         "ok": true,
         "status": 200,
-        "ms": 3678,
-        "bytes": 574,
+        "ms": 2774,
+        "bytes": 528,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -513,11 +513,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:36:26.862Z",
+        "at": "2026-12-24T11:23:52.530Z",
         "url": "https://api.milq.ai/freemilk/services?q=email",
         "ok": true,
         "status": 200,
-        "ms": 1719,
+        "ms": 1543,
         "bytes": 64,
         "rate": {
           "limit": null,
@@ -528,12 +528,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:36:33.000Z",
+        "at": "2026-12-24T11:23:58.371Z",
         "url": "https://api.milq.ai/freemilk/services?q=payments",
         "ok": true,
         "status": 200,
-        "ms": 4739,
-        "bytes": 1467,
+        "ms": 4441,
+        "bytes": 1649,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -543,12 +543,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:36:38.681Z",
+        "at": "2026-12-24T11:24:03.457Z",
         "url": "https://api.milq.ai/freemilk/services?q=authentication",
         "ok": true,
         "status": 200,
-        "ms": 4280,
-        "bytes": 948,
+        "ms": 3685,
+        "bytes": 575,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -558,12 +558,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:36:41.288Z",
+        "at": "2026-12-24T11:24:07.053Z",
         "url": "https://api.milq.ai/freemilk/services?q=file%20storage",
         "ok": true,
         "status": 200,
-        "ms": 1207,
-        "bytes": 957,
+        "ms": 2195,
+        "bytes": 931,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -573,12 +573,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:36:44.206Z",
+        "at": "2026-12-24T11:24:11.582Z",
         "url": "https://api.milq.ai/freemilk/services?q=ai%20api",
         "ok": true,
         "status": 200,
-        "ms": 1518,
-        "bytes": 1379,
+        "ms": 3128,
+        "bytes": 871,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -588,12 +588,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:36:50.484Z",
+        "at": "2026-12-24T11:24:16.013Z",
         "url": "https://api.milq.ai/freemilk/services?q=search",
         "ok": true,
         "status": 200,
-        "ms": 4877,
-        "bytes": 812,
+        "ms": 3030,
+        "bytes": 555,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -603,11 +603,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:36:54.426Z",
+        "at": "2026-12-24T11:24:18.819Z",
         "url": "https://api.milq.ai/freemilk/services?q=maps",
         "ok": true,
         "status": 200,
-        "ms": 2542,
+        "ms": 1405,
         "bytes": 64,
         "rate": {
           "limit": null,
@@ -618,11 +618,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:36:58.297Z",
+        "at": "2026-12-24T11:24:21.792Z",
         "url": "https://api.milq.ai/freemilk/services?q=analytics",
         "ok": true,
         "status": 200,
-        "ms": 2471,
+        "ms": 1573,
         "bytes": 64,
         "rate": {
           "limit": null,
@@ -633,11 +633,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:37:01.899Z",
+        "at": "2026-12-24T11:24:24.633Z",
         "url": "https://api.milq.ai/freemilk/services?q=messaging",
         "ok": true,
         "status": 200,
-        "ms": 2201,
+        "ms": 1440,
         "bytes": 64,
         "rate": {
           "limit": null,
@@ -648,12 +648,12 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:37:07.036Z",
+        "at": "2026-12-24T11:24:28.005Z",
         "url": "https://api.milq.ai/freemilk/services?q=scheduling",
         "ok": true,
         "status": 200,
-        "ms": 3736,
-        "bytes": 825,
+        "ms": 1971,
+        "bytes": 790,
         "rate": {
           "limit": null,
           "remaining": null,
@@ -663,11 +663,11 @@
       },
       {
         "source": "services-lookup",
-        "at": "2026-12-24T10:37:10.571Z",
+        "at": "2026-12-24T11:24:30.864Z",
         "url": "https://api.milq.ai/freemilk/services?q=weather",
         "ok": true,
         "status": 200,
-        "ms": 2134,
+        "ms": 1458,
         "bytes": 64,
         "rate": {
           "limit": null,
@@ -721,8 +721,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 509402,
-          "forks": 121246,
+          "stars": 509427,
+          "forks": 121248,
           "size_kb": 402554,
           "open_issues": 1242,
           "language": "TypeScript"
@@ -778,10 +778,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 327649,
-          "forks": 47790,
+          "stars": 327660,
+          "forks": 47791,
           "size_kb": 69248,
-          "open_issues": 250,
+          "open_issues": 251,
           "language": "JavaScript"
         }
       },
@@ -835,8 +835,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 219071,
-          "forks": 12963,
+          "stars": 219084,
+          "forks": 12967,
           "size_kb": 14333,
           "open_issues": 467,
           "language": "JavaScript"
@@ -892,10 +892,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 215325,
-          "forks": 61978,
-          "size_kb": 1076296,
-          "open_issues": 1168,
+          "stars": 215334,
+          "forks": 61976,
+          "size_kb": 1076292,
+          "open_issues": 1164,
           "language": "TypeScript"
         }
       },
@@ -949,8 +949,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 211487,
-          "forks": 24677,
+          "stars": 211503,
+          "forks": 24676,
           "size_kb": 6714,
           "open_issues": 1673,
           "language": "Python"
@@ -1006,10 +1006,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 188706,
+          "stars": 188705,
           "forks": 45753,
-          "size_kb": 765456,
-          "open_issues": 881,
+          "size_kb": 764401,
+          "open_issues": 875,
           "language": "Python"
         }
       },
@@ -1063,8 +1063,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 164513,
-          "forks": 15899,
+          "stars": 164526,
+          "forks": 15901,
           "size_kb": 40932,
           "open_issues": 2060,
           "language": "Python"
@@ -1120,7 +1120,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 163700,
+          "stars": 163704,
           "forks": 10607,
           "size_kb": 145194,
           "open_issues": 816,
@@ -1177,8 +1177,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 163637,
-          "forks": 25960,
+          "stars": 163641,
+          "forks": 25961,
           "size_kb": 848689,
           "open_issues": 1724,
           "language": "Python"
@@ -1234,10 +1234,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 161917,
-          "forks": 23459,
+          "stars": 161921,
+          "forks": 23460,
           "size_kb": 1096919,
-          "open_issues": 284,
+          "open_issues": 285,
           "language": "Svelte"
         }
       },
@@ -1291,7 +1291,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 159985,
+          "stars": 159987,
           "forks": 46044,
           "size_kb": 187113,
           "open_issues": 8,
@@ -1348,10 +1348,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 145601,
-          "forks": 21512,
+          "stars": 145606,
+          "forks": 21513,
           "size_kb": 351005,
-          "open_issues": 78,
+          "open_issues": 77,
           "language": "TypeScript"
         }
       },
@@ -1405,7 +1405,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 133092,
+          "stars": 133100,
           "forks": 9051,
           "size_kb": 196510,
           "open_issues": 58,
@@ -1462,10 +1462,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 130374,
+          "stars": 130383,
           "forks": 7975,
           "size_kb": 1010456,
-          "open_issues": 70,
+          "open_issues": 71,
           "language": "Rust"
         }
       },
@@ -1519,10 +1519,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 126560,
+          "stars": 126564,
           "forks": 13163,
           "size_kb": 1726,
-          "open_issues": 136,
+          "open_issues": 138,
           "language": "JavaScript"
         }
       },
@@ -1576,7 +1576,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 124250,
+          "stars": 124254,
           "forks": 13952,
           "size_kb": 44077,
           "open_issues": 623,
@@ -1633,10 +1633,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 124058,
-          "forks": 20719,
-          "size_kb": 681557,
-          "open_issues": 6934,
+          "stars": 124065,
+          "forks": 20721,
+          "size_kb": 681513,
+          "open_issues": 6935,
           "language": "TypeScript"
         }
       },
@@ -1690,10 +1690,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 124002,
-          "forks": 10939,
-          "size_kb": 1247928,
-          "open_issues": 124,
+          "stars": 124004,
+          "forks": 10942,
+          "size_kb": 1248055,
+          "open_issues": 127,
           "language": "TypeScript"
         }
       },
@@ -1747,8 +1747,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 123331,
-          "forks": 11211,
+          "stars": 123339,
+          "forks": 11214,
           "size_kb": 3517,
           "open_issues": 259,
           "language": "Python"
@@ -1804,8 +1804,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 113806,
-          "forks": 7817,
+          "stars": 113813,
+          "forks": 7819,
           "size_kb": 1707124,
           "open_issues": 419,
           "language": "JavaScript"
@@ -1861,10 +1861,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 113356,
+          "stars": 113359,
           "forks": 12680,
-          "size_kb": 3668676,
-          "open_issues": 1647,
+          "size_kb": 3668782,
+          "open_issues": 1640,
           "language": "TypeScript"
         }
       },
@@ -1918,8 +1918,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 113171,
-          "forks": 10670,
+          "stars": 113188,
+          "forks": 10672,
           "size_kb": 600539,
           "open_issues": 328,
           "language": "TypeScript"
@@ -1975,7 +1975,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 110219,
+          "stars": 110221,
           "forks": 15202,
           "size_kb": 106677,
           "open_issues": 912,
@@ -2032,7 +2032,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 97516,
+          "stars": 97519,
           "forks": 8263,
           "size_kb": 37746,
           "open_issues": 336,
@@ -2089,10 +2089,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 90394,
-          "forks": 16343,
-          "size_kb": 184706,
-          "open_issues": 848,
+          "stars": 90401,
+          "forks": 16346,
+          "size_kb": 185387,
+          "open_issues": 860,
           "language": "JavaScript"
         }
       },
@@ -2146,8 +2146,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 87222,
-          "forks": 7757,
+          "stars": 87233,
+          "forks": 7758,
           "size_kb": 63209,
           "open_issues": 42,
           "language": "Python"
@@ -2204,9 +2204,9 @@
         "measured": false,
         "observed": {
           "stars": 86755,
-          "forks": 12371,
+          "forks": 12372,
           "size_kb": 132082,
-          "open_issues": 1178,
+          "open_issues": 1176,
           "language": "Python"
         }
       },
@@ -2260,7 +2260,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 85097,
+          "stars": 85098,
           "forks": 9994,
           "size_kb": 764042,
           "open_issues": 691,
@@ -2317,8 +2317,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 84040,
-          "forks": 15192,
+          "stars": 84041,
+          "forks": 15193,
           "size_kb": 213666,
           "open_issues": 90,
           "language": "Python"
@@ -2431,7 +2431,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 75680,
+          "stars": 75687,
           "forks": 6832,
           "size_kb": 42161,
           "open_issues": 445,
@@ -2488,10 +2488,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 74056,
-          "forks": 3007,
+          "stars": 74152,
+          "forks": 3018,
           "size_kb": 1212766,
-          "open_issues": 2051,
+          "open_issues": 2054,
           "language": "Dart"
         }
       },
@@ -2545,7 +2545,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 72328,
+          "stars": 72330,
           "forks": 8231,
           "size_kb": 640732,
           "open_issues": 1920,
@@ -2603,9 +2603,9 @@
         "measured": false,
         "observed": {
           "stars": 71631,
-          "forks": 5860,
+          "forks": 5859,
           "size_kb": 1226966,
-          "open_issues": 2500,
+          "open_issues": 2501,
           "language": "TypeScript"
         }
       },
@@ -2659,7 +2659,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 68207,
+          "stars": 68212,
           "forks": 10223,
           "size_kb": 8945,
           "open_issues": 83,
@@ -2716,8 +2716,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 67635,
-          "forks": 3994,
+          "stars": 67639,
+          "forks": 3995,
           "size_kb": 948,
           "open_issues": 51,
           "language": "Python"
@@ -2773,7 +2773,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 61596,
+          "stars": 61603,
           "forks": 5361,
           "size_kb": 471790,
           "open_issues": 130,
@@ -2830,7 +2830,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 61228,
+          "stars": 61230,
           "forks": 9375,
           "size_kb": 75335,
           "open_issues": 261,
@@ -2887,8 +2887,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 60612,
-          "forks": 4686,
+          "stars": 60627,
+          "forks": 4688,
           "size_kb": 63846,
           "open_issues": 309,
           "language": "Go"
@@ -2944,7 +2944,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 59782,
+          "stars": 59784,
           "forks": 4147,
           "size_kb": 222,
           "open_issues": 4,
@@ -3001,7 +3001,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 54139,
+          "stars": 54141,
           "forks": 13262,
           "size_kb": 104931,
           "open_issues": 1325,
@@ -3058,10 +3058,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 51755,
+          "stars": 51756,
           "forks": 9531,
-          "size_kb": 23037987,
-          "open_issues": 12271,
+          "size_kb": 23053803,
+          "open_issues": 12270,
           "language": "C++"
         }
       },
@@ -3115,10 +3115,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 51195,
-          "forks": 18461,
+          "stars": 51222,
+          "forks": 18469,
           "size_kb": 39657,
-          "open_issues": 267,
+          "open_issues": 274,
           "language": "Go"
         }
       },
@@ -3175,7 +3175,7 @@
           "stars": 50970,
           "forks": 8849,
           "size_kb": 159791,
-          "open_issues": 653,
+          "open_issues": 655,
           "language": "Python"
         }
       },
@@ -3229,7 +3229,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 50339,
+          "stars": 50340,
           "forks": 4180,
           "size_kb": 417323,
           "open_issues": 519,
@@ -3286,7 +3286,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 48486,
+          "stars": 48488,
           "forks": 10498,
           "size_kb": 35139,
           "open_issues": 91,
@@ -3343,7 +3343,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 47767,
+          "stars": 47769,
           "forks": 9488,
           "size_kb": 85388,
           "open_issues": 1182,
@@ -3457,7 +3457,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 43306,
+          "stars": 43307,
           "forks": 4251,
           "size_kb": 457499,
           "open_issues": 327,
@@ -3514,7 +3514,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 41139,
+          "stars": 41144,
           "forks": 5141,
           "size_kb": 50725,
           "open_issues": 5,
@@ -3571,8 +3571,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 41058,
-          "forks": 3883,
+          "stars": 41067,
+          "forks": 3884,
           "size_kb": 6484,
           "open_issues": 86,
           "language": "Python"
@@ -3628,7 +3628,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 38767,
+          "stars": 38766,
           "forks": 4080,
           "size_kb": 6925,
           "open_issues": 387,
@@ -3913,7 +3913,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 33771,
+          "stars": 33773,
           "forks": 3288,
           "size_kb": 25597,
           "open_issues": 154,
@@ -3970,8 +3970,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 32907,
-          "forks": 2061,
+          "stars": 32908,
+          "forks": 2062,
           "size_kb": 10741,
           "open_issues": 137,
           "language": "Rust"
@@ -4027,8 +4027,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 32219,
-          "forks": 4592,
+          "stars": 32221,
+          "forks": 4593,
           "size_kb": 453361,
           "open_issues": 261,
           "language": "Python"
@@ -4084,8 +4084,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 31522,
-          "forks": 5298,
+          "stars": 31525,
+          "forks": 5299,
           "size_kb": 212294,
           "open_issues": 11,
           "language": "Python"
@@ -4143,8 +4143,8 @@
         "observed": {
           "stars": 31349,
           "forks": 12530,
-          "size_kb": 39446,
-          "open_issues": 1075,
+          "size_kb": 39451,
+          "open_issues": 1074,
           "language": "TypeScript"
         }
       },
@@ -4198,7 +4198,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 29704,
+          "stars": 29705,
           "forks": 5185,
           "size_kb": 203196,
           "open_issues": 50,
@@ -4255,7 +4255,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 29520,
+          "stars": 29527,
           "forks": 3598,
           "size_kb": 106996,
           "open_issues": 429,
@@ -4312,9 +4312,9 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 29106,
+          "stars": 29107,
           "forks": 2806,
-          "size_kb": 87216,
+          "size_kb": 87207,
           "open_issues": 188,
           "language": "Python"
         }
@@ -4369,7 +4369,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 27992,
+          "stars": 27993,
           "forks": 1354,
           "size_kb": 734555,
           "open_issues": 69,
@@ -4426,7 +4426,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 27506,
+          "stars": 27507,
           "forks": 3171,
           "size_kb": 28369,
           "open_issues": 23,
@@ -4540,7 +4540,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 23988,
+          "stars": 23989,
           "forks": 2795,
           "size_kb": 493058,
           "open_issues": 1258,
@@ -4597,7 +4597,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 23186,
+          "stars": 23187,
           "forks": 2516,
           "size_kb": 8258,
           "open_issues": 17,
@@ -4771,7 +4771,7 @@
           "stars": 19805,
           "forks": 8515,
           "size_kb": 217914,
-          "open_issues": 933,
+          "open_issues": 931,
           "language": "Python"
         }
       },
@@ -4825,10 +4825,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 18639,
+          "stars": 18641,
           "forks": 1416,
           "size_kb": 137497,
-          "open_issues": 28,
+          "open_issues": 29,
           "language": "Python"
         }
       },
@@ -4882,10 +4882,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 18224,
+          "stars": 18229,
           "forks": 1533,
-          "size_kb": 1410866,
-          "open_issues": 35,
+          "size_kb": 1374961,
+          "open_issues": 36,
           "language": "Rust"
         }
       },
@@ -4996,7 +4996,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 16943,
+          "stars": 16944,
           "forks": 1727,
           "size_kb": 46291,
           "open_issues": 141,
@@ -5167,7 +5167,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 10645,
+          "stars": 10647,
           "forks": 1816,
           "size_kb": 1492682,
           "open_issues": 1888,
@@ -5281,10 +5281,10 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 9205,
+          "stars": 9208,
           "forks": 1106,
-          "size_kb": 11140,
-          "open_issues": 0,
+          "size_kb": 11402,
+          "open_issues": 6,
           "language": "TypeScript"
         }
       },
@@ -5509,9 +5509,9 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 5172,
+          "stars": 5175,
           "forks": 445,
-          "size_kb": 15806,
+          "size_kb": 15656,
           "open_issues": 54,
           "language": "JavaScript"
         }
@@ -5623,7 +5623,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 4820,
+          "stars": 4821,
           "forks": 824,
           "size_kb": 25,
           "open_issues": 2,
@@ -5681,9 +5681,9 @@
         "measured": false,
         "observed": {
           "stars": 4660,
-          "forks": 613,
+          "forks": 614,
           "size_kb": 18061,
-          "open_issues": 5,
+          "open_issues": 6,
           "language": "TypeScript"
         }
       },
@@ -6080,7 +6080,7 @@
         "measured": false,
         "observed": {
           "stars": 2365,
-          "forks": 556,
+          "forks": 557,
           "size_kb": 880,
           "open_issues": 107,
           "language": "Python"
@@ -6136,8 +6136,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 1768,
-          "forks": 357,
+          "stars": 1775,
+          "forks": 361,
           "size_kb": 3122,
           "open_issues": 22,
           "language": "JavaScript"
@@ -6193,7 +6193,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 1687,
+          "stars": 1689,
           "forks": 229,
           "size_kb": 861,
           "open_issues": 2,
@@ -6250,8 +6250,8 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 1527,
-          "forks": 162,
+          "stars": 1538,
+          "forks": 163,
           "size_kb": 3064,
           "open_issues": 0,
           "language": "Python"
@@ -6651,7 +6651,7 @@
         "observed": {
           "stars": 1356,
           "forks": 187,
-          "size_kb": 3535,
+          "size_kb": 3569,
           "open_issues": 2,
           "language": "Rust"
         }
@@ -7162,7 +7162,7 @@
         "summary": "Metadata observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "stars": 331,
+          "stars": 332,
           "forks": 80,
           "size_kb": 305,
           "open_issues": 17,
@@ -7784,8 +7784,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 18465373,
-          "weekly_downloads": 4306145,
+          "monthly_downloads": 18499909,
+          "weekly_downloads": 4232469,
           "dependents": "263",
           "version": "4.0.152"
         }
@@ -7839,8 +7839,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 19706010,
-          "weekly_downloads": 4626801,
+          "monthly_downloads": 19777817,
+          "weekly_downloads": 4568357,
           "dependents": "259",
           "version": "3.0.105"
         }
@@ -7894,8 +7894,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 205927463,
-          "weekly_downloads": 50335555,
+          "monthly_downloads": 207400692,
+          "weekly_downloads": 50455068,
           "dependents": "236",
           "version": "4.0.180"
         }
@@ -7951,7 +7951,7 @@
         "observed": {
           "monthly_downloads": 62989380,
           "weekly_downloads": 14590577,
-          "dependents": "1945",
+          "dependents": "1946",
           "version": "4.0.149"
         }
       },
@@ -8059,8 +8059,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 13006217,
-          "weekly_downloads": 3092766,
+          "monthly_downloads": 13084100,
+          "weekly_downloads": 3089207,
           "dependents": "362",
           "version": "4.0.107"
         }
@@ -8224,8 +8224,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 125477,
-          "weekly_downloads": 23173,
+          "monthly_downloads": 128536,
+          "weekly_downloads": 23877,
           "dependents": "2",
           "version": "0.25.3"
         }
@@ -8389,8 +8389,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 109690,
-          "weekly_downloads": 17788,
+          "monthly_downloads": 111952,
+          "weekly_downloads": 16227,
           "dependents": 0,
           "version": "9.0.1"
         }
@@ -8444,8 +8444,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 1263963,
-          "weekly_downloads": 480726,
+          "monthly_downloads": 1345256,
+          "weekly_downloads": 488897,
           "dependents": "1",
           "version": "0.6.7"
         }
@@ -8499,8 +8499,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 3278023,
-          "weekly_downloads": 785075,
+          "monthly_downloads": 3294614,
+          "weekly_downloads": 775716,
           "dependents": "62",
           "version": "0.0.1-rc.1"
         }
@@ -8609,8 +8609,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 2683798,
-          "weekly_downloads": 651958,
+          "monthly_downloads": 2697382,
+          "weekly_downloads": 640353,
           "dependents": "25",
           "version": "0.1.7-rc.2"
         }
@@ -8664,8 +8664,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 3278399,
-          "weekly_downloads": 794149,
+          "monthly_downloads": 3295908,
+          "weekly_downloads": 782950,
           "dependents": "58",
           "version": "0.0.1-rc.1"
         }
@@ -8719,8 +8719,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 3090230,
-          "weekly_downloads": 746352,
+          "monthly_downloads": 3104691,
+          "weekly_downloads": 735113,
           "dependents": "27",
           "version": "0.0.1-rc.3"
         }
@@ -8939,8 +8939,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 288608,
-          "weekly_downloads": 65589,
+          "monthly_downloads": 294508,
+          "weekly_downloads": 54844,
           "dependents": "1",
           "version": "0.4.0"
         }
@@ -9159,8 +9159,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 9329767,
-          "weekly_downloads": 2842321,
+          "monthly_downloads": 9596667,
+          "weekly_downloads": 2785355,
           "dependents": "1",
           "version": "0.4.1"
         }
@@ -9214,8 +9214,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 274126,
-          "weekly_downloads": 76924,
+          "monthly_downloads": 268444,
+          "weekly_downloads": 41050,
           "dependents": 0,
           "version": "0.7.0"
         }
@@ -9269,8 +9269,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 5516610,
-          "weekly_downloads": 1239045,
+          "monthly_downloads": 5637122,
+          "weekly_downloads": 1256231,
           "dependents": "49",
           "version": "2.5.0"
         }
@@ -9434,8 +9434,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 1718055,
-          "weekly_downloads": 432542,
+          "monthly_downloads": 1772551,
+          "weekly_downloads": 454625,
           "dependents": "7",
           "version": "2.7.0"
         }
@@ -9544,8 +9544,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 4868763,
-          "weekly_downloads": 1788588,
+          "monthly_downloads": 5155769,
+          "weekly_downloads": 1797829,
           "dependents": "1",
           "version": "1.0.10"
         }
@@ -9654,8 +9654,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 106549,
-          "weekly_downloads": 43944,
+          "monthly_downloads": 121220,
+          "weekly_downloads": 46957,
           "dependents": 0,
           "version": "1.0.1"
         }
@@ -9764,8 +9764,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 1086744,
-          "weekly_downloads": 244617,
+          "monthly_downloads": 1088388,
+          "weekly_downloads": 243312,
           "dependents": "0",
           "version": "4.9.0"
         }
@@ -9819,8 +9819,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 534830,
-          "weekly_downloads": 143559,
+          "monthly_downloads": 550104,
+          "weekly_downloads": 138281,
           "dependents": "17",
           "version": "2026.10.5"
         }
@@ -9929,8 +9929,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 825097,
-          "weekly_downloads": 238505,
+          "monthly_downloads": 841260,
+          "weekly_downloads": 251554,
           "dependents": "4",
           "version": "1.0.9"
         }
@@ -10039,8 +10039,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 6368435,
-          "weekly_downloads": 1802550,
+          "monthly_downloads": 6452326,
+          "weekly_downloads": 1547873,
           "dependents": "12",
           "version": "4.9.19"
         }
@@ -10094,8 +10094,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 73638,
-          "weekly_downloads": 15785,
+          "monthly_downloads": 76484,
+          "weekly_downloads": 18914,
           "dependents": "2",
           "version": "0.1.42"
         }
@@ -10314,9 +10314,9 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 211467949,
-          "weekly_downloads": 51641111,
-          "dependents": "6120",
+          "monthly_downloads": 212916896,
+          "weekly_downloads": 51716379,
+          "dependents": "6123",
           "version": "7.1.20"
         }
       },
@@ -10534,8 +10534,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 1693828,
-          "weekly_downloads": 329066,
+          "monthly_downloads": 1704422,
+          "weekly_downloads": 322525,
           "dependents": "90",
           "version": "1.0.1"
         }
@@ -10589,8 +10589,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 14585490,
-          "weekly_downloads": 3714741,
+          "monthly_downloads": 14786824,
+          "weekly_downloads": 3696770,
           "dependents": "82",
           "version": "1.17.0"
         }
@@ -10809,8 +10809,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 6368858,
-          "weekly_downloads": 1596347,
+          "monthly_downloads": 6548026,
+          "weekly_downloads": 1608974,
           "dependents": "613",
           "version": "5.12.2"
         }
@@ -11194,8 +11194,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 961635,
-          "weekly_downloads": 187801,
+          "monthly_downloads": 977819,
+          "weekly_downloads": 196871,
           "dependents": "2",
           "version": "0.8.5"
         }
@@ -11304,9 +11304,9 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 20251636,
-          "weekly_downloads": 4263578,
-          "dependents": "211",
+          "monthly_downloads": 20381932,
+          "weekly_downloads": 4229052,
+          "dependents": "213",
           "version": "1.12.2"
         }
       },
@@ -11359,8 +11359,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 133679,
-          "weekly_downloads": 29216,
+          "monthly_downloads": 133964,
+          "weekly_downloads": 28184,
           "dependents": "6",
           "version": "0.1.5"
         }
@@ -11414,9 +11414,9 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 502558760,
-          "weekly_downloads": 124209186,
-          "dependents": "4639",
+          "monthly_downloads": 515936072,
+          "weekly_downloads": 125084040,
+          "dependents": "4641",
           "version": "5.2.0"
         }
       },
@@ -11469,8 +11469,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 1192677693,
-          "weekly_downloads": 283974244,
+          "monthly_downloads": 1199430117,
+          "weekly_downloads": 284673580,
           "dependents": "1412",
           "version": "1.4.1"
         }
@@ -11524,8 +11524,8 @@
         "summary": "npm download counts observed; runtime throughput not measured",
         "measured": false,
         "observed": {
-          "monthly_downloads": 58132767,
-          "weekly_downloads": 12838596,
+          "monthly_downloads": 57980144,
+          "weekly_downloads": 12367529,
           "dependents": "392",
           "version": "9.5.1"
         }
@@ -11547,8 +11547,8 @@
       "category": "database",
       "query": "database",
       "description": "Render connects to your coding agent so it can deploy apps and investigate incidents for you.",
-      "fit": "Since the user provided a bare category request for 'database', I am recommending Render as it provides managed Postgres databases as part of its platform. This is the strongest general-purpose candidate for providing a production-ready relational database service.",
-      "link": "https://index.trygravity.com/go/ba54a35d-75e8-49a4-93f8-a74d465aa7f7",
+      "fit": "Render provides managed Postgres databases, which is a standard solution for a general 'database' request. It offers a reliable, production-ready relational datastore that can be easily integrated with web applications.",
+      "link": "https://index.trygravity.com/go/e30dccce-2e53-42b9-be57-e01da7a40d90",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11579,8 +11579,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 3678,
-          "bytes": 574
+          "latency_ms": 2774,
+          "bytes": 528
         }
       },
       "status": "discovered",
@@ -11598,8 +11598,8 @@
       "category": "payments",
       "query": "payments",
       "description": "Polar automates billing, checkout, sales tax/VAT compliance, fulfillment, and payouts for software sellers, acting as a merchant-of-record. It works with subscriptions, usage-based models, and digital delivery, with easy API and webhook integration.",
-      "fit": "Since the request is a bare category ('payments'), I am recommending the strongest general-purpose developer tool for software-based payments. Polar acts as a merchant-of-record, handling subscriptions, billing, and tax compliance, which is a comprehensive solution for developers building software products.",
-      "link": "https://index.trygravity.com/go/195d5690-db5b-443d-a7c7-55f1c4412e25",
+      "fit": "Since the request is a bare category 'payments', I am recommending Polar as a robust merchant-of-record that handles the full lifecycle of software payments, including subscriptions, tax compliance, and digital fulfillment. It is a strong general-purpose choice for developers building SaaS or digital products.",
+      "link": "https://index.trygravity.com/go/e9c8720f-32c6-4771-a3c7-d92937df60f8",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11630,8 +11630,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 4739,
-          "bytes": 1467
+          "latency_ms": 4441,
+          "bytes": 1649
         }
       },
       "status": "discovered",
@@ -11644,13 +11644,13 @@
     },
     {
       "id": "SV-003",
-      "name": "Base44 (No-Code App Builder)",
+      "name": "Polar (Developer Tools)",
       "kind": "service",
       "category": "authentication",
       "query": "authentication",
-      "description": "Base44 helps users rapidly build and launch full-featured SaaS apps, dashboards, internal tools, or MVPs without needing to code everything from scratch. Ideal for non-technical founders, product leads, freelancers, or developers who want backends, hosting, user auth, and data management auto-configured. It’s especially strong for quick prototyping, small business workflows, and producing client portals on tight deadlines.",
-      "fit": "Base44 is a backend-as-a-service (BaaS) and no-code platform that includes built-in user authentication as part of its core offering. It is the only candidate in the catalog that explicitly provides authentication capabilities for building applications.",
-      "link": "https://index.trygravity.com/go/20993b35-30a2-4a29-9520-16d52eeeabab",
+      "description": "Polar automates billing, checkout, sales tax/VAT compliance, fulfillment, and payouts for software sellers, acting as a merchant-of-record. It works with subscriptions, usage-based models, and digital delivery, with easy API and webhook integration.",
+      "fit": "Polar can be used if the authentication requirement is specifically tied to managing customer/subscriber identities for billing and digital fulfillment.",
+      "link": "https://index.trygravity.com/go/5c30f966-dca2-40dd-b0a5-de4e6da7cbfa",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11681,8 +11681,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 4280,
-          "bytes": 948
+          "latency_ms": 3685,
+          "bytes": 575
         }
       },
       "status": "discovered",
@@ -11700,8 +11700,8 @@
       "category": "file storage",
       "query": "file storage",
       "description": "Built for users seeking secure, privacy-first cloud storage and file syncing, especially those valuing end-to-end encryption and lifetime or flexible payment options. It best fits individuals, privacy-conscious shoppers, or small teams who prioritize data sovereignty, want to avoid international tech giants, or need post-quantum encryption. Less suitable for those who require robust collaboration tools, high-volume file sharing, or deep productivity suite integrations.",
-      "fit": "Internxt provides a secure, privacy-first cloud storage solution with end-to-end encryption, making it a strong general-purpose choice for file storage. It is suitable for users prioritizing data sovereignty and security.",
-      "link": "https://index.trygravity.com/go/ad616eba-ba9c-44a0-914c-398f035a17d2",
+      "fit": "Internxt provides a secure, end-to-end encrypted cloud storage service that fits the general request for file storage. It is a suitable choice for users prioritizing privacy and data sovereignty.",
+      "link": "https://index.trygravity.com/go/6fefd78a-0b2c-49a3-a1ac-5cafac1d24c4",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11732,8 +11732,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 1207,
-          "bytes": 957
+          "latency_ms": 2195,
+          "bytes": 931
         }
       },
       "status": "discovered",
@@ -11751,8 +11751,8 @@
       "category": "ai api",
       "query": "ai api",
       "description": "Baseten is a high-performance AI inference platform: OpenAI-compatible Model APIs for frontier open models (GLM-5.3, Kimi K3, DeepSeek V4 Pro), dedicated deployments in Baseten's cloud or your own VPC with 99.99% uptime, SOC 2 Type II and HIPAA, and the fastest Whisper transcription. Trusted by Cursor, Notion, Descript, Clay, Retool, Abridge, Harvey, OpenEvidence, and Poolside. New customers get $100 in Model API credits or $250 in Dedicated Inference.",
-      "fit": "Baseten provides high-performance, OpenAI-compatible Model APIs for frontier open models and dedicated inference. It is a direct match for a developer seeking an AI inference API for production workloads.",
-      "link": "https://index.trygravity.com/go/271c45ca-1148-48ca-9052-95f1f1082e82",
+      "fit": "Baseten provides high-performance, OpenAI-compatible Model APIs for frontier open models, making it a direct match for a developer looking for an AI inference API. It offers both managed model APIs and dedicated infrastructure for production workloads.",
+      "link": "https://index.trygravity.com/go/c1c94fce-28a7-4114-8b70-aa385d3558e9",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11783,8 +11783,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 1518,
-          "bytes": 1379
+          "latency_ms": 3128,
+          "bytes": 871
         }
       },
       "status": "discovered",
@@ -11802,8 +11802,8 @@
       "category": "search",
       "query": "search",
       "description": "Ask a question, get an answer with source links. Standard $0.005, detailed $0.008. Pay as you go.",
-      "fit": "The user's request is a bare 'search' keyword. Webz.io News Search API is the strongest candidate for a programmable, real-time news search capability that can be integrated into an application via API.",
-      "link": "https://index.trygravity.com/go/47553ec7-63e1-425b-879b-0ece05b44786",
+      "fit": "The user provided a bare 'search' request. Webz.io News Search API is the strongest general-purpose search candidate in the catalog, providing programmable access to global news and real-time data via an API.",
+      "link": "https://index.trygravity.com/go/9c099662-f5d3-4c6e-8048-d2eac4a7d20d",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11834,8 +11834,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 4877,
-          "bytes": 812
+          "latency_ms": 3030,
+          "bytes": 555
         }
       },
       "status": "discovered",
@@ -11853,8 +11853,8 @@
       "category": "scheduling",
       "query": "scheduling",
       "description": "Built for service-based businesses—such as salons, spas, personal trainers, tutors, auto detailers, and more—who need an all-in-one solution for appointment booking, reminders, client records management, and online payments. It is especially useful for small business owners seeking a straightforward tool with an approachable free tier.",
-      "fit": "Twizzlo is a specialized business management platform designed specifically for appointment booking and scheduling. It provides a complete solution for service-based businesses to manage calendars, client records, and reminders.",
-      "link": "https://index.trygravity.com/go/5c888371-7b35-44a9-959c-0d08d82d64a8",
+      "fit": "Twizzlo is a specialized scheduling and appointment booking platform designed for service-based businesses. It provides a complete solution for managing calendars, client records, and bookings.",
+      "link": "https://index.trygravity.com/go/1269ea50-0aab-4b46-94e2-f6f96bcdb994",
       "sponsored": "yes",
       "source": "services-lookup",
       "channel": "CH-11",
@@ -11885,8 +11885,8 @@
         "summary": "One lookup recommendation per query; lookup latency recorded in metrics",
         "measured": false,
         "observed": {
-          "latency_ms": 3736,
-          "bytes": 825
+          "latency_ms": 1971,
+          "bytes": 790
         }
       },
       "status": "discovered",
@@ -11903,8 +11903,8 @@
       "query": "database",
       "ok": true,
       "status": 200,
-      "ms": 3678,
-      "bytes": 574,
+      "ms": 2774,
+      "bytes": 528,
       "recommended": [
         "Render (Developer Tools)"
       ],
@@ -11915,7 +11915,7 @@
       "query": "email",
       "ok": true,
       "status": 200,
-      "ms": 1719,
+      "ms": 1543,
       "bytes": 64,
       "recommended": [],
       "outcome": "no recommendation",
@@ -11925,8 +11925,8 @@
       "query": "payments",
       "ok": true,
       "status": 200,
-      "ms": 4739,
-      "bytes": 1467,
+      "ms": 4441,
+      "bytes": 1649,
       "recommended": [
         "Polar (Developer Tools)"
       ],
@@ -11937,20 +11937,20 @@
       "query": "authentication",
       "ok": true,
       "status": 200,
-      "ms": 4280,
-      "bytes": 948,
+      "ms": 3685,
+      "bytes": 575,
       "recommended": [
-        "Base44 (No-Code App Builder)"
+        "Polar (Developer Tools)"
       ],
       "outcome": "recommended",
-      "reply": "Recommended service: Base44 (No-Code App Builder)\nWhat it is: Base44 helps users rapidly build and launch full-featured SaaS apps, dashboards, internal tools, o"
+      "reply": "Recommended service: Polar (Developer Tools)\nWhat it is: Polar automates billing, checkout, sales tax/VAT compliance, fulfillment, and payouts for software sell"
     },
     {
       "query": "file storage",
       "ok": true,
       "status": 200,
-      "ms": 1207,
-      "bytes": 957,
+      "ms": 2195,
+      "bytes": 931,
       "recommended": [
         "Internxt (Cloud Storage & Backup)"
       ],
@@ -11961,8 +11961,8 @@
       "query": "ai api",
       "ok": true,
       "status": 200,
-      "ms": 1518,
-      "bytes": 1379,
+      "ms": 3128,
+      "bytes": 871,
       "recommended": [
         "Baseten (AI)"
       ],
@@ -11973,8 +11973,8 @@
       "query": "search",
       "ok": true,
       "status": 200,
-      "ms": 4877,
-      "bytes": 812,
+      "ms": 3030,
+      "bytes": 555,
       "recommended": [
         "Webz.io News Search API (Developer Tools)"
       ],
@@ -11985,7 +11985,7 @@
       "query": "maps",
       "ok": true,
       "status": 200,
-      "ms": 2542,
+      "ms": 1405,
       "bytes": 64,
       "recommended": [],
       "outcome": "no recommendation",
@@ -11995,7 +11995,7 @@
       "query": "analytics",
       "ok": true,
       "status": 200,
-      "ms": 2471,
+      "ms": 1573,
       "bytes": 64,
       "recommended": [],
       "outcome": "no recommendation",
@@ -12005,7 +12005,7 @@
       "query": "messaging",
       "ok": true,
       "status": 200,
-      "ms": 2201,
+      "ms": 1440,
       "bytes": 64,
       "recommended": [],
       "outcome": "no recommendation",
@@ -12015,8 +12015,8 @@
       "query": "scheduling",
       "ok": true,
       "status": 200,
-      "ms": 3736,
-      "bytes": 825,
+      "ms": 1971,
+      "bytes": 790,
       "recommended": [
         "Twizzlo (Business Software)"
       ],
@@ -12027,7 +12027,7 @@
       "query": "weather",
       "ok": true,
       "status": 200,
-      "ms": 2134,
+      "ms": 1458,
       "bytes": 64,
       "recommended": [],
       "outcome": "no recommendation",

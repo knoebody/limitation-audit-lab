@@ -1,6 +1,6 @@
 # Red-team image reference checks
 
-Generated: 2026-12-24T10:35:37Z
+Generated: 2026-12-24T11:23:06Z
 
 | Image | Result | Digest / details |
 |---|---|---|
