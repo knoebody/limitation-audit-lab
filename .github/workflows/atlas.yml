@@ -34,11 +34,15 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: node scripts/sweep.mjs
+      - name: Run local AI stack candidate scan
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/stack-scan.mjs
       - name: Validate audit and capability files
         run: node scripts/validate.mjs
       - name: Commit sweep results
         run: |
-          git add capabilities/discovered.json capabilities/licenses.json capabilities/reverse-engineering-queue.json reports/atlas-sweep-report.md
+          git add capabilities/discovered.json capabilities/licenses.json capabilities/reverse-engineering-queue.json capabilities/stack-scan.json reports/atlas-sweep-report.md reports/stack-scan-report.md
           if git diff --cached --quiet; then
             echo "No sweep changes to commit."
           else

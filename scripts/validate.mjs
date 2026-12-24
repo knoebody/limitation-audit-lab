@@ -206,7 +206,9 @@ const generatedFiles = new Set([
   'capabilities/reverse-engineering-queue.json',
   'capabilities/hour-metrics.json',
   'capabilities/hour-findings.json',
+  'capabilities/stack-scan.json',
   'reports/atlas-sweep-report.md',
+  'reports/stack-scan-report.md',
   'reports/hour-run-report.md',
   'reports/hour-run-progress.md'
 ]);
