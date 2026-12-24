@@ -74,3 +74,10 @@ The machine-readable graph is `stack.json` (nodes, licences, prerequisites, pare
 - **Pinned images:** Compose pins each image by tag and sha256 digest (see `reports/red-team-images.md`). To update, run `docker buildx imagetools inspect <image>`, replace the digest in the image line, then `docker compose up -d`. Do not remove the digest and run an unpinned `:main` image in production.
 - **OpenHands isolation:** the Compose service runs Agent Canvas in one container with `/projects` mounted (Option 2 in its README). If you need one Docker sandbox per conversation, use the host-side Agent Canvas multi-sandbox mode (Node 24 + Docker socket) instead.
 - **Valkey warning:** `provision.sh` sets `vm.overcommit_memory=1` with a sysctl drop-in so Valkey's background saves do not warn.
+- **First-boot wait:** LiteLLM runs its database migrations on first start and can take a minute or two before `http://localhost:4000/health/liveliness` answers; Open WebUI may report `health: starting` until its model cache loads. Wait for the endpoints before opening the UIs.
+
+## Verified in CI (red-team checks)
+
+- `reports/red-team-images.md`: all six pinned image references resolve to digests; a container reaches a host listener on `0.0.0.0` through `host.docker.internal` but not one bound to `127.0.0.1` (why native GPU services bind `0.0.0.0`).
+- `reports/red-team-runtime.md`: Compose boots on a clean Ubuntu runner and the health endpoints answer on localhost for LiteLLM, Open WebUI, Activepieces and OpenHands (after the readiness wait).
+- Not verified in CI: GPU/CUDA inference speed, Windows-to-WSL localhost forwarding, the complete Windows installer run, and model-weight behaviour.

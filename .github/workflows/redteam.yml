@@ -78,6 +78,7 @@ jobs:
           sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=test-pg-pass/; s/^LITELLM_DB_PASSWORD=.*/LITELLM_DB_PASSWORD=test-litellm-pass/; s/^OPENWEBUI_DB_PASSWORD=.*/OPENWEBUI_DB_PASSWORD=test-webui-pass/; s/^ACTIVEPIECES_DB_PASSWORD=.*/ACTIVEPIECES_DB_PASSWORD=test-ap-pass/; s/^LITELLM_MASTER_KEY=.*/LITELLM_MASTER_KEY=sk-test-key/; s/^OPENWEBUI_SECRET_KEY=.*/OPENWEBUI_SECRET_KEY=test-secret/; s/^AP_ENCRYPTION_KEY=.*/AP_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef/; s/^AP_JWT_SECRET=.*/AP_JWT_SECRET=test-jwt-secret/" supercomputer/.env
           mkdir -p supercomputer/projects
           chmod -R a+rwX supercomputer/projects
+          sudo sysctl -w vm.overcommit_memory=1 >/dev/null 2>&1 || true
           timeout 900 docker compose -p redteam --env-file supercomputer/.env -f supercomputer/docker-compose.yml up -d > /tmp/compose-up.log 2>&1
           up=$?
           sleep 30
@@ -99,8 +100,13 @@ jobs:
           for pair in "LiteLLM-liveliness http://127.0.0.1:4000/health/liveliness" "LiteLLM-readiness http://127.0.0.1:4000/health/readiness" "OpenWebUI http://127.0.0.1:3000/health" "Activepieces http://127.0.0.1:8080/api/v1/health" "OpenHands-alive http://127.0.0.1:8000/alive" "OpenHands-canvas http://127.0.0.1:8000/canvas/"; do
             name=${pair%% *}
             url=${pair#* }
-            code=$(curl -s -o /tmp/curl-body.txt -w '%{http_code}' --max-time 8 "$url" 2>/dev/null)
-            echo "- $name ($url): HTTP $code" >> "$out"
+            code=000
+            for i in $(seq 1 36); do
+              code=$(curl -s -o /tmp/curl-body.txt -w '%{http_code}' --max-time 8 "$url" 2>/dev/null)
+              [ "$code" = "200" ] && break
+              sleep 5
+            done
+            echo "- $name ($url): HTTP $code (after up to 180 s readiness wait)" >> "$out"
           done
           {
             echo
