@@ -83,7 +83,8 @@ if [ "$SKIP_MEDIA" != "1" ]; then
   if [ ! -x "$HOME/ComfyUI/.venv/bin/python" ]; then
     log "Creating ComfyUI virtualenv (PyTorch CUDA download is large)"
     uv venv "$HOME/ComfyUI/.venv"
-    uv pip install --python "$HOME/ComfyUI/.venv/bin/python" torch torchvision torchaudio --index-url https://download.pytorch.org/whl/cu128
+    PYTORCH_INDEX_URL="${PYTORCH_INDEX_URL:-https://download.pytorch.org/whl/cu128}"
+    uv pip install --python "$HOME/ComfyUI/.venv/bin/python" torch torchvision torchaudio --index-url "$PYTORCH_INDEX_URL"
     uv pip install --python "$HOME/ComfyUI/.venv/bin/python" -r "$HOME/ComfyUI/requirements.txt"
   fi
 fi

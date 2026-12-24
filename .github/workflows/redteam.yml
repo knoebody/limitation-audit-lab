@@ -1,0 +1,130 @@
+name: Red-team checks
+
+on:
+  push:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  redteam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: Configure git
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+      - name: Check image references
+        run: |
+          mkdir -p reports
+          out=reports/red-team-images.md
+          {
+            echo "# Red-team image reference checks"
+            echo
+            echo "Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "| Image | Result | Digest / details |"
+            echo "|---|---|---|"
+          } > "$out"
+          for img in \
+            pgvector/pgvector:0.8.0-pg14 \
+            valkey/valkey:8-alpine \
+            ghcr.io/berriai/litellm:main-stable \
+            ghcr.io/open-webui/open-webui:main \
+            ghcr.io/activepieces/activepieces:0.95.0 \
+            ghcr.io/openhands/agent-canvas:1.59.0; do
+            info=$(docker buildx imagetools inspect "$img" 2>&1) || true
+            digest=$(printf '%s\n' "$info" | grep -m1 -E '^Digest:' | sed 's/^Digest:[[:space:]]*//' || true)
+            if printf '%s\n' "$info" | grep -q '^Name:'; then
+              echo "| $img | OK | ${digest:-digest not shown} |" >> "$out"
+            else
+              echo "| $img | FAIL | $(printf '%s\n' "$info" | head -c 200 | tr '\n' ' ' | tr '|' '/') |" >> "$out"
+            fi
+          done
+      - name: Probe host.docker.internal reachability
+        run: |
+          {
+            echo
+            echo "## Host-gateway probe"
+            echo
+            echo "Testing whether a container can reach a host listener bound to 127.0.0.1 versus 0.0.0.0 through host.docker.internal (the mapping used by config/litellm.yaml)."
+            echo
+          } >> reports/red-team-images.md
+          python3 -m http.server 18081 --bind 127.0.0.1 >/tmp/http1.log 2>&1 &
+          pid1=$!
+          sleep 1
+          r1=$(docker run --rm --add-host=host.docker.internal:host-gateway alpine:3.20 wget -q -T 3 -O - http://host.docker.internal:18081 2>&1 >/dev/null && echo REACHABLE || echo BLOCKED)
+          kill $pid1 2>/dev/null || true
+          python3 -m http.server 18081 --bind 0.0.0.0 >/tmp/http2.log 2>&1 &
+          pid2=$!
+          sleep 1
+          r2=$(docker run --rm --add-host=host.docker.internal:host-gateway alpine:3.20 wget -q -T 3 -O - http://host.docker.internal:18081 2>&1 >/dev/null && echo REACHABLE || echo BLOCKED)
+          kill $pid2 2>/dev/null || true
+          {
+            echo "- Listener on 127.0.0.1: $r1"
+            echo "- Listener on 0.0.0.0: $r2"
+          } >> reports/red-team-images.md
+      - name: Compose runtime smoke test
+        run: |
+          set +e
+          out=reports/red-team-runtime.md
+          cp supercomputer/.env.example supercomputer/.env
+          sed -i "s/^POSTGRES_PASSWORD=.*/POSTGRES_PASSWORD=test-pg-pass/; s/^LITELLM_DB_PASSWORD=.*/LITELLM_DB_PASSWORD=test-litellm-pass/; s/^OPENWEBUI_DB_PASSWORD=.*/OPENWEBUI_DB_PASSWORD=test-webui-pass/; s/^ACTIVEPIECES_DB_PASSWORD=.*/ACTIVEPIECES_DB_PASSWORD=test-ap-pass/; s/^LITELLM_MASTER_KEY=.*/LITELLM_MASTER_KEY=sk-test-key/; s/^OPENWEBUI_SECRET_KEY=.*/OPENWEBUI_SECRET_KEY=test-secret/; s/^AP_ENCRYPTION_KEY=.*/AP_ENCRYPTION_KEY=0123456789abcdef0123456789abcdef/; s/^AP_JWT_SECRET=.*/AP_JWT_SECRET=test-jwt-secret/" supercomputer/.env
+          mkdir -p supercomputer/projects
+          timeout 900 docker compose -p redteam --env-file supercomputer/.env -f supercomputer/docker-compose.yml up -d > /tmp/compose-up.log 2>&1
+          up=$?
+          sleep 30
+          {
+            echo "# Red-team runtime smoke test"
+            echo
+            echo "Generated: $(date -u +%Y-%m-%dT%H:%M:%SZ)"
+            echo
+            echo "- docker compose up exit code: $up"
+            echo
+            echo "## Compose status"
+            echo '```'
+            docker compose -p redteam --env-file supercomputer/.env -f supercomputer/docker-compose.yml ps 2>&1
+            echo '```'
+            echo
+            echo "## HTTP probes"
+            echo
+          } > "$out"
+          for pair in "LiteLLM-liveliness http://127.0.0.1:4000/health/liveliness" "LiteLLM-readiness http://127.0.0.1:4000/health/readiness" "OpenWebUI http://127.0.0.1:3000/health" "Activepieces http://127.0.0.1:8080/api/v1/health" "OpenHands http://127.0.0.1:8000/"; do
+            name=${pair%% *}
+            url=${pair#* }
+            code=$(curl -s -o /tmp/curl-body.txt -w '%{http_code}' --max-time 8 "$url" 2>/dev/null)
+            echo "- $name ($url): HTTP $code" >> "$out"
+          done
+          {
+            echo
+            echo "## Service logs (tail)"
+            echo
+            echo '```'
+            docker compose -p redteam --env-file supercomputer/.env -f supercomputer/docker-compose.yml logs --no-color --tail=25 2>&1
+            echo '```'
+          } >> "$out"
+          if [ "$up" -ne 0 ]; then
+            echo
+            echo "## compose up log"
+            echo
+            echo '```'
+            tail -c 4000 /tmp/compose-up.log
+            echo '```'
+          fi >> "$out"
+          docker compose -p redteam --env-file supercomputer/.env -f supercomputer/docker-compose.yml down -v >/dev/null 2>&1
+      - name: Commit red-team reports
+        run: |
+          git add reports/red-team-images.md reports/red-team-runtime.md
+          if git diff --cached --quiet; then
+            echo "No red-team report changes"
+          else
+            git commit -m "Record red-team image, network and runtime checks [skip ci]"
+            git pull --rebase --autostash || true
+            git push || true
+          fi

@@ -52,9 +52,9 @@ The machine-readable graph is `stack.json` (nodes, licences, prerequisites, pare
 4. Start model servers on localhost ports 8081-8083 (each pulls a GGUF on first run):
 
    ```bash
-   llama serve -hf <coder-model-gguf-repo> --host 127.0.0.1 --port 8081
-   llama serve -hf <general-moe-gguf-repo> --host 127.0.0.1 --port 8082
-   llama serve -hf <embedding-gguf-repo> --host 127.0.0.1 --port 8083
+   llama serve -hf <coder-model-gguf-repo> --host 0.0.0.0 --port 8081
+   llama serve -hf <general-moe-gguf-repo> --host 0.0.0.0 --port 8082
+   llama serve -hf <embedding-gguf-repo> --host 0.0.0.0 --port 8083
    ```
 
    Copy `config/llama-coder.service.example`, `config/comfyui.service.example` to `/etc/systemd/system/` for boot-time services. `config/litellm.yaml` already maps the model names `coder`, `general` and `embeddings` to those ports.
@@ -63,7 +63,7 @@ The machine-readable graph is `stack.json` (nodes, licences, prerequisites, pare
 
 ## Operating notes
 
-- **Ports:** everything listens on 127.0.0.1 by default (Docker publishes only to localhost). Windows reaches WSL2 services through localhost forwarding.
+- **Ports:** Docker publishes its services on 127.0.0.1. Native GPU services (llama.cpp on 8081-8083, ComfyUI on 8188, an optional LangGraph/FastAPI wrapper) must listen on 0.0.0.0 so containers can reach them through `host.docker.internal`; WSL2's NAT keeps those ports off the LAN in the default network mode. Windows reaches the published Docker ports through WSL2 localhost forwarding. If Windows localhost cannot reach a port, check the WSL2 firewall/forwarding rule or use `wsl hostname -I` to test from Windows.
 - **Memory:** the installer caps WSL2 at total RAM minus 32 GB (minimum 32 GB) and leaves 4 logical processors for Windows. The 12 GB GPU runs small dense models and ComfyUI; large MoE models run with experts in RAM through llama.cpp.
 - **Backups:** the stack is one PC, so run Restic on a schedule against an external disk or object store. Back up `~/stack/.env`, a `pg_dump` of the databases, and Docker volumes (`postgres_data`, `activepieces_cache`, `openwebui_data`, `openhands_state`).
 - **Webhooks and OAuth:** localhost is enough for outbound API calls. When a provider needs a public callback URL, expose Activepieces through Tailscale Funnel or `cloudflared` and set `AP_FRONTEND_URL` in `.env` to that HTTPS URL.

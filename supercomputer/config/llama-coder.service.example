@@ -9,7 +9,7 @@ Wants=network-online.target
 User=ai
 WorkingDirectory=/home/ai
 Environment=PATH=/home/ai/.local/bin:/usr/local/bin:/usr/bin:/bin
-ExecStart=/home/ai/.local/bin/llama serve -hf REPLACE_WITH_CODER_GGUF_REPO --host 127.0.0.1 --port 8081
+ExecStart=/home/ai/.local/bin/llama serve -hf REPLACE_WITH_CODER_GGUF_REPO --host 0.0.0.0 --port 8081
 Restart=on-failure
 RestartSec=5
 # Keep VRAM bounded on a 12 GB card; check `llama serve --help` for the current flag set.

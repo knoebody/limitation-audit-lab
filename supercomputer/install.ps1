@@ -62,6 +62,10 @@ if (-not (Test-IsAdmin)) {
   exit 0
 }
 
+if ($Resume) {
+  try { Unregister-ScheduledTask -TaskName 'SupercomputerStackResume' -Confirm:$false -ErrorAction SilentlyContinue } catch { }
+}
+
 if (-not $Resume) {
   Write-Step 'Enabling WSL2 Windows features'
   $needsReboot = $false
@@ -73,10 +77,13 @@ if (-not $Resume) {
     }
   }
   if ($needsReboot) {
-    Write-Step 'Scheduling continuation after reboot and restarting Windows'
-    $runOnce = 'powershell.exe -NoProfile -ExecutionPolicy Bypass -File "' + $PSCommandPath + '" -Resume'
-    if ($SkipMedia) { $runOnce += ' -SkipMedia' }
-    Set-ItemProperty -Path 'HKLM:\SOFTWARE\Microsoft\Windows\CurrentVersion\RunOnce' -Name 'SupercomputerStackResume' -Value $runOnce -Type String -Force
+    Write-Step 'Scheduling elevated continuation after reboot and restarting Windows'
+    $resumeArgs = '-NoProfile -ExecutionPolicy Bypass -File "' + $PSCommandPath + '" -Resume'
+    if ($SkipMedia) { $resumeArgs += ' -SkipMedia' }
+    $action = New-ScheduledTaskAction -Execute 'powershell.exe' -Argument $resumeArgs
+    $trigger = New-ScheduledTaskTrigger -AtLogOn
+    $principal = New-ScheduledTaskPrincipal -UserId "$env:USERDOMAIN\$env:USERNAME" -LogonType Interactive -RunLevel Highest
+    Register-ScheduledTask -TaskName 'SupercomputerStackResume' -Action $action -Trigger $trigger -Principal $principal -Force | Out-Null
     Restart-Computer -Force
     exit 0
   }

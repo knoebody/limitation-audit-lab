@@ -193,7 +193,7 @@
       "children": [],
       "dependencies": ["cuda-runtime", "ggml"],
       "why": "Best fit for 12 GB VRAM plus large system RAM: GGUF quantisation, CUDA offload, CPU expert offload for MoE models, embeddings and multimodal/TTS support in one project.",
-      "install": "Install the llama CLI inside Ubuntu WSL2 (curl -LsSf https://llama.app/install.sh | sh); run llama serve per model on localhost ports 8081-8083 via systemd units.",
+      "install": "Install the llama CLI inside Ubuntu WSL2 (curl -LsSf https://llama.app/install.sh | sh); run llama serve per model on ports 8081-8083 bound to 0.0.0.0 via systemd units so containers can reach it through host.docker.internal.",
       "ports": [8081, 8082, 8083],
       "cost": "USD 0 software",
       "type": "inference"
@@ -300,7 +300,7 @@
       "children": [],
       "dependencies": ["python", "pytorch", "cuda-runtime", "ffmpeg"],
       "why": "Local image/video generation with a stable HTTP API that Activepieces and LangGraph can call; no per-image API cost.",
-      "install": "Clone Comfy-Org/ComfyUI inside Ubuntu WSL2, create a uv virtualenv, install CUDA PyTorch and requirements, run on 127.0.0.1:8188 via systemd.",
+      "install": "Clone Comfy-Org/ComfyUI inside Ubuntu WSL2, create a uv virtualenv, install CUDA PyTorch and requirements, run on 0.0.0.0:8188 via systemd so container workflows can reach it through host.docker.internal.",
       "ports": [8188],
       "cost": "USD 0 software",
       "type": "media"
