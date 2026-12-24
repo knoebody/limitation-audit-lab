@@ -96,7 +96,7 @@ jobs:
             echo "## HTTP probes"
             echo
           } > "$out"
-          for pair in "LiteLLM-liveliness http://127.0.0.1:4000/health/liveliness" "LiteLLM-readiness http://127.0.0.1:4000/health/readiness" "OpenWebUI http://127.0.0.1:3000/health" "Activepieces http://127.0.0.1:8080/api/v1/health" "OpenHands http://127.0.0.1:8000/"; do
+          for pair in "LiteLLM-liveliness http://127.0.0.1:4000/health/liveliness" "LiteLLM-readiness http://127.0.0.1:4000/health/readiness" "OpenWebUI http://127.0.0.1:3000/health" "Activepieces http://127.0.0.1:8080/api/v1/health" "OpenHands-alive http://127.0.0.1:8000/alive" "OpenHands-canvas http://127.0.0.1:8000/canvas/"; do
             name=${pair%% *}
             url=${pair#* }
             code=$(curl -s -o /tmp/curl-body.txt -w '%{http_code}' --max-time 8 "$url" 2>/dev/null)
