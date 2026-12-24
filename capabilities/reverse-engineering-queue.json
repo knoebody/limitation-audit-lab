@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "generated_utc": "2026-12-23T17:22:42.202Z",
+  "generated_utc": "2026-12-24T05:50:02.712Z",
   "rule": "Code (repository, package, skill, harness, mcp) with commercial_use in {not-allowed, restricted, unknown} is queued for reverse engineering. Services with unknown terms are flagged for review instead of reverse engineering.",
   "total": 22,
   "items": [
