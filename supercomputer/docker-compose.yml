@@ -1,0 +1,157 @@
+name: supercomputer
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.0-pg14
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_SUPERUSER:-postgres}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: postgres
+      LITELLM_DB_PASSWORD: ${LITELLM_DB_PASSWORD:?set LITELLM_DB_PASSWORD in .env}
+      OPENWEBUI_DB_PASSWORD: ${OPENWEBUI_DB_PASSWORD:?set OPENWEBUI_DB_PASSWORD in .env}
+      ACTIVEPIECES_DB_PASSWORD: ${ACTIVEPIECES_DB_PASSWORD:?set ACTIVEPIECES_DB_PASSWORD in .env}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./config/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_SUPERUSER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [stack]
+
+  valkey:
+    image: valkey/valkey:8-alpine
+    restart: unless-stopped
+    command: ["valkey-server", "--save", "60", "1", "--appendonly", "yes"]
+    volumes:
+      - valkey_data:/data
+    healthcheck:
+      test: ["CMD", "valkey-cli", "ping"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    networks: [stack]
+
+  litellm:
+    image: ghcr.io/berriai/litellm:main-stable
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      LITELLM_MASTER_KEY: ${LITELLM_MASTER_KEY:?set LITELLM_MASTER_KEY in .env}
+      DATABASE_URL: postgresql://litellm:${LITELLM_DB_PASSWORD}@postgres:5432/litellm
+      STORE_MODEL_IN_DB: "True"
+    volumes:
+      - ./config/litellm.yaml:/app/config.yaml:ro
+    command: ["--config=/app/config.yaml", "--port=4000"]
+    ports:
+      - "127.0.0.1:4000:4000"
+    networks: [stack]
+
+  open-webui:
+    image: ghcr.io/open-webui/open-webui:main
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      litellm:
+        condition: service_started
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    environment:
+      OPENAI_API_BASE_URL: http://litellm:4000/v1
+      OPENAI_API_KEY: ${LITELLM_MASTER_KEY}
+      OPENAI_API_BASE_URLS: http://litellm:4000/v1
+      OPENAI_API_KEYS: ${LITELLM_MASTER_KEY}
+      DATABASE_URL: postgresql://openwebui:${OPENWEBUI_DB_PASSWORD}@postgres:5432/openwebui
+      VECTOR_DB: pgvector
+      PGVECTOR_DB_URL: postgresql://openwebui:${OPENWEBUI_DB_PASSWORD}@postgres:5432/openwebui
+      ENABLE_OLLAMA_API: "false"
+      WEBUI_SECRET_KEY: ${OPENWEBUI_SECRET_KEY:?set OPENWEBUI_SECRET_KEY in .env}
+    volumes:
+      - openwebui_data:/app/backend/data
+    ports:
+      - "127.0.0.1:3000:8080"
+    networks: [stack]
+
+  activepieces-app:
+    image: ghcr.io/activepieces/activepieces:0.95.0
+    container_name: activepieces-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+      valkey:
+        condition: service_healthy
+    environment:
+      AP_CONTAINER_TYPE: APP
+      AP_ENGINE_EXECUTABLE_PATH: dist/packages/engine/main.js
+      AP_ENVIRONMENT: prod
+      AP_FRONTEND_URL: ${AP_FRONTEND_URL:-http://localhost:8080}
+      AP_POSTGRES_HOST: postgres
+      AP_POSTGRES_PORT: "5432"
+      AP_POSTGRES_DATABASE: activepieces
+      AP_POSTGRES_USERNAME: activepieces
+      AP_POSTGRES_PASSWORD: ${ACTIVEPIECES_DB_PASSWORD:?set ACTIVEPIECES_DB_PASSWORD in .env}
+      AP_REDIS_HOST: valkey
+      AP_REDIS_PORT: "6379"
+      AP_ENCRYPTION_KEY: ${AP_ENCRYPTION_KEY:?set AP_ENCRYPTION_KEY in .env}
+      AP_JWT_SECRET: ${AP_JWT_SECRET:?set AP_JWT_SECRET in .env}
+      AP_EXECUTION_MODE: UNSANDBOXED
+      AP_TELEMETRY_ENABLED: "false"
+    volumes:
+      - activepieces_cache:/usr/src/app/cache
+    ports:
+      - "127.0.0.1:8080:80"
+    networks: [stack]
+
+  activepieces-worker:
+    image: ghcr.io/activepieces/activepieces:0.95.0
+    restart: unless-stopped
+    depends_on:
+      - activepieces-app
+    environment:
+      AP_CONTAINER_TYPE: WORKER
+      AP_FRONTEND_URL: http://activepieces-app
+      AP_POSTGRES_HOST: postgres
+      AP_POSTGRES_PORT: "5432"
+      AP_POSTGRES_DATABASE: activepieces
+      AP_POSTGRES_USERNAME: activepieces
+      AP_POSTGRES_PASSWORD: ${ACTIVEPIECES_DB_PASSWORD:?set ACTIVEPIECES_DB_PASSWORD in .env}
+      AP_REDIS_HOST: valkey
+      AP_REDIS_PORT: "6379"
+      AP_ENCRYPTION_KEY: ${AP_ENCRYPTION_KEY:?set AP_ENCRYPTION_KEY in .env}
+      AP_JWT_SECRET: ${AP_JWT_SECRET:?set AP_JWT_SECRET in .env}
+      AP_EXECUTION_MODE: UNSANDBOXED
+      AP_TELEMETRY_ENABLED: "false"
+    volumes:
+      - activepieces_cache:/usr/src/app/cache
+    networks: [stack]
+
+  openhands:
+    image: ghcr.io/openhands/agent-canvas:1.59.0
+    restart: unless-stopped
+    environment:
+      AGENT_CANVAS_ALLOW_LAN_SESSION_KEY: "true"
+    volumes:
+      - openhands_state:/home/openhands/.openhands
+      - ${PROJECTS_PATH:-./projects}:/projects
+    ports:
+      - "127.0.0.1:8000:8000"
+    networks: [stack]
+
+volumes:
+  postgres_data:
+  valkey_data:
+  openwebui_data:
+  activepieces_cache:
+  openhands_state:
+
+networks:
+  stack:
+    driver: bridge

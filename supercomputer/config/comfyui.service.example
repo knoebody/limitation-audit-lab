@@ -1,0 +1,16 @@
+# Example systemd unit for ComfyUI. Copy to /etc/systemd/system/comfyui.service,
+# then: sudo systemctl daemon-reload && sudo systemctl enable --now comfyui
+[Unit]
+Description=ComfyUI API and UI
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ai
+WorkingDirectory=/home/ai/ComfyUI
+ExecStart=/home/ai/ComfyUI/.venv/bin/python main.py --listen 127.0.0.1 --port 8188
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

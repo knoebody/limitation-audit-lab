@@ -1,0 +1,54 @@
+name: Supercomputer stack kit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  graph-and-compose:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Validate stack graph and counts
+        run: node scripts/validate-stack.mjs
+      - name: Syntax-check shell scripts
+        run: bash -n supercomputer/provision.sh supercomputer/config/initdb/01-databases.sh
+      - name: Validate Compose file
+        run: |
+          cp supercomputer/.env.example supercomputer/.env
+          mkdir -p supercomputer/projects
+          docker compose -f supercomputer/docker-compose.yml config --quiet
+          echo "Compose config valid"
+      - name: Validate LiteLLM config is parseable YAML
+        run: ruby -ryaml -e "YAML.load_file('supercomputer/config/litellm.yaml'); puts 'litellm.yaml valid YAML'"
+
+  windows-installer:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Parse PowerShell installer
+        shell: pwsh
+        run: |
+          $errors = $null
+          $tokens = $null
+          [System.Management.Automation.Language.Parser]::ParseFile((Resolve-Path ./supercomputer/install.ps1), [ref]$tokens, [ref]$errors) | Out-Null
+          if ($errors.Count -gt 0) {
+            $errors | ForEach-Object { Write-Error $_.Message }
+            exit 1
+          }
+          Write-Host "PowerShell syntax OK"
+      - name: Dry-run installer
+        shell: pwsh
+        run: ./supercomputer/install.ps1 -DryRun

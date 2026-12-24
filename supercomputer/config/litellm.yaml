@@ -1,0 +1,21 @@
+model_list:
+  - model_name: coder
+    litellm_params:
+      model: openai/local-coder
+      api_base: http://host.docker.internal:8081/v1
+      api_key: sk-local
+  - model_name: general
+    litellm_params:
+      model: openai/local-general
+      api_base: http://host.docker.internal:8082/v1
+      api_key: sk-local
+  - model_name: embeddings
+    litellm_params:
+      model: openai/local-embed
+      api_base: http://host.docker.internal:8083/v1
+      api_key: sk-local
+litellm_settings:
+  drop_params: true
+general_settings:
+  master_key: os.environ/LITELLM_MASTER_KEY
+  database_url: os.environ/DATABASE_URL

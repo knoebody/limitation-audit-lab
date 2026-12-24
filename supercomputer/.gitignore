@@ -1,0 +1,4 @@
+# Local files created inside a user's stack folder
+.env
+projects/*
+!projects/README.md

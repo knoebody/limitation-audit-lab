@@ -1,0 +1,19 @@
+# Example systemd unit for a llama.cpp model server. Copy to /etc/systemd/system/llama-coder.service,
+# set the model and flags, then: sudo systemctl daemon-reload && sudo systemctl enable --now llama-coder
+[Unit]
+Description=llama.cpp coder model server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ai
+WorkingDirectory=/home/ai
+Environment=PATH=/home/ai/.local/bin:/usr/local/bin:/usr/bin:/bin
+ExecStart=/home/ai/.local/bin/llama serve -hf REPLACE_WITH_CODER_GGUF_REPO --host 127.0.0.1 --port 8081
+Restart=on-failure
+RestartSec=5
+# Keep VRAM bounded on a 12 GB card; check `llama serve --help` for the current flag set.
+# ExecStart flags to consider: --n-gpu-layers 99 --ctx-size 16384 --cache-type-k q8_0 --cache-type-v q8_0
+
+[Install]
+WantedBy=multi-user.target
